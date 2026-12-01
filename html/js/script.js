@@ -916,7 +916,7 @@ async function openInspector(id) {
     if (p.page) {
         try {
             const categoryDir = p.category === 'motor' ? 'motorcycle' : p.category;
-            const listUrl = p.page.endsWith('/') ? `${p.page.replace(/^\.\//, '/')}articles/list.json` : `/articles/${categoryDir}/list.json`;
+            const listUrl = p.page.startsWith('./') && p.page.endsWith('/') ? `${p.page.replace(/^\.\//, '/')}articles/list.json` : `/articles/${categoryDir}/list.json`;
             const res = await fetch(listUrl);
 
             if (res.ok) {

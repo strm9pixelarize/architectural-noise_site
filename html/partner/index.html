@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Partners & Collaborators // #Architectural*Noise</title>
+    
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;600;700&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="/css/style.css?v=20261125-5">
+    
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="/css/tailwind.css?v=20261116-2">
+<link rel="icon" href="/favicon.ico" data-favicon-blue="/favicon-blue.ico" class="site-favicon">
+</head>
+<body class="bg-[#f7f4eb] text-slate-800 min-h-screen font-sans bg-grid-pattern antialiased selection:bg-[#fca73f] selection:text-white flex flex-col">
+    <!-- 音声再生用 -->
+    <audio id="radio-audio" preload="none"></audio>
+
+    <!-- 画面下部中央に浮遊するコンパクトプレイヤーバー -->
+    <div id="radio-player-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-2xl h-20 bg-[#fca73f]/90 backdrop-blur-md border border-[#fca73f]/50 text-slate-900 z-50 px-4 flex items-center justify-between rounded-2xl shadow-2xl">
+        
+        <!-- 左側：曲情報 & アートワーク -->
+        <div class="flex items-center gap-2.5 min-w-0 max-w-[45%]">
+            <img id="radio-art" src="/heroImage/tokyo_station.webp" alt="Artwork" loading="lazy" decoding="async" class="w-8 h-8 rounded-lg object-cover border border-slate-900/20 shadow-sm flex-shrink-0">
+            <div class="min-w-0">
+                <div id="radio-title" class="text-xs font-bold text-slate-900 font-mono truncate">ON AIR // Loading...</div>
+                <div id="radio-artist" class="text-[10px] text-slate-800/80 font-mono truncate">ねるるラジオ</div>
+            </div>
+        </div>
+
+        <!-- 中央：再生/停止 & LIVEステータス -->
+        <div class="flex items-center gap-3">
+            <button id="radio-play-btn" onclick="toggleRadioPlay()" class="w-8 h-8 rounded-full bg-slate-900 hover:bg-slate-800 text-[#fca73f] flex items-center justify-center transition shadow-md group flex-shrink-0" aria-label="Play Radio">
+                <span id="radio-play-icon" class="flex items-center justify-center"></span>
+            </button>
+            <div class="hidden sm:flex items-center gap-1.5 bg-[#f7f4eb]/80 px-2 py-0.5 rounded-md border border-slate-900/10">
+                <span id="radio-live-dot" class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
+                <span id="radio-live-text" class="text-[9px] font-mono text-slate-900 font-bold tracking-wider uppercase">LIVE</span>
+            </div>
+        </div>
+
+        <!-- 右側：音量コントロール -->
+        <div class="flex items-center justify-end gap-2">
+            <span id="radio-volume-icon" class="flex items-center justify-center flex-shrink-0"></span>
+            <input id="radio-volume" type="range" min="0" max="1" step="0.01" value="0.8" oninput="changeRadioVolume(this.value)" class="w-16 h-1 bg-[#f7f4eb] rounded-lg appearance-none cursor-pointer accent-slate-900">
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="/partner/" class="flex items-center gap-2 font-mono font-bold text-[#fca73f] hover:text-[#e09230] transition">
+                <i class="fa-solid fa-handshake"></i>
+                <span>PARTNERS // WORKBENCH</span>
+            </a>
+            <a href="/" class="text-xs font-mono text-slate-300 hover:text-[#fca73f] transition flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+                <svg class="w-3.5 h-3.5 fill-current"><use href="/icons/sprites.svg#home"></use></svg> MAIN SITE
+            </a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 flex-grow">
+
+        <!-- Header Title Section -->
+        <div class="space-y-3 border-b border-slate-300 pb-6">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fca73f]/10 border border-[#fca73f]/30 text-[#fca73f] text-xs font-mono font-bold">
+                <i class="fa-solid fa-users"></i>
+                <span>COLLABORATORS & CONTRIBUTORS</span>
+            </div>
+            <h1 class="text-3xl font-bold font-mono text-slate-900">Partners & Collaborators</h1>
+            <p id="partner-section-desc" class="text-sm font-mono text-slate-600">
+                ワークベンチのインフラ構築、UI/UX検証、メディア・コンテンツ制作で日常的に協働・サポートしてくれているメンバー
+            </p>
+        </div>
+
+        <!-- Partners Grid (JSで動的描画) -->
+        <div id="partner-cards-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- JSで動的にカードが挿入されます -->
+        </div>
+
+    </main>
+
+    <footer class="mt-auto border-t border-slate-200 bg-white/80 backdrop-blur-md pt-8 pb-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+            <div>
+                <span>© 2026 ARCHITECTURAL NOISE</span>
+                <span class="block text-[10px] text-slate-400 mt-0.5">Partners & Collaborators</span>
+            </div>
+            <div id="footer-links" class="flex items-center gap-4"></div>
+        </div>
+    </footer>
+
+    <!-- Nginx SSI Include -->
+    <script type="application/json" id="data-partners"><!--# include file="config.json" --></script>
+
+    <script src="/js/script.js?v=20261202-1"></script>
+
+    <!-- エフェクト用 JS -->
+    <script src="/js/effects.js?v=20261116-1"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            try {
+                const el = document.getElementById('data-partners');
+                if (!el) return;
+
+                const data = JSON.parse(el.textContent.trim());
+
+                if (data.description) {
+                    const descEl = document.getElementById('partner-section-desc');
+                    if (descEl) descEl.innerText = data.description;
+                }
+
+                const grid = document.getElementById('partner-cards-grid');
+                if (grid && data.partners) {
+                    grid.innerHTML = data.partners.map(p => `
+                        <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 md:p-8 backdrop-blur-md flex flex-col justify-between space-y-6 shadow-xl hover:border-[#fca73f]/50 transition group">
+                            <div class="space-y-4">
+                                <!-- ヘッダー部分（アバター + 名前 + ロール） -->
+                                <div class="flex items-start gap-4">
+                                    <img src="${p.avatar || '/heroImage/profile.webp'}" alt="${p.name}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#fca73f]/60 shadow-lg flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
+                                    <div class="space-y-1 min-w-0 flex-grow">
+                                        <div class="flex items-center justify-between gap-2">
+                                            <h2 class="text-xl font-bold font-mono text-white truncate">${p.name}</h2>
+                                            <span class="px-2 py-0.5 rounded-full bg-[#fca73f]/20 border border-[#fca73f]/40 text-[#fca73f] text-[9px] font-mono font-bold uppercase flex-shrink-0">
+                                                ${p.status || 'COLLABORATOR'}
+                                            </span>
+                                        </div>
+                                        <p class="text-xs font-mono text-[#fca73f] font-semibold">${p.role}</p>
+                                    </div>
+                                </div>
+
+                                <!-- 説明文 -->
+                                <p class="text-slate-300 text-sm leading-relaxed font-sans border-t border-slate-800/80 pt-3">
+                                    ${p.bio}
+                                </p>
+                            </div>
+
+                            <!-- フッター部分（タグ + SNSボタン） -->
+                            <div class="space-y-4 pt-2">
+                                <!-- タグ一覧 -->
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${(p.tags || []).map(t => `
+                                        <span class="px-2.5 py-0.5 rounded-lg bg-[#fca73f]/10 text-[#fca73f] border border-[#fca73f]/30 text-[10px] font-mono">#${t}</span>
+                                    `).join('')}
+                                </div>
+
+                                <!-- SNSリンクボタン -->
+                                <div class="flex flex-wrap gap-2 border-t border-slate-800/80 pt-3">
+                                    ${(p.socials || []).map(s => `
+                                        <a href="${s.url}" target="_blank" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-[#fca73f] hover:text-slate-950 border border-slate-700/60 text-xs font-mono text-slate-200 font-bold transition flex items-center gap-1.5">
+                                            <i class="${s.icon}"></i>
+                                            <span>${s.name}</span>
+                                        </a>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+            } catch (e) {
+                console.error('[Partner Detail Parse Error]', e);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -92,7 +92,7 @@
         "Router": "Yamaha RTX1300",
         "Containers": "Minecraft, Misskey, Dashy, Nginx"
       },
-      "page": "./infrastructure.html",
+      "page": "./infrastructure/",
       "schematic": "+---------------------------------------+\n| Internet -> Cloudflare Tunnel         |\n|   -> Yamaha RTX1300 (Subnet Router)   |\n|     -> Ubuntu Server (Portainer Node) |\n+---------------------------------------+"
     },
     {
@@ -127,7 +127,7 @@
         "Shizuku"
       ],
       "description": "スマートフォンを中心としたカスタムOS/AOSP検証、Fastbootによる論理パーティション管理、デュアルスクリーン最適化の手帳。",
-      "page": "./smartphone.html",
+      "page": "./smartphone/",
       "schematic": "+---------------------------------------+\n| Fastboot Interface                    |\n|   -> delete-logical-partition         |\n|   -> resize-logical-partition         |\n+---------------------------------------+"
     },
     {
@@ -147,7 +147,7 @@
         "Smartwatch"
       ],
       "description": "サーバーやガジェット、ネットワーク機器など、ねるるが所有しているハードウェアの手帳。",
-      "page": "./gadget.html",
+      "page": "./gadget/",
       "schematic": "+---------------------------------------+\n| Fastboot Interface                    |\n|   -> delete-logical-partition         |\n|   -> resize-logical-partition         |\n+---------------------------------------+"
     },
     {
@@ -182,7 +182,7 @@
         "ReDesign"
       ],
       "description": "過去から未来へ、今までのバイクとこれからのバイクについてのページです。",
-      "page": "./room_design.html",
+      "page": "./room_design/",
       "schematic": ""
     },
     {

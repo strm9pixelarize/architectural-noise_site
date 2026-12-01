@@ -5,7 +5,7 @@ import subprocess
 from pathlib import Path
 
 # configフォルダ配下の出力先パス
-CONFIG_PATH = Path(__file__).parent / "../config/config_infrastructure.json"
+CONFIG_PATH = Path(__file__).parent / "../infrastructure/config.json"
 
 # Docker以外に監視したいホスト側の systemd サービス一覧
 SYSTEMD_TARGETS = [
