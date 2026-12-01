@@ -77,4 +77,5 @@ npx tailwindcss -i <input.css> -o html/css/tailwind.css
 - 各ページは SSI（`<!--# include file="config.json" -->`）で JSON をページ内に埋め込み、JS がそれを読んで描画する
 - カタログ3ページ（gadget / smartphone / infrastructure）の描画は `html/js/catalog.js` に集約済み。ページ側は `Catalog.init({...})` で差分（データキー、要素 id、カード形式、見出し文言）を渡す
 - 記事一覧の描画は `html/js/log-articles.js`（`initLogArticles('/<section>/articles/list.json', ...)`）
+- 共有スクリプトは4本に分割済みで、全ページがこの順で読み込む: `theme-water.js`（隠しテーマ＋水面）→ `telemetry.js`（サーバー情報＋テレメトリ）→ `radio.js`（ラジオプレイヤー）→ `script.js`（初期化・共通クローム・トップ描画・コマンドパレット）
 - 隠しテーマ：トップのコマンドパレットで `blue-archive` と入力すると青基調テーマに切り替わる（localStorage `an-site-theme` で維持、解除は `reset`）
