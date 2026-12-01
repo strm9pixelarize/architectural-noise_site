@@ -255,14 +255,15 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 space-y-16 flex-grow">
 
         <!-- ★ ABOUT THIS SITE SECTION -->
+        <!-- 文言の正は config/config.json の about（script.js の renderAbout が描画）。ここは空のプレースホルダ -->
         <section class="space-y-6">
             <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-300 pb-4">
                 <div>
                     <h2 class="text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2 font-mono">
                         <span class="text-[#fca73f]">✦</span>
-                        <span id="about-title">#Architectural*Noise. について</span>
+                        <span id="about-title"></span>
                     </h2>
-                    <p id="about-subtitle" class="text-slate-500 text-sm mt-1">このワークベンチそのものについて</p>
+                    <p id="about-subtitle" class="text-slate-500 text-sm mt-1"></p>
                 </div>
             </div>
 
@@ -285,23 +286,12 @@
                                 <h3 class="text-2xl font-bold font-mono text-white">#Architectural*Noise.</h3>
                                 <span class="text-xs font-mono text-[#fca73f]">architectural-n.net</span>
                             </div>
-                            <p id="about-tagline" class="text-xs font-mono text-slate-400 mt-1">Personal Workbench / Self-Hosted / Always Open</p>
+                            <p id="about-tagline" class="text-xs font-mono text-slate-400 mt-1"></p>
                         </div>
 
-                        <div id="about-paragraphs" class="space-y-3 text-slate-300 text-sm leading-relaxed font-sans">
-                            <p>#Architectural*Noise. は、ねるる｜優の個人サイト。自宅サーバーの上で動いている、実験と記録のためのワークベンチです。</p>
-                            <p>ここに置いてあるのは、全部「自分で作って、自分で運用しているもの」。サーバーインフラの構築記録、ガジェットやスマホのあれこれ、バイク、そしてWebラジオ局の運営まで。サイドメニューでは、サーバーの実測テレメトリもそのまま公開しています。</p>
-                            <p>完成品の展示場所ではなく、作って、試して、直して、という過程ごと置いてある場所です。</p>
-                        </div>
+                        <div id="about-paragraphs" class="space-y-3 text-slate-300 text-sm leading-relaxed font-sans"></div>
 
-                        <div id="about-tags" class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1">
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60 text-[10px] font-mono">#自宅サーバー</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60 text-[10px] font-mono">#Docker / Portainer</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60 text-[10px] font-mono">#Webラジオ</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60 text-[10px] font-mono">#ガジェット</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60 text-[10px] font-mono">#バイク</span>
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60 text-[10px] font-mono">#カスタムOS</span>
-                        </div>
+                        <div id="about-tags" class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1"></div>
                     </div>
                 </div>
             </div>
@@ -333,11 +323,12 @@
                     <div class="flex-grow space-y-3 text-center md:text-left">
                         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                             <div>
+                                <!-- 文言の正は profile/config.json（script.js が描画）。ここは空のプレースホルダ -->
                                 <div class="flex items-center justify-center md:justify-start gap-2">
-                                    <h2 id="profile-name" class="text-2xl font-bold font-mono text-white">ねるる｜優</h2>
-                                    <span id="profile-handle" class="text-xs font-mono text-[#fca73f]">@strm_pixelarize</span>
+                                    <h2 id="profile-name" class="text-2xl font-bold font-mono text-white"></h2>
+                                    <span id="profile-handle" class="text-xs font-mono text-[#fca73f]"></span>
                                 </div>
-                                <p id="profile-title" class="text-xs font-mono text-slate-400 mt-1">Systems Architect / Server Engineer / Total Designer</p>
+                                <p id="profile-title" class="text-xs font-mono text-slate-400 mt-1"></p>
                             </div>
 
                             <a href="./profile/" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#fca73f] hover:bg-[#e09230] text-slate-950 font-mono text-xs font-bold transition shadow-lg shadow-[#fca73f]/20 flex-shrink-0">
@@ -348,9 +339,7 @@
                             </a>
                         </div>
 
-                        <p id="profile-bio" class="text-slate-300 text-sm leading-relaxed font-sans line-clamp-2">
-                            インフラ設計、カスタムROM/AOSP検証、バイクのメカニックカスタマイズ、電子工作、音楽制作などを行うしがないエンジニア
-                        </p>
+                        <p id="profile-bio" class="text-slate-300 text-sm leading-relaxed font-sans line-clamp-2"></p>
 
                         <div id="profile-skills-preview" class="flex flex-wrap items-center justify-center md:justify-start gap-2 pt-1"></div>
                     </div>
