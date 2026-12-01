@@ -1,0 +1,8 @@
+[Unit]
+Description=Regenerate SVG sprite (sprites.svg) for architectural-noise site
+After=local-fs.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/DATA/AppData/architectural-noise/tools
+ExecStart=/usr/bin/python3 /DATA/AppData/architectural-noise/tools/generate_sprite.py
