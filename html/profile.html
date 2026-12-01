@@ -19,7 +19,7 @@
     <link rel="stylesheet" href="css/tailwind.css">
 <link rel="icon" href="/favicon.ico" data-favicon-blue="/favicon-blue.ico" class="site-favicon">
 </head>
-<body class="bg-[#f7f4eb] text-slate-800 min-h-screen pb-28 font-sans antialiased selection:bg-[#fca73f] selection:text-white">
+<body class="bg-[#f7f4eb] text-slate-800 min-h-screen font-sans bg-grid-pattern antialiased selection:bg-[#fca73f] selection:text-white flex flex-col">
     <!-- 音声再生用 -->
     <audio id="radio-audio" preload="none"></audio>
 
@@ -54,7 +54,7 @@
     </div>
 
     <!-- Header Navigation -->
-    <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40">
+    <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40 text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <a href="/" class="flex items-center gap-2 font-mono font-bold text-[#fca73f] hover:text-[#e09230] transition">
                 <i class="fa-solid fa-user-gear"></i>
@@ -67,7 +67,7 @@
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-10">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 flex-grow">
 
         <!-- Hero Card -->
         <div class="bg-slate-900/90 border border-slate-800 rounded-3xl p-6 md:p-10 backdrop-blur-md space-y-6">
@@ -132,6 +132,16 @@
         </div>
 
     </main>
+
+    <footer class="mt-auto border-t border-slate-200 bg-white/80 backdrop-blur-md pt-8 pb-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+            <div>
+                <span>© 2026 ARCHITECTURAL NOISE</span>
+                <span class="block text-[10px] text-slate-400 mt-0.5">Profile & Workbench Logs</span>
+            </div>
+            <div id="footer-links" class="flex items-center gap-4"></div>
+        </div>
+    </footer>
 
     <!-- Nginx SSI Include -->
     <script type="application/json" id="data-profile"><!--# include file="config/config_profile.json" --></script>
