@@ -1,0 +1,10 @@
+[Unit]
+Description=Generate Fastfetch Server Info JSON at Startup
+After=network.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /DATA/AppData/architectural-noise/tools/generate_info.py
+
+[Install]
+WantedBy=multi-user.target

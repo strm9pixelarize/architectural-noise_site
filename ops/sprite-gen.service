@@ -1,6 +1,7 @@
 [Unit]
 Description=Regenerate SVG sprite (sprites.svg) for architectural-noise site
 After=local-fs.target
+StartLimitIntervalSec=0
 
 [Service]
 Type=oneshot
