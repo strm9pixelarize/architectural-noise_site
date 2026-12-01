@@ -66,8 +66,9 @@ const Catalog = (() => {
     }
 
     function iconHtml(icon) {
-        if (cfg.iconMode === 'renderIcon' && typeof renderIcon === 'function') {
-            return renderIcon(icon);
+        // アイコンは sprite (renderIcon) に統一する。renderIcon が無い場合のみ FontAwesome クラスで描く
+        if (typeof renderIcon === 'function') {
+            return renderIcon(icon, 'w-4 h-4 fill-current');
         }
         return `<i class="${icon}"></i>`;
     }
