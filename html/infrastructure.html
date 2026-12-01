@@ -71,121 +71,9 @@
                     <span>← MAIN SITE</span>
                 </a>
 
-                <!-- 自前ハンバーガーボタン -->
-                <button id="menu-btn" onclick="toggleSideMenu()" class="w-9 h-9 rounded-lg bg-white/10 hover:bg-white/20 border border-white/15 text-white transition flex flex-col items-center justify-center gap-1 group focus:outline-none" aria-label="Server Info & Telemetry">
-                    <span class="hamburger-line w-4 h-0.5 bg-[#fca73f] rounded-full transition-all duration-300"></span>
-                    <span class="hamburger-line w-4 h-0.5 bg-[#fca73f] rounded-full transition-all duration-300"></span>
-                    <span class="hamburger-line w-4 h-0.5 bg-[#fca73f] rounded-full transition-all duration-300"></span>
-                </button>
             </div>
         </div>
     </header>
-
-    <!-- Side Menu Overlay & Drawer Panel -->
-    <div id="side-menu-overlay" onclick="toggleSideMenu()" class="fixed inset-0 bg-slate-950/60 backdrop-blur-sm z-50 hidden transition-opacity duration-300"></div>
-
-    <aside id="side-menu" class="fixed top-0 right-0 bottom-0 w-full sm:w-[450px] bg-[#f7f4eb]/95 backdrop-blur-xl border-l border-slate-300/80 z-50 transform translate-x-full transition-transform duration-300 ease-in-out p-6 overflow-y-auto flex flex-col justify-between shadow-2xl">
-        <div class="space-y-6">
-            <div class="flex items-center justify-between border-b border-slate-200 pb-4">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-2.5 h-2.5 rounded-full bg-[#fca73f] animate-ping"></div>
-                    <h2 class="text-base font-bold text-slate-900 font-mono">Server Information</h2>
-                </div>
-                <button onclick="toggleSideMenu()" class="w-8 h-8 rounded-full bg-slate-200/60 hover:bg-slate-200 flex items-center justify-center text-slate-500 transition font-mono font-bold text-xs">
-                    ✕
-                </button>
-            </div>
-
-            <!-- OS / Kernel / Host 基本情報 -->
-            <div class="space-y-1 font-mono text-xs text-slate-600 bg-white/60 p-3 rounded-xl border border-slate-200">
-                <div class="flex justify-between"><span class="text-slate-400">OS:</span><span id="info-os-version" class="font-semibold text-slate-800">--</span></div>
-                <div class="flex justify-between"><span class="text-slate-400">Kernel:</span><span id="info-kernel-spec">--</span></div>
-                <div class="flex justify-between"><span class="text-slate-400">Host:</span><span id="info-host-family">--</span></div>
-            </div>
-
-            <!-- Expandable Metrics List -->
-            <div class="space-y-3 font-mono">
-                <!-- CPU -->
-                <div class="rounded-xl bg-white/60 border border-slate-200 overflow-hidden">
-                    <button onclick="toggleMetricDetail('cpu-detail')" class="w-full p-3.5 text-left flex items-start justify-between hover:bg-white/90 transition group">
-                        <div class="w-full pr-2">
-                            <div class="marquee-container mb-1">
-                                <span id="info-cpu-model" class="marquee-text text-xs text-[#fca73f] font-semibold" title="--">--</span>
-                            </div>
-                            <span class="text-[10px] text-slate-500 block">CPU LOAD</span>
-                            <span id="metric-cpu" class="text-xl font-bold text-slate-800 mt-1 block">--</span>
-                        </div>
-                        <span id="cpu-detail-icon" class="text-slate-400 text-xs mt-1 transition-transform duration-200 group-hover:text-slate-600">▼</span>
-                    </button>
-                    <div id="cpu-detail" class="hidden px-3.5 pb-3.5 pt-2 border-t border-slate-200/80 bg-slate-100/50 text-[11px] space-y-1.5 text-slate-600">
-                        <div class="flex justify-between"><span class="text-slate-400">Cores:</span><span id="detail-cpu-cores">--</span></div>
-                        <div class="flex justify-between"><span class="text-slate-400">Base Clock:</span><span id="detail-cpu-freq">--</span></div>
-                        <div class="flex justify-between"><span class="text-slate-400">Architecture:</span><span id="detail-cpu-arch">--</span></div>
-                    </div>
-                </div>
-
-                <!-- MEMORY -->
-                <div class="rounded-xl bg-white/60 border border-slate-200 overflow-hidden">
-                    <button onclick="toggleMetricDetail('mem-detail')" class="w-full p-3.5 text-left flex items-start justify-between hover:bg-white/90 transition group">
-                        <div class="w-full pr-2">
-                            <div class="marquee-container mb-1">
-                                <span id="info-os-spec" class="marquee-text text-xs text-[#fca73f] font-semibold" title="--">--</span>
-                            </div>
-                            <span class="text-[10px] text-slate-500 block">MEMORY</span>
-                            <span id="metric-ram" class="text-xl font-bold text-[#fca73f] mt-1 block">--</span>
-                        </div>
-                        <span id="mem-detail-icon" class="text-slate-400 text-xs mt-1 transition-transform duration-200 group-hover:text-slate-600">▼</span>
-                    </button>
-                    <div id="mem-detail" class="hidden px-3.5 pb-3.5 pt-2 border-t border-slate-200/80 bg-slate-100/50 text-[11px] space-y-1.5 text-slate-600">
-                        <div class="flex justify-between"><span class="text-slate-400">Total Physical:</span><span id="detail-mem-total">--</span></div>
-                        <div class="flex justify-between"><span class="text-slate-400">Swap Used/Total:</span><span id="detail-swap-spec">--</span></div>
-                    </div>
-                </div>
-
-                <!-- NETWORK -->
-                <div class="rounded-xl bg-white/60 border border-slate-200 overflow-hidden">
-                    <button onclick="toggleMetricDetail('net-detail')" class="w-full p-3.5 text-left flex items-start justify-between hover:bg-white/90 transition group">
-                        <div class="w-full pr-2">
-                            <div class="marquee-container mb-1">
-                                <span id="info-host-spec" class="marquee-text text-xs text-[#fca73f] font-semibold" title="--">--</span>
-                            </div>
-                            <span class="text-[10px] text-slate-500 block">NETWORK</span>
-                            <span id="metric-net" class="text-xl font-bold text-slate-800 mt-1 block">--</span>
-                        </div>
-                        <span id="net-detail-icon" class="text-slate-400 text-xs mt-1 transition-transform duration-200 group-hover:text-slate-600">▼</span>
-                    </button>
-                    <div id="net-detail" class="hidden px-3.5 pb-3.5 pt-2 border-t border-slate-200/80 bg-slate-100/50 text-[11px] space-y-1.5 text-slate-600">
-                        <div class="flex justify-between"><span class="text-slate-400">Interface:</span><span id="detail-net-iface">--</span></div>
-                        <div class="flex justify-between"><span class="text-slate-400">Local IPv4:</span><span id="detail-net-ip">--</span></div>
-                    </div>
-                </div>
-
-                <!-- STORAGE -->
-                <div class="rounded-xl bg-white/60 border border-slate-200 overflow-hidden">
-                    <button onclick="toggleMetricDetail('disk-detail')" class="w-full p-3.5 text-left flex items-start justify-between hover:bg-white/90 transition group">
-                        <div class="w-full pr-2">
-                            <div class="marquee-container mb-1">
-                                <span id="info-gpu-spec" class="marquee-text text-xs text-[#fca73f] font-semibold" title="--">--</span>
-                            </div>
-                            <span class="text-[10px] text-slate-500 block">STORAGE</span>
-                            <span id="metric-disk" class="text-xl font-bold text-slate-800 mt-1 block">--</span>
-                        </div>
-                        <span id="disk-detail-icon" class="text-slate-400 text-xs mt-1 transition-transform duration-200 group-hover:text-slate-600">▼</span>
-                    </button>
-                    <div id="disk-detail" class="hidden px-3.5 pb-3.5 pt-2 border-t border-slate-200/80 bg-slate-100/50 text-[11px] space-y-1.5 text-slate-600">
-                        <div class="flex justify-between"><span class="text-slate-400">Mount Point:</span><span id="detail-disk-mount">--</span></div>
-                        <div class="flex justify-between"><span class="text-slate-400">Filesystem:</span><span id="detail-disk-fs">--</span></div>
-                    </div>
-                </div>
-            </div>
-            <div id="side-menu-custom-items" class="space-y-3 pt-2"></div>
-        </div>
-
-        <div class="pt-4 border-t border-slate-200 flex items-center justify-between text-xs font-mono text-slate-400">
-            <span>Node Status</span>
-            <span id="footer-node-tag">Local cluster</span>
-        </div>
-    </aside>
 
     <!-- Main Content -->
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 flex-grow">
@@ -326,8 +214,6 @@
 
     <!-- Nginx SSI Include -->
     <script type="application/json" id="data-infra"><!--# include file="config/config_infrastructure.json" --></script>
-    <script type="application/json" id="data-sidemenu-list"><!--# include file="config/sidemenu-list.json" --></script>
-    <script type="application/json" id="data-server-info"><!--# include file="serverInfo/info.json" --></script>
 
     <script src="js/script.js?v=20261125-1"></script>
     <script src="js/log-articles.js"></script>
