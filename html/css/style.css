@@ -152,56 +152,81 @@ body, .glass-card, header {
     transition-timing-function: ease;
 }
 
+/* --- パレット: テーマの色はここで一元管理する --- */
+html.theme-blue-archive,
+body.theme-blue-archive {
+    --ba-bg: #eaf6ff;
+    --ba-bg-deep: #d9efff;
+    --ba-bg-soft: #f0f9ff;
+    --ba-bg-soft-rgb: 240 249 255;
+    --ba-ink: #102a43;
+    --ba-accent: #2fb9ff;
+    --ba-accent-rgb: 47 185 255;
+    --ba-deep: #128afa;
+    --ba-deep-rgb: 18 138 250;
+    --ba-sky: #38bdf8;
+    --ba-sky-rgb: 56 189 248;
+    --ba-light: #7dd3fc;
+    --ba-light-rgb: 125 211 252;
+    --ba-navy: #082f49;
+    --ba-navy-rgb: 8 47 73;
+    --ba-navy-2: #075985;
+    --ba-navy-3: #0369a1;
+    --ba-header-end-rgb: 2 132 199;
+    --ba-hover: #e0f2fe;
+    --ba-pale-rgb: 186 230 253;
+}
+
 /* --- 土台 --- */
 html.theme-blue-archive,
 body.theme-blue-archive {
-    background-color: #eaf6ff !important;
-    background-image: linear-gradient(180deg, #eaf6ff 0%, #d9efff 55%, #eaf6ff 100%) !important;
-    color: #102a43 !important;
+    background-color: var(--ba-bg) !important;
+    background-image: linear-gradient(180deg, var(--ba-bg) 0%, var(--ba-bg-deep) 55%, var(--ba-bg) 100%) !important;
+    color: var(--ba-ink) !important;
 }
 
 body.theme-blue-archive .bg-grid-pattern {
     background-image:
-        linear-gradient(to right, rgba(56, 189, 248, 0.22) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(56, 189, 248, 0.22) 1px, transparent 1px) !important;
+        linear-gradient(to right, rgb(var(--ba-sky-rgb) / 0.22) 1px, transparent 1px),
+        linear-gradient(to bottom, rgb(var(--ba-sky-rgb) / 0.22) 1px, transparent 1px) !important;
 }
 
 body.theme-blue-archive ::selection {
-    background: #128afa !important;
+    background: var(--ba-deep) !important;
     color: #ffffff !important;
 }
 
 /* --- 既存のベージュ/オレンジ直書きクラスを青へ読み替える --- */
 /* 背景ベージュ bg-[#f7f4eb] 系 */
 body.theme-blue-archive [class*="bg-[#f7f4eb]"] {
-    background-color: #eaf6ff !important;
+    background-color: var(--ba-bg) !important;
 }
 /* アクセント・オレンジの背景 bg-[#fca73f] 系 */
 body.theme-blue-archive [class*="bg-[#fca73f]"] {
-    background-color: #2fb9ff !important;
+    background-color: var(--ba-accent) !important;
 }
 /* アクセント・オレンジの文字 text-[#fca73f] 系 */
 body.theme-blue-archive [class*="text-[#fca73f]"] {
-    color: #128afa !important;
+    color: var(--ba-deep) !important;
 }
 /* アクセント・オレンジの塗り fill-[#fca73f] 系 (ラジオ再生アイコン等、JS が描く SVG) */
 body.theme-blue-archive [class*="fill-[#fca73f]"] {
-    fill: #7dd3fc !important;
+    fill: var(--ba-light) !important;
 }
 /* アクセント・オレンジの枠 border-[#fca73f] 系 */
 body.theme-blue-archive [class*="border-[#fca73f]"] {
-    border-color: #2fb9ff !important;
+    border-color: var(--ba-accent) !important;
 }
 /* 透明度付きの背景 (bg-[#fca73f]/10 等) は透明度を保って青へ。
    これをやらないと /10 の装飾までベタ塗りになり、色が飽和する */
 body.theme-blue-archive [class*="bg-[#fca73f]/10"] {
-    background-color: rgba(47, 185, 255, 0.10) !important;
+    background-color: rgb(var(--ba-accent-rgb) / 0.10) !important;
 }
 body.theme-blue-archive [class*="bg-[#fca73f]/20"] {
-    background-color: rgba(47, 185, 255, 0.20) !important;
+    background-color: rgb(var(--ba-accent-rgb) / 0.20) !important;
 }
 body.theme-blue-archive [class*="bg-[#fca73f]/90"] {
-    background-color: rgba(47, 185, 255, 0.90) !important;
+    background-color: rgb(var(--ba-accent-rgb) / 0.90) !important;
 }
 
 /* --- プロフィールカード: 元は濃色カード＋白文字の設計 ---
@@ -209,18 +234,18 @@ body.theme-blue-archive [class*="bg-[#fca73f]/90"] {
    このカードだけ濃い青のカードとして扱い、文字の前提を守る */
 body.theme-blue-archive #profile-summary,
 body.theme-blue-archive #about-card {
-    background: linear-gradient(135deg, #082f49 0%, #075985 60%, #0369a1 100%) !important;
-    border-color: rgba(56, 189, 248, 0.55) !important;
-    box-shadow: 0 14px 28px -10px rgba(18, 138, 250, 0.35) !important;
+    background: linear-gradient(135deg, var(--ba-navy) 0%, var(--ba-navy-2) 60%, var(--ba-navy-3) 100%) !important;
+    border-color: rgb(var(--ba-sky-rgb) / 0.55) !important;
+    box-shadow: 0 14px 28px -10px rgb(var(--ba-deep-rgb) / 0.35) !important;
 }
 /* 濃色カード内ではアクセント文字を明るい水色に (通常の #128afa は暗すぎる) */
 body.theme-blue-archive #profile-summary [class*="text-[#fca73f]"] {
-    color: #7dd3fc !important;
+    color: var(--ba-light) !important;
 }
 /* ヒーローのタイピング文字も暗い写真の上なので明るい水色に */
 body.theme-blue-archive #typing-text {
-    color: #38bdf8 !important;
-    border-color: #38bdf8 !important;
+    color: var(--ba-sky) !important;
+    border-color: var(--ba-sky) !important;
 }
 
 /* 水面 Canvas は z-index:-1 で body 背景より下に描かれるため、
@@ -243,51 +268,51 @@ body.theme-blue-archive h2 {
    リーダー内の濃色チップ (bg-slate-900 + text-[#fca73f]) も同様 */
 body.theme-blue-archive #log-articles-grid [class*="text-[#fca73f]"],
 body.theme-blue-archive #modal-log-content [class*="text-[#fca73f]"] {
-    color: #7dd3fc !important;
+    color: var(--ba-light) !important;
 }
 
 /* --- カード --- */
 body.theme-blue-archive .glass-card {
     background: rgba(255, 255, 255, 0.88) !important;
-    border: 1px solid rgba(125, 211, 252, 0.9) !important;
-    box-shadow: 0 8px 24px -12px rgba(18, 138, 250, 0.25);
+    border: 1px solid rgb(var(--ba-light-rgb) / 0.9) !important;
+    box-shadow: 0 8px 24px -12px rgb(var(--ba-deep-rgb) / 0.25);
 }
 body.theme-blue-archive .glass-card:hover {
-    border-color: rgba(18, 138, 250, 0.65) !important;
-    box-shadow: 0 14px 28px -10px rgba(18, 138, 250, 0.30) !important;
+    border-color: rgb(var(--ba-deep-rgb) / 0.65) !important;
+    box-shadow: 0 14px 28px -10px rgb(var(--ba-deep-rgb) / 0.30) !important;
 }
 
 /* --- ヘッダー: 濃紺グラデーション (文字は白のまま読める) --- */
 body.theme-blue-archive header {
-    background: linear-gradient(90deg, rgba(8, 47, 73, 0.92), rgba(2, 132, 199, 0.88)) !important;
-    border-bottom: 1px solid rgba(125, 211, 252, 0.45) !important;
+    background: linear-gradient(90deg, rgb(var(--ba-navy-rgb) / 0.92), rgb(var(--ba-header-end-rgb) / 0.88)) !important;
+    border-bottom: 1px solid rgb(var(--ba-light-rgb) / 0.45) !important;
 }
 
 /* --- サイドメニュー --- */
 body.theme-blue-archive #side-menu {
-    background: rgba(240, 249, 255, 0.96) !important;
-    border-left-color: rgba(125, 211, 252, 0.8) !important;
+    background: rgb(var(--ba-bg-soft-rgb) / 0.96) !important;
+    border-left-color: rgb(var(--ba-light-rgb) / 0.8) !important;
 }
 
 /* --- ラジオプレイヤーバー: スカイブルーのグラデーション --- */
 body.theme-blue-archive #radio-player-bar {
-    background: linear-gradient(90deg, rgba(47, 185, 255, 0.95), rgba(18, 138, 250, 0.95)) !important;
-    border-color: rgba(186, 230, 253, 0.7) !important;
+    background: linear-gradient(90deg, rgb(var(--ba-accent-rgb) / 0.95), rgb(var(--ba-deep-rgb) / 0.95)) !important;
+    border-color: rgb(var(--ba-pale-rgb) / 0.7) !important;
     color: #ffffff !important;
 }
 
 /* --- コマンドパレット自体も青く --- */
 body.theme-blue-archive #command-palette .relative {
-    background: #f0f9ff !important;
-    border-color: #7dd3fc !important;
+    background: var(--ba-bg-soft) !important;
+    border-color: var(--ba-light) !important;
 }
 body.theme-blue-archive #command-palette [class*="hover:bg-slate-100"]:hover {
-    background-color: #e0f2fe !important;
+    background-color: var(--ba-hover) !important;
 }
 
 /* --- ローディング画面 --- */
 body.theme-blue-archive #loading-screen {
-    background: #082f49 !important;
+    background: var(--ba-navy) !important;
 }
 
 /* 閉じているドロワー (#side-menu / #log-modal) の影が画面右端に漏れるのを防ぐ。
