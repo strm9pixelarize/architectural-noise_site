@@ -127,7 +127,7 @@
     </footer>
 
     <!-- Detail Modal Inspector -->
-    <div id="gadget-modal-overlay" onclick="closeGadgetModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden transition-opacity duration-300"></div>
+    <div id="gadget-modal-overlay" onclick="Catalog.close()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden transition-opacity duration-300"></div>
 
     <aside id="gadget-modal" class="fixed top-0 right-0 bottom-0 w-full sm:w-[600px] bg-[#f7f4eb] border-l border-slate-300 z-50 transform translate-x-full transition-transform duration-300 ease-in-out p-6 overflow-y-auto flex flex-col justify-between shadow-2xl">
         <div>
@@ -136,7 +136,7 @@
                     <i class="fa-solid fa-sliders"></i>
                     <span>HARDWARE_INSPECTOR</span>
                 </div>
-                <button onclick="closeGadgetModal()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-mono text-xs transition border border-slate-300 flex items-center gap-1.5">
+                <button onclick="Catalog.close()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-mono text-xs transition border border-slate-300 flex items-center gap-1.5">
                     <span>ESC</span>
                     <i class="fa-solid fa-xmark text-[10px]"></i>
                 </button>
@@ -165,216 +165,15 @@
     <script>
         initLogArticles('/gadget/articles/list.json', '// GADGET_LOG_READER');
     </script>
+    <script src="/js/catalog.js?v=20261202-1"></script>
     <script>
-        let gadgetGlobalData = null;
-        let activeGadgetFilter = 'all';
-
-        document.addEventListener('DOMContentLoaded', () => {
-            try {
-                const el = document.getElementById('data-gadget');
-                if (!el) return;
-
-                gadgetGlobalData = JSON.parse(el.textContent.trim());
-
-                if (gadgetGlobalData.sectionTitle) {
-                    const titleEl = document.getElementById('section-title');
-                    if (titleEl) titleEl.innerText = gadgetGlobalData.sectionTitle;
-                }
-                if (gadgetGlobalData.description) {
-                    const descEl = document.getElementById('section-desc');
-                    if (descEl) descEl.innerText = gadgetGlobalData.description;
-                }
-
-                renderGadgetFilters();
-                renderGadgetItems();
-
-            } catch (e) {
-                console.error('[Gadget Data Parse Error]', e);
-            }
+        Catalog.init({
+            dataId: 'data-gadget',
+            itemsKey: 'items',
+            ids: { title: 'section-title', desc: 'section-desc', filters: 'gadget-filters', grid: 'gadget-cards-grid', overlay: 'gadget-modal-overlay', modal: 'gadget-modal', content: 'modal-gadget-content' },
+            card: 'media',
+            markdownHeading: '// DETAILED LOG & VERIFICATION'
         });
-
-        function renderGadgetFilters() {
-            const container = document.getElementById('gadget-filters');
-            if (!container || !gadgetGlobalData.categories) return;
-
-            container.innerHTML = gadgetGlobalData.categories.map(cat => `
-                <button onclick="filterGadgets('${cat.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold transition flex items-center gap-2 ${activeGadgetFilter === cat.id ? 'bg-slate-900 text-[#fca73f] shadow-md' : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100'}">
-                    <i class="${cat.icon}"></i>
-                    <span>${cat.label}</span>
-                </button>
-            `).join('');
-        }
-
-        function filterGadgets(catId) {
-            activeGadgetFilter = catId;
-            renderGadgetFilters();
-            renderGadgetItems();
-        }
-
-        function renderGadgetItems() {
-            const grid = document.getElementById('gadget-cards-grid');
-            if (!grid || !gadgetGlobalData.items) return;
-
-            const filtered = activeGadgetFilter === 'all' 
-                ? gadgetGlobalData.items 
-                : gadgetGlobalData.items.filter(item => item.category === activeGadgetFilter);
-
-            grid.innerHTML = filtered.map(item => `
-                <div onclick="openGadgetModal('${item.id}')" class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden backdrop-blur-md shadow-xl hover:border-[#fca73f]/50 transition duration-300 cursor-pointer flex flex-col justify-between group">
-                    <div>
-                        <!-- 画像 ＆ ステータスバッジ -->
-                        <div class="h-48 bg-slate-950 relative overflow-hidden">
-                            <img src="${item.image || '/heroImage/profile.webp'}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold border backdrop-blur-md ${item.statusColor || 'bg-[#fca73f]/20 border-[#fca73f]/40 text-[#fca73f]'}">
-                                ${item.status}
-                            </span>
-                        </div>
-
-                        <!-- 機器情報 -->
-                        <div class="p-5 space-y-3">
-                            <div>
-                                <div class="text-[10px] font-mono text-[#fca73f] font-bold uppercase tracking-wider">${item.model || ''}</div>
-                                <h2 class="text-lg font-bold font-mono text-white group-hover:text-[#fca73f] transition">${item.name}</h2>
-                            </div>
-
-                            <p class="text-slate-400 text-xs line-clamp-2 font-sans pt-1 leading-relaxed">${item.summary || ''}</p>
-                        </div>
-                    </div>
-
-                    <!-- タグ一覧 -->
-                    <div class="p-5 pt-0 flex flex-wrap gap-1.5">
-                        ${(item.tags || []).map(t => `
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60 text-[10px] font-mono">#${t}</span>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        async function openGadgetModal(itemId) {
-            const item = gadgetGlobalData.items.find(i => i.id === itemId);
-            if (!item) return;
-
-            const content = document.getElementById('modal-gadget-content');
-            
-            // SPECIFICATIONS（アコーディオン対応）
-            let specsHtml = Object.entries(item.specs || {}).map(([k, v], idx) => {
-                if (typeof v === 'string') {
-                    return `
-                        <div class="flex justify-between py-2 border-b border-slate-200 text-xs font-mono">
-                            <span class="text-slate-500">${k}:</span>
-                            <span class="text-slate-900 font-bold">${v}</span>
-                        </div>
-                    `;
-                }
-
-                if (typeof v === 'object' && v !== null) {
-                    const detailId = `gadget-spec-detail-${idx}`;
-                    const detailsList = Object.entries(v.details || {}).map(([subK, subV]) => `
-                        <div class="flex flex-col sm:flex-row sm:justify-between py-1 text-[11px] font-mono text-slate-600 border-b border-slate-100 last:border-none gap-0.5 sm:gap-2">
-                            <span class="text-slate-400 font-medium">• ${subK}:</span>
-                            <span class="text-slate-800 font-semibold text-right">${subV}</span>
-                        </div>
-                    `).join('');
-
-                    return `
-                        <div class="border-b border-slate-200 py-1.5 font-mono text-xs">
-                            <button onclick="toggleGadgetSpecDetail('${detailId}')" class="w-full flex items-center justify-between hover:bg-slate-50 p-1.5 rounded-lg transition text-left group">
-                                <div class="flex items-center gap-2 min-w-0 pr-2">
-                                    <i id="${detailId}-icon" class="fa-solid fa-chevron-right text-[10px] text-[#fca73f] transition-transform duration-200 flex-shrink-0"></i>
-                                    <span class="text-slate-500 flex-shrink-0">${k}:</span>
-                                    <span class="text-slate-900 font-bold truncate">${v.summary || ''}</span>
-                                </div>
-                                <span class="text-[10px] font-bold text-[#fca73f] group-hover:underline flex-shrink-0">DETAILS</span>
-                            </button>
-
-                            <div id="${detailId}" class="hidden pl-6 pr-2 py-2 mt-1 bg-slate-50 rounded-xl space-y-0.5 border border-slate-200/80">
-                                ${detailsList}
-                            </div>
-                        </div>
-                    `;
-                }
-                return '';
-            }).join('');
-
-            // Markdown 記事の取得処理 (HTMLガード付き)
-            let markdownHtml = '';
-            if (item.article) {
-                try {
-                    const res = await fetch(item.article);
-                    if (res.ok) {
-                        const mdText = await res.text();
-                        if (mdText.trim().startsWith('<') || mdText.includes('<!DOCTYPE')) {
-                            markdownHtml = `
-                                <div class="pt-4 border-t border-slate-300">
-                                    <p class="text-xs font-mono text-slate-400 font-bold">// NO DETAILED LOG YET (${item.article})</p>
-                                </div>
-                            `;
-                        } else {
-                            markdownHtml = `
-                                <div class="pt-4 border-t border-slate-300">
-                                    <h3 class="text-xs font-mono font-bold text-[#fca73f] uppercase mb-3">// DETAILED LOG & VERIFICATION</h3>
-                                    <article class="prose prose-slate max-w-none text-xs font-sans leading-relaxed bg-white p-4 rounded-xl border border-slate-300">
-                                        ${marked.parse(mdText)}
-                                    </article>
-                                </div>
-                            `;
-                        }
-                    }
-                } catch (e) {
-                    console.warn('[Markdown Fetch Error]', e);
-                }
-            }
-
-            content.innerHTML = `
-                <div class="space-y-5">
-                    <div class="h-48 rounded-2xl overflow-hidden border border-slate-300 shadow-md">
-                        <img src="${item.image || '/heroImage/profile.webp'}" class="w-full h-full object-cover">
-                    </div>
-
-                    <div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold ${item.statusColor}">${item.status}</span>
-                        <h2 class="text-2xl font-bold font-mono text-slate-900 mt-1">${item.name}</h2>
-                        <p class="text-xs font-mono text-slate-500">${item.model}</p>
-                    </div>
-
-                    <p class="text-slate-700 text-sm font-sans leading-relaxed">${item.summary || ''}</p>
-
-                    <!-- SPECIFICATIONS -->
-                    <div class="bg-white rounded-2xl p-4 border border-slate-300 space-y-1">
-                        <h3 class="text-xs font-mono font-bold text-[#fca73f] uppercase mb-2">// HARDWARE SPECIFICATIONS</h3>
-                        ${specsHtml}
-                    </div>
-
-                    <!-- MARKDOWN LOG -->
-                    ${markdownHtml}
-                </div>
-            `;
-
-            // モーダルのオープン
-            const overlay = document.getElementById('gadget-modal-overlay');
-            const modal = document.getElementById('gadget-modal');
-            overlay.classList.remove('hidden');
-            setTimeout(() => modal.classList.remove('translate-x-full'), 10);
-        }
-
-        function closeGadgetModal() {
-            const overlay = document.getElementById('gadget-modal-overlay');
-            const modal = document.getElementById('gadget-modal');
-            modal.classList.add('translate-x-full');
-            setTimeout(() => overlay.classList.add('hidden'), 300);
-        }
-
-        function toggleGadgetSpecDetail(detailId) {
-            const detailEl = document.getElementById(detailId);
-            const iconEl = document.getElementById(`${detailId}-icon`);
-            if (!detailEl) return;
-
-            detailEl.classList.toggle('hidden');
-            if (iconEl) {
-                iconEl.classList.toggle('rotate-90');
-            }
-        }
     </script>
 </body>
 </html>

@@ -127,7 +127,7 @@
     </footer>
 
     <!-- Detail Modal Inspector -->
-    <div id="device-modal-overlay" onclick="closeDeviceModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden transition-opacity duration-300"></div>
+    <div id="device-modal-overlay" onclick="Catalog.close()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden transition-opacity duration-300"></div>
 
     <aside id="device-modal" class="fixed top-0 right-0 bottom-0 w-full sm:w-[600px] bg-[#f7f4eb] border-l border-slate-300 z-50 transform translate-x-full transition-transform duration-300 ease-in-out p-6 overflow-y-auto flex flex-col justify-between shadow-2xl">
         <div>
@@ -136,7 +136,7 @@
                     <i class="fa-solid fa-microchip"></i>
                     <span>DEVICE_INSPECTOR</span>
                 </div>
-                <button onclick="closeDeviceModal()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-mono text-xs transition border border-slate-300 flex items-center gap-1.5">
+                <button onclick="Catalog.close()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-mono text-xs transition border border-slate-300 flex items-center gap-1.5">
                     <span>ESC</span>
                     <i class="fa-solid fa-xmark text-[10px]"></i>
                 </button>
@@ -165,227 +165,16 @@
     <script>
         initLogArticles('/smartphone/articles/list.json', '// SMARTPHONE_LOG_READER');
     </script>
+    <script src="/js/catalog.js?v=20261202-1"></script>
     <script>
-        let smartphoneData = null;
-        let activeFilter = 'all';
-
-        document.addEventListener('DOMContentLoaded', () => {
-            try {
-                const el = document.getElementById('data-smartphone');
-                if (!el) return;
-
-                smartphoneData = JSON.parse(el.textContent.trim());
-
-                if (smartphoneData.description) {
-                    const descEl = document.getElementById('section-desc');
-                    if (descEl) descEl.innerText = smartphoneData.description;
-                }
-
-                renderFilters();
-                renderDevices();
-
-            } catch (e) {
-                console.error('[Smartphone Data Parse Error]', e);
-            }
+        Catalog.init({
+            dataId: 'data-smartphone',
+            itemsKey: 'devices',
+            ids: { desc: 'section-desc', filters: 'device-filters', grid: 'device-cards-grid', overlay: 'device-modal-overlay', modal: 'device-modal', content: 'modal-device-content' },
+            card: 'media',
+            cardSpecRows: [['OS', 'os'], ['SoC', 'soc'], ['RAM/ROM', 'ramRom']],
+            markdownHeading: '// DETAILED LOG & BENCHMARK'
         });
-
-        function renderFilters() {
-            const container = document.getElementById('device-filters');
-            if (!container || !smartphoneData.categories) return;
-
-            container.innerHTML = smartphoneData.categories.map(cat => `
-                <button onclick="filterDevices('${cat.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold transition flex items-center gap-2 ${activeFilter === cat.id ? 'bg-slate-900 text-[#fca73f] shadow-md' : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100'}">
-                    <i class="${cat.icon}"></i>
-                    <span>${cat.label}</span>
-                </button>
-            `).join('');
-        }
-
-        function filterDevices(catId) {
-            activeFilter = catId;
-            renderFilters();
-            renderDevices();
-        }
-
-        function renderDevices() {
-            const grid = document.getElementById('device-cards-grid');
-            if (!grid || !smartphoneData.devices) return;
-
-            const filtered = activeFilter === 'all' 
-                ? smartphoneData.devices 
-                : smartphoneData.devices.filter(d => d.category === activeFilter);
-
-            grid.innerHTML = filtered.map(d => `
-                <div onclick="openDeviceModal('${d.id}')" class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden backdrop-blur-md shadow-xl hover:border-[#fca73f]/50 transition duration-300 cursor-pointer flex flex-col justify-between group">
-                    <div>
-                        <!-- 画像 ＆ ステータスバッジ -->
-                        <div class="h-48 bg-slate-950 relative overflow-hidden">
-                            <img src="${d.image || '/heroImage/profile.webp'}" alt="${d.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                            <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold border backdrop-blur-md ${d.statusColor || 'bg-[#fca73f]/20 border-[#fca73f]/40 text-[#fca73f]'}">
-                                ${d.status}
-                            </span>
-                        </div>
-
-                        <!-- 端末情報 -->
-                        <div class="p-5 space-y-3">
-                            <div>
-                                <div class="text-[10px] font-mono text-[#fca73f] font-bold uppercase tracking-wider">${d.model || ''}</div>
-                                <h2 class="text-lg font-bold font-mono text-white group-hover:text-[#fca73f] transition">${d.name}</h2>
-                            </div>
-
-                            <!-- スペックサマリー -->
-                            <div class="bg-slate-950/60 rounded-xl p-3 border border-slate-800 space-y-1 font-mono text-[11px]">
-                                <div class="flex justify-between"><span class="text-slate-500">OS:</span><span class="text-slate-200 truncate pl-2">${d.os || '--'}</span></div>
-                                <div class="flex justify-between"><span class="text-slate-500">SoC:</span><span class="text-slate-200 truncate pl-2">${d.soc || '--'}</span></div>
-                                <div class="flex justify-between"><span class="text-slate-500">RAM/ROM:</span><span class="text-slate-200 truncate pl-2">${d.ramRom || '--'}</span></div>
-                            </div>
-
-                            <p class="text-slate-400 text-xs line-clamp-2 font-sans pt-1 leading-relaxed">${d.summary || ''}</p>
-                        </div>
-                    </div>
-
-                    <!-- タグ一覧 -->
-                    <div class="p-5 pt-0 flex flex-wrap gap-1.5">
-                        ${(d.tags || []).map(t => `
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60 text-[10px] font-mono">#${t}</span>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        async function openDeviceModal(deviceId) {
-            const d = smartphoneData.devices.find(item => item.id === deviceId);
-            if (!d) return;
-
-            const content = document.getElementById('modal-device-content');
-            
-            // 基本スペックの表示テンプレート
-            // SPECIFICATIONS の動的レンダリング（アコーディオン対応）
-            let specsHtml = Object.entries(d.specs || {}).map(([k, v], idx) => {
-                // 文字列の場合：従来のシンプル表示
-                if (typeof v === 'string') {
-                    return `
-                        <div class="flex justify-between py-2 border-b border-slate-200 text-xs font-mono">
-                            <span class="text-slate-500">${k}:</span>
-                            <span class="text-slate-900 font-bold">${v}</span>
-                        </div>
-                    `;
-                }
-
-                // オブジェクトの場合：クリックで展開するアコーディオン表示
-                if (typeof v === 'object' && v !== null) {
-                    const detailId = `spec-detail-${idx}`;
-                    const detailsList = Object.entries(v.details || {}).map(([subK, subV]) => `
-                        <div class="flex flex-col sm:flex-row sm:justify-between py-1 text-[11px] font-mono text-slate-600 border-b border-slate-100 last:border-none gap-0.5 sm:gap-2">
-                            <span class="text-slate-400 font-medium">• ${subK}:</span>
-                            <span class="text-slate-800 font-semibold text-right">${subV}</span>
-                        </div>
-                    `).join('');
-
-                    return `
-                        <div class="border-b border-slate-200 py-1.5 font-mono text-xs">
-                            <button onclick="toggleSpecDetail('${detailId}')" class="w-full flex items-center justify-between hover:bg-slate-50 p-1.5 rounded-lg transition text-left group">
-                                <div class="flex items-center gap-2 min-w-0 pr-2">
-                                    <i id="${detailId}-icon" class="fa-solid fa-chevron-right text-[10px] text-[#fca73f] transition-transform duration-200 flex-shrink-0"></i>
-                                    <span class="text-slate-500 flex-shrink-0">${k}:</span>
-                                    <span class="text-slate-900 font-bold truncate">${v.summary || ''}</span>
-                                </div>
-                                <span class="text-[10px] font-bold text-[#fca73f] group-hover:underline flex-shrink-0">DETAILS</span>
-                            </button>
-
-                            <!-- アコーディオン展開エリア -->
-                            <div id="${detailId}" class="hidden pl-6 pr-2 py-2 mt-1 bg-slate-50 rounded-xl space-y-0.5 border border-slate-200/80">
-                                ${detailsList}
-                            </div>
-                        </div>
-                    `;
-                }
-                return '';
-            }).join('');
-
-            // Markdown 記事の取得処理
-            let markdownHtml = '';
-            if (d.article) {
-                try {
-                    const res = await fetch(d.article);
-                    if (res.ok) {
-                        const mdText = await res.text();
-                        
-                        // ★ HTML（404フォールバック等）が返ってきた場合は描画しないガード処理
-                        if (mdText.trim().startsWith('<') || mdText.includes('<!DOCTYPE')) {
-                            console.warn(`[Markdown Warning] ${d.article} が存在しないか、HTMLが返されました。`);
-                            markdownHtml = `
-                                <div class="pt-4 border-t border-slate-300">
-                                    <p class="text-xs font-mono text-slate-400 font-bold">// NO DETAILED LOG YET (${d.article})</p>
-                                </div>
-                            `;
-                        } else {
-                            markdownHtml = `
-                                <div class="pt-4 border-t border-slate-300">
-                                    <h3 class="text-xs font-mono font-bold text-[#fca73f] uppercase mb-3">// DETAILED LOG & BENCHMARK</h3>
-                                    <article class="prose prose-slate max-w-none text-xs font-sans leading-relaxed bg-white p-4 rounded-xl border border-slate-300">
-                                        ${marked.parse(mdText)}
-                                    </article>
-                                </div>
-                            `;
-                        }
-                    }
-                } catch (e) {
-                    console.warn('[Markdown Fetch Error]', e);
-                }
-            }
-
-            content.innerHTML = `
-                <div class="space-y-5">
-                    <div class="h-48 rounded-2xl overflow-hidden border border-slate-300 shadow-md">
-                        <img src="${d.image || '/heroImage/profile.webp'}" class="w-full h-full object-cover">
-                    </div>
-
-                    <div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold ${d.statusColor}">${d.status}</span>
-                        <h2 class="text-2xl font-bold font-mono text-slate-900 mt-1">${d.name}</h2>
-                        <p class="text-xs font-mono text-slate-500">${d.model}</p>
-                    </div>
-
-                    <p class="text-slate-700 text-sm font-sans leading-relaxed">${d.summary || ''}</p>
-
-                    <!-- SPECIFICATIONS -->
-                    <div class="bg-white rounded-2xl p-4 border border-slate-300 space-y-2">
-                        <h3 class="text-xs font-mono font-bold text-[#fca73f] uppercase">// HARDWARE SPECIFICATIONS</h3>
-                        ${specsHtml}
-                    </div>
-
-                    <!-- MARKDOWN LOG -->
-                    ${markdownHtml}
-                </div>
-            `;
-
-            // モーダルのオープン
-            const overlay = document.getElementById('device-modal-overlay');
-            const modal = document.getElementById('device-modal');
-            overlay.classList.remove('hidden');
-            setTimeout(() => modal.classList.remove('translate-x-full'), 10);
-        }
-
-        function closeDeviceModal() {
-            const overlay = document.getElementById('device-modal-overlay');
-            const modal = document.getElementById('device-modal');
-            modal.classList.add('translate-x-full');
-            setTimeout(() => overlay.classList.add('hidden'), 300);
-        }
-
-        // スペック詳細のアコーディオン開閉トグル
-        function toggleSpecDetail(detailId) {
-            const detailEl = document.getElementById(detailId);
-            const iconEl = document.getElementById(`${detailId}-icon`);
-            if (!detailEl) return;
-
-            detailEl.classList.toggle('hidden');
-            if (iconEl) {
-                iconEl.classList.toggle('rotate-90');
-            }
-        }
     </script>
 </body>
 </html>

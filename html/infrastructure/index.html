@@ -187,7 +187,7 @@
     </footer>
 
     <!-- Detail Modal Inspector -->
-    <div id="infra-modal-overlay" onclick="closeInfraModal()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden transition-opacity duration-300"></div>
+    <div id="infra-modal-overlay" onclick="Catalog.close()" class="fixed inset-0 bg-slate-950/70 backdrop-blur-sm z-50 hidden transition-opacity duration-300"></div>
 
     <aside id="infra-modal" class="fixed top-0 right-0 bottom-0 w-full sm:w-[600px] bg-[#f7f4eb] border-l border-slate-300 z-50 transform translate-x-full transition-transform duration-300 ease-in-out p-6 overflow-y-auto flex flex-col justify-between shadow-2xl">
         <div>
@@ -195,7 +195,7 @@
                 <div class="flex items-center gap-2 font-mono text-xs text-[#fca73f] font-bold">
                     <span>// SERVICE_INSPECTOR</span>
                 </div>
-                <button onclick="closeInfraModal()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-mono text-xs transition border border-slate-300 flex items-center gap-1.5">
+                <button onclick="Catalog.close()" class="px-2.5 py-1 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-mono text-xs transition border border-slate-300 flex items-center gap-1.5">
                     <span>ESC</span>
                     <span class="text-[10px]">✕</span>
                 </button>
@@ -224,35 +224,21 @@
     <script>
         initLogArticles('/infrastructure/articles/list.json', '// INFRASTRUCTURE_LOG_READER');
     </script>
+    <script src="/js/catalog.js?v=20261202-1"></script>
     <script>
-        let infraGlobalData = null;
-        let activeInfraFilter = 'all';
-
-        document.addEventListener('DOMContentLoaded', () => {
-            try {
-                const el = document.getElementById('data-infra');
-                if (!el) return;
-
-                const text = el.textContent.trim();
-                if (text.startsWith('<') || text.includes('<!DOCTYPE')) {
-                    console.error('[SSI Error] config_infrastructure.json の読み込みに失敗しました。');
-                    return;
-                }
-
-                infraGlobalData = JSON.parse(text);
-
-                if (infraGlobalData.sectionTitle) {
-                    const titleEl = document.getElementById('infra-title');
-                    if (titleEl) titleEl.innerText = infraGlobalData.sectionTitle;
-                }
-                if (infraGlobalData.description) {
-                    const descEl = document.getElementById('infra-desc');
-                    if (descEl) descEl.innerText = infraGlobalData.description;
-                }
-
+        Catalog.init({
+            dataId: 'data-infra',
+            itemsKey: 'services',
+            ids: { title: 'infra-title', desc: 'infra-desc', filters: 'infra-filters', grid: 'infra-services-grid', overlay: 'infra-modal-overlay', modal: 'infra-modal', content: 'modal-infra-content' },
+            card: 'service',
+            iconMode: 'renderIcon',
+            filterBtnClass: 'whitespace-nowrap',
+            markdownHeading: '// DEPLOYMENT & CONFIGURATION LOG',
+            noLogLabel: '// NO DETAILED VERIFICATION LOG YET',
+            onData: (data) => {
                 // トポロジー情報の反映
-                if (infraGlobalData.topology) {
-                    const top = infraGlobalData.topology;
+                if (data.topology) {
+                    const top = data.topology;
                     if (top.router) {
                         if (top.router.name) document.getElementById('topo-router-name').innerText = top.router.name;
                         if (top.router.type) document.getElementById('topo-router-type').innerText = top.router.type;
@@ -269,173 +255,8 @@
                         if (top.vpn.domain) document.getElementById('topo-vpn-domain').innerText = top.vpn.domain;
                     }
                 }
-
-                renderInfraFilters();
-                renderInfraServices();
-
-            } catch (e) {
-                console.error('[Infra Data Parse Error]', e);
             }
         });
-
-        function renderInfraFilters() {
-            const container = document.getElementById('infra-filters');
-            if (!container || !infraGlobalData.categories) return;
-
-            container.innerHTML = infraGlobalData.categories.map(cat => `
-                <button onclick="filterInfraServices('${cat.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold transition flex items-center gap-2 whitespace-nowrap ${activeInfraFilter === cat.id ? 'bg-slate-900 text-[#fca73f] shadow-md' : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100'}">
-                    ${renderIcon(cat.icon)}
-                    <span>${cat.label}</span>
-                </button>
-            `).join('');
-        }
-
-        function filterInfraServices(catId) {
-            activeInfraFilter = catId;
-            renderInfraFilters();
-            renderInfraServices();
-        }
-
-        function renderInfraServices() {
-            const grid = document.getElementById('infra-services-grid');
-            if (!grid || !infraGlobalData.services) return;
-
-            const filtered = activeInfraFilter === 'all' 
-                ? infraGlobalData.services 
-                : infraGlobalData.services.filter(s => s.category === activeInfraFilter);
-
-            grid.innerHTML = filtered.map(item => `
-                <div onclick="openInfraModal('${item.id}')" class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 backdrop-blur-md shadow-xl hover:border-[#fca73f]/50 transition duration-300 cursor-pointer flex flex-col justify-between group">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between">
-                            <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold border backdrop-blur-md ${item.statusColor || 'bg-[#fca73f]/20 border-[#fca73f]/40 text-[#fca73f]'}">
-                                ${item.status}
-                            </span>
-                            <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">${item.type || 'Container'}</span>
-                        </div>
-
-                        <div>
-                            <h3 class="text-lg font-bold font-mono text-white group-hover:text-[#fca73f] transition">${item.name}</h3>
-                            <p class="text-slate-400 text-xs line-clamp-2 font-sans mt-2 leading-relaxed">${item.summary || ''}</p>
-                        </div>
-
-                        ${item.ports && item.ports.length > 0 ? `
-                            <div class="flex flex-wrap gap-1 font-mono text-[10px]">
-                                <span class="text-slate-500 py-0.5 pr-1">PORTS:</span>
-                                ${item.ports.map(p => `<span class="px-1.5 py-0.5 rounded bg-slate-950 text-[#fca73f] border border-slate-800">${p}</span>`).join('')}
-                            </div>
-                        ` : ''}
-                    </div>
-
-                    <div class="pt-4 mt-4 border-t border-slate-800 flex flex-wrap gap-1.5">
-                        ${(item.tags || []).map(t => `
-                            <span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60 text-[10px] font-mono">#${t}</span>
-                        `).join('')}
-                    </div>
-                </div>
-            `).join('');
-        }
-
-        async function openInfraModal(itemId) {
-            const item = infraGlobalData.services.find(i => i.id === itemId);
-            if (!item) return;
-
-            const content = document.getElementById('modal-infra-content');
-
-            // 1. スタック内コンテナ一覧のHTML生成
-            let containersHtml = '';
-            if (Array.isArray(item.containers) && item.containers.length > 0) {
-                containersHtml = `
-                    <div class="bg-slate-900 rounded-2xl p-4 border border-slate-800 space-y-3 font-mono text-xs text-white shadow-inner">
-                        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
-                            <span class="font-bold text-[#fca73f] uppercase">// STACK CONTAINERS (${item.containers.length})</span>
-                            <span class="text-[10px] text-slate-400">RUNTIME NODES</span>
-                        </div>
-                        <div class="space-y-2.5">
-                            ${item.containers.map(c => `
-                                <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-3 space-y-1.5">
-                                    <div class="flex items-center justify-between gap-2">
-                                        <div class="flex items-center gap-2 min-w-0">
-                                            <span class="font-bold text-slate-100 truncate">${c.name}</span>
-                                            ${c.role ? `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[9px] flex-shrink-0">${c.role}</span>` : ''}
-                                        </div>
-                                        <span class="px-2 py-0.5 rounded text-[9px] font-bold border flex-shrink-0 ${c.statusColor || 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400'}">
-                                            ${c.status}
-                                        </span>
-                                    </div>
-                                    <div class="text-[10px] text-slate-400 truncate" title="${c.image}">
-                                        IMAGE: <span class="text-slate-300">${c.image}</span>
-                                    </div>
-                                    ${(c.ports && c.ports.length > 0) ? `
-                                        <div class="flex flex-wrap items-center gap-1 pt-1">
-                                            <span class="text-[9px] text-slate-500">PORTS:</span>
-                                            ${c.ports.map(p => `<span class="px-1.5 py-0.5 rounded bg-slate-900 text-[#fca73f] border border-slate-800 text-[9px]">${p}</span>`).join('')}
-                                        </div>
-                                    ` : ''}
-                                </div>
-                            `).join('')}
-                        </div>
-                    </div>
-                `;
-            }
-
-            // 2. Markdown 記事の取得処理
-            let markdownHtml = '';
-            if (item.article) {
-                try {
-                    const res = await fetch(item.article);
-                    if (res.ok) {
-                        const mdText = await res.text();
-                        if (mdText.trim().startsWith('<') || mdText.includes('<!DOCTYPE')) {
-                            markdownHtml = `
-                                <div class="pt-4 border-t border-slate-300">
-                                    <p class="text-xs font-mono text-slate-400 font-bold">// NO DETAILED VERIFICATION LOG YET (${item.article})</p>
-                                </div>
-                            `;
-                        } else {
-                            markdownHtml = `
-                                <div class="pt-4 border-t border-slate-300 space-y-3">
-                                    <h3 class="text-xs font-mono font-bold text-[#fca73f] uppercase">// DEPLOYMENT & CONFIGURATION LOG</h3>
-                                    <article class="prose prose-slate max-w-none text-xs font-sans leading-relaxed bg-white p-4 rounded-xl border border-slate-300">
-                                        ${marked.parse(mdText)}
-                                    </article>
-                                </div>
-                            `;
-                        }
-                    }
-                } catch (e) {
-                    console.warn('[Markdown Fetch Error]', e);
-                }
-            }
-
-            content.innerHTML = `
-                <div class="space-y-5">
-                    <div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${item.statusColor}">${item.status}</span>
-                        <h2 class="text-2xl font-bold font-mono text-slate-900 mt-2">${item.name}</h2>
-                        <p class="text-xs font-mono text-slate-500">${item.type || 'Infrastructure Stack'}</p>
-                    </div>
-
-                    ${item.summary ? `<p class="text-slate-700 text-sm font-sans leading-relaxed">${item.summary}</p>` : ''}
-
-                    ${containersHtml}
-
-                    ${markdownHtml}
-                </div>
-            `;
-
-            const overlay = document.getElementById('infra-modal-overlay');
-            const modal = document.getElementById('infra-modal');
-            overlay.classList.remove('hidden');
-            setTimeout(() => modal.classList.remove('translate-x-full'), 10);
-        }
-
-        function closeInfraModal() {
-            const overlay = document.getElementById('infra-modal-overlay');
-            const modal = document.getElementById('infra-modal');
-            modal.classList.add('translate-x-full');
-            setTimeout(() => overlay.classList.add('hidden'), 300);
-        }
     </script>
 </body>
 </html>
