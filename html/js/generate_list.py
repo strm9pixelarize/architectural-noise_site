@@ -2,8 +2,10 @@
 """articles 配下の Markdown から list.json を自動生成する。
 
 使い方:
-    python3 generate_list.py            # このスクリプトの場所を基準に html/articles を走査
-    python3 generate_list.py /path/to/html/articles
+    python3 generate_list.py            # このスクリプトの場所を基準に html/ を走査
+    python3 generate_list.py /path/to/html
+
+走査対象は html/<セクション>/articles/ の形のフォルダ（セクションごとの articles）。
 
 各 .md の先頭に YAML フロントマターでメタデータを書く:
 
@@ -19,7 +21,7 @@
 生成される list.json の仕様（全カテゴリ共通）:
     id, date (YYYY-MM-DD), category, title, summary, thumbnail, file, tags
     - id はファイル名（拡張子なし）から自動。フロントマターで id: を書けば上書き可
-    - file は /articles/<カテゴリフォルダ>/<ファイル名> を自動生成
+    - file は /<セクション>/articles/<ファイル名> を自動生成
     - date はドット区切り (2026.08.20) で書いても ISO 形式に正規化する
     - 日付の新しい順に並ぶ（openInspector の「最新記事」は先頭 = 最新になる）
 
@@ -76,24 +78,32 @@ def normalize_date(value: str) -> str:
 
 def main() -> int:
     if len(sys.argv) > 1:
-        articles_dir = Path(sys.argv[1])
+        html_dir = Path(sys.argv[1])
     else:
-        articles_dir = Path(__file__).resolve().parent / "html" / "articles"
-    if not articles_dir.is_dir():
-        print(f"articles フォルダが見つかりません: {articles_dir}")
+        # このスクリプトは html/js/ に置く前提。2つ上が html/ 本体。
+        html_dir = Path(__file__).resolve().parent.parent
+    if not html_dir.is_dir():
+        print(f"html フォルダが見つかりません: {html_dir}")
         return 1
 
     warnings = []
-    for category_dir in sorted(p for p in articles_dir.iterdir() if p.is_dir()):
+    section_dirs = sorted(
+        p for p in html_dir.iterdir() if p.is_dir() and (p / "articles").is_dir()
+    )
+    if not section_dirs:
+        print(f"articles を持つセクションが見つかりません: {html_dir}")
+        return 1
+    for section_dir in section_dirs:
+        category_dir = section_dir / "articles"
         entries = []
         for md in sorted(category_dir.glob("*.md")):
             meta = parse_front_matter(md.read_text(encoding="utf-8"))
             if meta is None:
-                warnings.append(f"スキップ（フロントマターなし）: {category_dir.name}/{md.name}")
+                warnings.append(f"スキップ（フロントマターなし）: {section_dir.name}/{md.name}")
                 continue
             missing = [k for k in REQUIRED if not meta.get(k)]
             if missing:
-                warnings.append(f"スキップ（{', '.join(missing)} が空）: {category_dir.name}/{md.name}")
+                warnings.append(f"スキップ（{', '.join(missing)} が空）: {section_dir.name}/{md.name}")
                 continue
             tags = meta.get("tags", [])
             if isinstance(tags, str):
@@ -101,17 +111,17 @@ def main() -> int:
             entries.append({
                 "id": str(meta.get("id") or md.stem),
                 "date": normalize_date(meta.get("date", "")),
-                "category": str(meta.get("category") or category_dir.name.upper()),
+                "category": str(meta.get("category") or section_dir.name.upper()),
                 "title": str(meta["title"]),
                 "summary": str(meta.get("summary", "")),
                 "thumbnail": str(meta.get("thumbnail") or meta.get("image", "")),
-                "file": f"/articles/{category_dir.name}/{md.name}",
+                "file": f"/{section_dir.name}/articles/{md.name}",
                 "tags": tags,
             })
         entries.sort(key=lambda e: e["date"], reverse=True)
         out = category_dir / "list.json"
         out.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-        print(f"{category_dir.name}: {len(entries)} 件 -> {out}")
+        print(f"{section_dir.name}: {len(entries)} 件 -> {out}")
 
     for w in warnings:
         print("警告:", w)
