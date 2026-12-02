@@ -39,7 +39,7 @@
             backdrop-filter: blur(8px);
         }
         /* ヒーロー演出: 3つの動詞が1個ずつ出て、最後にキャッチフレーズが約15秒残る (周期25.5秒) */
-        .cast-stage { position: relative; }
+        .cast-stage { position: relative; font-size: min(4rem, 6.1vw); }
         .cast-sizer { display: block; visibility: hidden; }
         .cast-act-media { max-height: 100%; max-width: min(92%, 560px); object-fit: contain; border-radius: 1rem; }
         .cast-act {
@@ -55,7 +55,7 @@
             8% { opacity: 1; transform: translateY(0); }
             11.4%, 100% { opacity: 0; transform: translateY(-8px); }
         }
-        .cast-act.a4 { animation-name: cast-sub; animation-delay: 8.7s; white-space: nowrap; font-size: min(4rem, 6.1vw); }
+        .cast-act.a4 { animation-name: cast-sub; animation-delay: 8.7s; white-space: nowrap; }
         @keyframes cast-sub {
             0% { opacity: 0; transform: translateY(10px); }
             2.4% { opacity: 1; transform: translateY(0); }
@@ -131,7 +131,7 @@
                 <span>SELF-MADE ANDROID APP // ON AIR</span>
             </div>
 
-            <h1 class="cast-stage font-extrabold font-mono leading-[1.05] text-6xl sm:text-7xl lg:text-8xl text-white">
+            <h1 class="cast-stage font-extrabold font-mono leading-[1.05] text-white">
                 <span class="cast-sizer" aria-hidden="true">届ける。</span>
                 <span class="cast-act a1">聴く<span class="text-[#fca73f]">、</span></span>
                 <span class="cast-act a2">見る<span class="text-[#fca73f]">、</span></span>
