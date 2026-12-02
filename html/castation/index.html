@@ -38,19 +38,32 @@
             border: 1px solid rgba(252, 167, 63, 0.22);
             backdrop-filter: blur(8px);
         }
-        .cast-hero-line { opacity: 0; animation: cast-hero-cycle 7s ease-in-out infinite; }
-        .cast-hero-line.d1 { animation-delay: 0s; }
-        .cast-hero-line.d2 { animation-delay: 0.55s; }
-        .cast-hero-line.d3 { animation-delay: 1.1s; }
-        .cast-hero-sub { opacity: 0; animation: cast-hero-cycle 7s ease-in-out infinite; animation-delay: 1.65s; }
-        @keyframes cast-hero-cycle {
+        /* ヒーロー演出: 3つの動詞が1個ずつ出て、最後にキャッチフレーズが約15秒残る (周期25.5秒) */
+        .cast-stage { position: relative; height: 1.15em; }
+        .cast-act {
+            position: absolute; inset: 0;
+            display: flex; align-items: center; justify-content: center;
+            opacity: 0; animation: cast-verb 25.5s ease-in-out infinite;
+        }
+        .cast-act.a2 { animation-delay: 2.9s; }
+        .cast-act.a3 { animation-delay: 5.8s; }
+        @keyframes cast-verb {
             0% { opacity: 0; transform: translateY(14px); }
-            10% { opacity: 1; transform: translateY(0); }
-            78% { opacity: 1; transform: translateY(0); }
-            90%, 100% { opacity: 0; transform: translateY(-8px); }
+            3.3% { opacity: 1; transform: translateY(0); }
+            8% { opacity: 1; transform: translateY(0); }
+            11.4%, 100% { opacity: 0; transform: translateY(-8px); }
+        }
+        .cast-hero-sub { opacity: 0; animation: cast-sub 25.5s ease-in-out infinite; animation-delay: 8.7s; }
+        @keyframes cast-sub {
+            0% { opacity: 0; transform: translateY(10px); }
+            2.4% { opacity: 1; transform: translateY(0); }
+            61.5% { opacity: 1; transform: translateY(0); }
+            64%, 100% { opacity: 0; transform: translateY(-6px); }
         }
         @media (prefers-reduced-motion: reduce) {
-            .cast-hero-line, .cast-hero-sub { animation: none; opacity: 1; }
+            .cast-stage { height: auto; }
+            .cast-act { position: static; animation: none; opacity: 1; }
+            .cast-hero-sub { animation: none; opacity: 1; }
         }
         .cast-shot {
             border: 1.5px dashed rgba(252, 167, 63, 0.4);
@@ -117,10 +130,10 @@
                 <span>SELF-MADE ANDROID APP // ON AIR</span>
             </div>
 
-            <h1 class="font-extrabold font-mono leading-[1.05] text-6xl sm:text-7xl lg:text-8xl text-white">
-                <span class="block cast-hero-line d1">聴く<span class="text-[#fca73f]">、</span></span>
-                <span class="block cast-hero-line d2">見る<span class="text-[#fca73f]">、</span></span>
-                <span class="block cast-glow cast-hero-line d3">届ける<span class="text-[#fca73f]">。</span></span>
+            <h1 class="cast-stage font-extrabold font-mono leading-[1.05] text-6xl sm:text-7xl lg:text-8xl text-white">
+                <span class="cast-act a1">聴く<span class="text-[#fca73f]">、</span></span>
+                <span class="cast-act a2">見る<span class="text-[#fca73f]">、</span></span>
+                <span class="cast-act a3 cast-glow">届ける<span class="text-[#fca73f]">。</span></span>
             </h1>
 
             <p class="cast-hero-sub text-xl sm:text-2xl font-mono font-bold text-slate-200">ラジオと音楽プレイヤーの融合。</p>
