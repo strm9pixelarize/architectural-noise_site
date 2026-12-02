@@ -39,7 +39,9 @@
             backdrop-filter: blur(8px);
         }
         /* ヒーロー演出: 3つの動詞が1個ずつ出て、最後にキャッチフレーズが約15秒残る (周期25.5秒) */
-        .cast-stage { position: relative; height: 1.15em; }
+        .cast-stage { position: relative; }
+        .cast-sizer { display: block; visibility: hidden; }
+        .cast-act-media { max-height: 100%; max-width: min(92%, 560px); object-fit: contain; border-radius: 1rem; }
         .cast-act {
             position: absolute; inset: 0;
             display: flex; align-items: center; justify-content: center;
@@ -53,7 +55,7 @@
             8% { opacity: 1; transform: translateY(0); }
             11.4%, 100% { opacity: 0; transform: translateY(-8px); }
         }
-        .cast-act.a4 { animation-name: cast-sub; animation-delay: 8.7s; font-size: 0.30em; letter-spacing: 0.02em; }
+        .cast-act.a4 { animation-name: cast-sub; animation-delay: 8.7s; }
         @keyframes cast-sub {
             0% { opacity: 0; transform: translateY(10px); }
             2.4% { opacity: 1; transform: translateY(0); }
@@ -61,9 +63,8 @@
             64%, 100% { opacity: 0; transform: translateY(-6px); }
         }
         @media (prefers-reduced-motion: reduce) {
-            .cast-stage { height: auto; }
+            .cast-sizer { display: none; }
             .cast-act { position: static; animation: none; opacity: 1; }
-            .cast-act.a4 { font-size: 0.5em; }
         }
         .cast-shot {
             border: 1.5px dashed rgba(252, 167, 63, 0.4);
@@ -131,10 +132,16 @@
             </div>
 
             <h1 class="cast-stage font-extrabold font-mono leading-[1.05] text-6xl sm:text-7xl lg:text-8xl text-white">
+                <span class="cast-sizer" aria-hidden="true">ラジオと音楽プレイヤーの融合。</span>
                 <span class="cast-act a1">聴く<span class="text-[#fca73f]">、</span></span>
                 <span class="cast-act a2">見る<span class="text-[#fca73f]">、</span></span>
                 <span class="cast-act a3 cast-glow">届ける<span class="text-[#fca73f]">。</span></span>
                 <span class="cast-act a4">ラジオと音楽プレイヤーの融合<span class="text-[#fca73f]">。</span></span>
+                <!--
+                  画像アクトの追加方法: 下の span を有効化すると、文字と同じ場所・同じフェードで画像を出せます。
+                  <span class="cast-act a5"><img class="cast-act-media" src="/castation/images/xxx.png" alt=""></span>
+                  a5 用の animation-delay と全体の周期 (25.5s) は、画像を入れるタイミングで合わせて調整します。
+                -->
             </h1>
 
             <p class="text-sm sm:text-base font-mono text-slate-400 max-w-2xl leading-relaxed mx-auto">
