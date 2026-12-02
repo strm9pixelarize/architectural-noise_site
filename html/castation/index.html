@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- Markdown & Highlight.js -->
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
@@ -21,8 +21,30 @@
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="/css/tailwind.css?v=20261116-2">
 <link rel="icon" href="/favicon.ico" data-favicon-blue="/favicon-blue.ico" class="site-favicon">
+
+    <!-- #Castation* 専用スタイル (このページだけ濃色・没入型) -->
+    <style>
+        .cast-bg {
+            background-color: #020617;
+            background-image:
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(252, 167, 63, 0.16), transparent),
+                linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+            background-size: 100% 100%, 32px 32px, 32px 32px;
+        }
+        .cast-glow { text-shadow: 0 0 32px rgba(252, 167, 63, 0.45), 0 0 90px rgba(252, 167, 63, 0.22); }
+        .cast-card {
+            background: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(252, 167, 63, 0.22);
+            backdrop-filter: blur(8px);
+        }
+        .cast-shot {
+            border: 1.5px dashed rgba(252, 167, 63, 0.4);
+            background: rgba(252, 167, 63, 0.05);
+        }
+    </style>
 </head>
-<body class="bg-[#f7f4eb] text-slate-800 min-h-screen font-sans bg-grid-pattern antialiased selection:bg-[#fca73f] selection:text-white flex flex-col">
+<body class="cast-bg text-slate-100 min-h-screen font-sans antialiased selection:bg-[#fca73f] selection:text-slate-950 flex flex-col">
     <!-- 音声再生用 -->
     <audio id="radio-audio" preload="none"></audio>
 
@@ -72,46 +94,128 @@
     </header>
 
     <!-- Main Content -->
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 flex-grow">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow w-full">
 
-        <!-- Title Section -->
-        <div class="space-y-3 border-b border-slate-300 pb-6">
-            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fca73f]/10 border border-[#fca73f]/30 text-[#fca73f] text-xs font-mono font-bold">
-                <span class="w-2 h-2 rounded-full bg-[#fca73f]"></span>
-                <span>CASTATION // RADIO & MUSIC PLAYER</span>
+        <!-- ===== HERO ===== -->
+        <section class="py-16 sm:py-24 space-y-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fca73f]/10 border border-[#fca73f]/40 text-[#fca73f] text-xs font-mono font-bold">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
+                <span>SELF-MADE ANDROID APP // ON AIR</span>
             </div>
-            <h1 class="text-3xl sm:text-4xl font-extrabold font-mono text-slate-900">Castation Dev Logs</h1>
-            <p class="text-sm font-mono text-slate-600 max-w-3xl leading-relaxed">
-                自作ラジオ＋音楽プレイヤーアプリ「#Castation*」の開発記録（枠のみ・内容はこれから）
-            </p>
-        </div>
 
-        <!-- Section Header & Category Filters -->
+            <h1 class="font-extrabold font-mono leading-[1.05] text-6xl sm:text-7xl lg:text-8xl text-white">
+                <span class="block">聴く<span class="text-[#fca73f]">、</span></span>
+                <span class="block">見る<span class="text-[#fca73f]">、</span></span>
+                <span class="block cast-glow">届ける<span class="text-[#fca73f]">。</span></span>
+            </h1>
+
+            <p class="text-xl sm:text-2xl font-mono font-bold text-slate-200">ラジオと音楽プレイヤーの融合。</p>
+
+            <p class="text-sm sm:text-base font-mono text-slate-400 max-w-2xl leading-relaxed">
+                #Castation* は、インターネットラジオと音楽プレイヤーを1つに融合した自作Androidアプリ。
+                AzuraCast のステーションを聴き、ライブラリの曲を再生し、リクエストを送り、ときには自分が DJ として生配信する。
+                「聴く側」と「届ける側」を、ひとつのアプリで行き来する。
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <button onclick="toggleRadioPlay()" class="px-6 py-3 rounded-2xl bg-[#fca73f] hover:bg-[#e09230] text-slate-950 font-mono font-bold text-sm transition shadow-[0_10px_36px_-10px_rgba(252,167,63,0.7)] flex items-center gap-2">
+                    <svg class="w-4 h-4 fill-current"><use href="/icons/sprites.svg#radio-play"></use></svg>
+                    ねるるの日常を聴く
+                </button>
+                <a href="#log-section" class="px-6 py-3 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-100 font-mono font-bold text-sm transition">
+                    開発ログを見る
+                </a>
+            </div>
+
+            <div class="flex flex-wrap gap-2 font-mono text-[11px] text-slate-400">
+                <span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/60">Android / Kotlin</span>
+                <span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/60">Jetpack Compose</span>
+                <span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/60">Media3</span>
+                <span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/60">AzuraCast</span>
+                <span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/60">Subsonic</span>
+            </div>
+        </section>
+
+        <!-- ===== 3つの柱 ===== -->
+        <section class="py-8 grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="cast-card rounded-3xl p-7 space-y-4">
+                <div class="text-4xl font-extrabold font-mono text-white">聴く<span class="text-[#fca73f]">。</span></div>
+                <ul class="space-y-2.5 text-sm font-mono text-slate-300 leading-relaxed">
+                    <li>・AzuraCast ステーション再生（複数局を登録可）</li>
+                    <li>・cast の健全版／全日中モード切替に対応</li>
+                    <li>・ライブラリ再生：フォルダ型ソース／Subsonic</li>
+                    <li>・シャッフル／リピート／倍速／スリープタイマー</li>
+                    <li>・再生用イコライザー（端末標準 audiofx）</li>
+                </ul>
+            </div>
+            <div class="cast-card rounded-3xl p-7 space-y-4">
+                <div class="text-4xl font-extrabold font-mono text-white">見る<span class="text-[#fca73f]">。</span></div>
+                <ul class="space-y-2.5 text-sm font-mono text-slate-300 leading-relaxed">
+                    <li>・全画面プレイヤー（再生中／アーティスト／歌詞／次の曲）</li>
+                    <li>・歌詞表示とアーティスト情報カード</li>
+                    <li>・ジャケットのグリッド表示と頭文字ジャンプ</li>
+                    <li>・お気に入り（スター）で自分の棚を作る</li>
+                    <li>・Material You ダイナミックカラー対応</li>
+                </ul>
+            </div>
+            <div class="cast-card rounded-3xl p-7 space-y-4">
+                <div class="text-4xl font-extrabold font-mono text-white">届ける<span class="text-[#fca73f]">。</span></div>
+                <ul class="space-y-2.5 text-sm font-mono text-slate-300 leading-relaxed">
+                    <li>・聴いている局へそのまま曲リクエスト</li>
+                    <li>・生配信：自分の AzuraCast へ DJ 接続</li>
+                    <li>・サウンドパッドでワンショットを重ねる</li>
+                    <li>・配信ミックス用 10バンド EQ（局ごとに保存）</li>
+                    <li>・ON AIR 表示とレベルメーター</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- ===== スクリーンショット (枠) ===== -->
+        <section class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+                <span class="text-[#fca73f]">✦</span>
+                <span>Screenshots</span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
+                <div class="cast-shot rounded-3xl aspect-[9/16] max-h-96 w-full flex items-center justify-center">
+                    <span class="font-mono text-xs text-[#fca73f]/70 tracking-widest">SCREENSHOT // PLAYER</span>
+                </div>
+                <div class="cast-shot rounded-3xl aspect-[9/16] max-h-96 w-full flex items-center justify-center">
+                    <span class="font-mono text-xs text-[#fca73f]/70 tracking-widest">SCREENSHOT // LIBRARY</span>
+                </div>
+                <div class="cast-shot rounded-3xl aspect-[9/16] max-h-96 w-full flex items-center justify-center">
+                    <span class="font-mono text-xs text-[#fca73f]/70 tracking-widest">SCREENSHOT // ON AIR</span>
+                </div>
+            </div>
+            <p class="text-xs font-mono text-slate-500">スクリーンショットは準備中。アプリの画面が入り次第、ここに並びます。</p>
+        </section>
+
+        <!-- ===== 開発ログ ===== -->
         <section id="log-section" class="contents">
-        <div class="space-y-4">
-            <div class="border-b border-slate-300 pb-4">
-                <h2 class="text-2xl font-bold tracking-tight text-slate-900 flex items-center gap-2 font-mono">
+        <div class="py-10 space-y-4">
+            <div class="border-b border-slate-800 pb-4">
+                <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
                     <span class="text-[#fca73f]">✦</span>
                     <span>Dev Logs</span>
                 </h2>
-                <p class="text-slate-500 text-sm mt-1">開発記録の一覧</p>
+                <p class="text-slate-400 text-sm mt-1">開発記録の一覧</p>
             </div>
 
             <div id="log-filters" class="flex flex-wrap gap-2"></div>
         </div>
 
         <!-- Articles Grid -->
-        <div id="log-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        <div id="log-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-16"></div>
         </section>
 
     </main>
 
     <!-- Footer Navigation -->
-    <footer class="mt-auto border-t border-slate-200 bg-white/80 backdrop-blur-md pt-8 pb-28">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 font-mono">
+    <footer class="mt-auto border-t border-slate-800 bg-slate-950/70 backdrop-blur-md pt-8 pb-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono">
             <div>
                 <span>© 2026 ARCHITECTURAL NOISE</span>
-                <span class="block text-[10px] text-slate-400 mt-0.5">Castation - Radio & Music Player</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5">Castation - Radio & Music Player</span>
             </div>
             <div id="footer-links" class="flex items-center gap-4"></div>
         </div>

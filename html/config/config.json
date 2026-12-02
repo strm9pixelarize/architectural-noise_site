@@ -245,7 +245,7 @@
       "date": "2026.12",
       "image": "./heroImage/tokyo_station.webp",
       "tags": ["Android", "Kotlin", "AzuraCast"],
-      "description": "ラジオと音楽プレイヤーを1つにした自作Androidアプリ「#Castation*」の開発記録ページ。（枠のみ・内容はこれから）",
+      "description": "聴く、見る、届ける。ラジオと音楽プレイヤーの融合。自作Androidアプリ「#Castation*」の公式ページ。",
       "page": "./castation/",
       "schematic": ""
     }
