@@ -38,6 +38,20 @@
             border: 1px solid rgba(252, 167, 63, 0.22);
             backdrop-filter: blur(8px);
         }
+        .cast-hero-line { opacity: 0; animation: cast-hero-cycle 7s ease-in-out infinite; }
+        .cast-hero-line.d1 { animation-delay: 0s; }
+        .cast-hero-line.d2 { animation-delay: 0.55s; }
+        .cast-hero-line.d3 { animation-delay: 1.1s; }
+        .cast-hero-sub { opacity: 0; animation: cast-hero-cycle 7s ease-in-out infinite; animation-delay: 1.65s; }
+        @keyframes cast-hero-cycle {
+            0% { opacity: 0; transform: translateY(14px); }
+            10% { opacity: 1; transform: translateY(0); }
+            78% { opacity: 1; transform: translateY(0); }
+            90%, 100% { opacity: 0; transform: translateY(-8px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .cast-hero-line, .cast-hero-sub { animation: none; opacity: 1; }
+        }
         .cast-shot {
             border: 1.5px dashed rgba(252, 167, 63, 0.4);
             background: rgba(252, 167, 63, 0.05);
@@ -97,27 +111,27 @@
     <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow w-full">
 
         <!-- ===== HERO ===== -->
-        <section class="py-16 sm:py-24 space-y-10">
+        <section class="py-16 sm:py-24 space-y-10 text-center">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fca73f]/10 border border-[#fca73f]/40 text-[#fca73f] text-xs font-mono font-bold">
                 <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
                 <span>SELF-MADE ANDROID APP // ON AIR</span>
             </div>
 
             <h1 class="font-extrabold font-mono leading-[1.05] text-6xl sm:text-7xl lg:text-8xl text-white">
-                <span class="block">聴く<span class="text-[#fca73f]">、</span></span>
-                <span class="block">見る<span class="text-[#fca73f]">、</span></span>
-                <span class="block cast-glow">届ける<span class="text-[#fca73f]">。</span></span>
+                <span class="block cast-hero-line d1">聴く<span class="text-[#fca73f]">、</span></span>
+                <span class="block cast-hero-line d2">見る<span class="text-[#fca73f]">、</span></span>
+                <span class="block cast-glow cast-hero-line d3">届ける<span class="text-[#fca73f]">。</span></span>
             </h1>
 
-            <p class="text-xl sm:text-2xl font-mono font-bold text-slate-200">ラジオと音楽プレイヤーの融合。</p>
+            <p class="cast-hero-sub text-xl sm:text-2xl font-mono font-bold text-slate-200">ラジオと音楽プレイヤーの融合。</p>
 
-            <p class="text-sm sm:text-base font-mono text-slate-400 max-w-2xl leading-relaxed">
+            <p class="text-sm sm:text-base font-mono text-slate-400 max-w-2xl leading-relaxed mx-auto">
                 #Castation* は、インターネットラジオと音楽プレイヤーを1つに融合した自作Androidアプリ。
                 AzuraCast のステーションを聴き、ライブラリの曲を再生し、リクエストを送り、ときには自分が DJ として生配信する。
                 「聴く側」と「届ける側」を、ひとつのアプリで行き来する。
             </p>
 
-            <div class="flex flex-wrap items-center gap-3">
+            <div class="flex flex-wrap items-center justify-center gap-3">
                 <button onclick="toggleRadioPlay()" class="px-6 py-3 rounded-2xl bg-[#fca73f] hover:bg-[#e09230] text-slate-950 font-mono font-bold text-sm transition shadow-[0_10px_36px_-10px_rgba(252,167,63,0.7)] flex items-center gap-2">
                     <svg class="w-4 h-4 fill-current"><use href="/icons/sprites.svg#radio-play"></use></svg>
                     ねるるの日常を聴く
@@ -127,7 +141,7 @@
                 </a>
             </div>
 
-            <div class="flex flex-wrap gap-2 font-mono text-[11px] text-slate-400">
+            <div class="flex flex-wrap justify-center gap-2 font-mono text-[11px] text-slate-400">
                 <span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/60">Android / Kotlin</span>
                 <span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/60">Jetpack Compose</span>
                 <span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/60">Media3</span>
