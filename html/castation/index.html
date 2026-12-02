@@ -53,7 +53,7 @@
             8% { opacity: 1; transform: translateY(0); }
             11.4%, 100% { opacity: 0; transform: translateY(-8px); }
         }
-        .cast-hero-sub { opacity: 0; animation: cast-sub 25.5s ease-in-out infinite; animation-delay: 8.7s; }
+        .cast-act.a4 { animation-name: cast-sub; animation-delay: 8.7s; font-size: 0.30em; letter-spacing: 0.02em; }
         @keyframes cast-sub {
             0% { opacity: 0; transform: translateY(10px); }
             2.4% { opacity: 1; transform: translateY(0); }
@@ -63,7 +63,7 @@
         @media (prefers-reduced-motion: reduce) {
             .cast-stage { height: auto; }
             .cast-act { position: static; animation: none; opacity: 1; }
-            .cast-hero-sub { animation: none; opacity: 1; }
+            .cast-act.a4 { font-size: 0.5em; }
         }
         .cast-shot {
             border: 1.5px dashed rgba(252, 167, 63, 0.4);
@@ -134,9 +134,8 @@
                 <span class="cast-act a1">聴く<span class="text-[#fca73f]">、</span></span>
                 <span class="cast-act a2">見る<span class="text-[#fca73f]">、</span></span>
                 <span class="cast-act a3 cast-glow">届ける<span class="text-[#fca73f]">。</span></span>
+                <span class="cast-act a4">ラジオと音楽プレイヤーの融合<span class="text-[#fca73f]">。</span></span>
             </h1>
-
-            <p class="cast-hero-sub text-xl sm:text-2xl font-mono font-bold text-slate-200">ラジオと音楽プレイヤーの融合。</p>
 
             <p class="text-sm sm:text-base font-mono text-slate-400 max-w-2xl leading-relaxed mx-auto">
                 #Castation* は、インターネットラジオと音楽プレイヤーを1つに融合した自作Androidアプリ。
