@@ -169,6 +169,36 @@
             </div>
         </section>
 
+
+        <!-- ===== NOW ON AIR ===== -->
+        <section class="py-6">
+            <div class="cast-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-center">
+                <img id="np-art" src="/heroImage/tokyo_station.webp" alt="Now Playing Artwork" loading="lazy" class="w-28 h-28 rounded-2xl object-cover border border-[#fca73f]/30 flex-shrink-0">
+                <div class="flex-1 min-w-0 w-full space-y-2 text-center sm:text-left">
+                    <div class="flex flex-wrap items-center justify-center sm:justify-start gap-x-2 gap-y-1 font-mono text-[11px]">
+                        <span id="np-live-dot" class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                        <span id="np-live-text" class="text-[#fca73f] font-bold tracking-widest">NOW ON AIR</span>
+                        <span class="text-slate-500">// ねるるの日常 (健全版)</span>
+                        <span id="np-listeners" class="text-slate-400"></span>
+                    </div>
+                    <div id="np-title" class="text-xl sm:text-2xl font-bold text-white truncate">Loading...</div>
+                    <div id="np-artist" class="font-mono text-sm text-slate-400 truncate">—</div>
+                    <div class="h-1.5 rounded bg-slate-800 overflow-hidden">
+                        <div id="np-bar" class="h-full bg-[#fca73f] rounded" style="width: 0%"></div>
+                    </div>
+                    <div class="flex justify-between font-mono text-[10px] text-slate-500">
+                        <span id="np-elapsed">0:00</span>
+                        <span id="np-duration">0:00</span>
+                    </div>
+                    <div id="np-next" class="font-mono text-[11px] text-slate-500 truncate"></div>
+                </div>
+                <button onclick="toggleRadioPlay()" class="px-5 py-2.5 rounded-xl bg-[#fca73f] hover:bg-[#e09230] text-slate-950 font-mono font-bold text-xs transition flex items-center gap-2 flex-shrink-0">
+                    <svg class="w-3.5 h-3.5 fill-current"><use href="/icons/sprites.svg#radio-play"></use></svg>
+                    この局を聴く
+                </button>
+            </div>
+        </section>
+
         <!-- ===== 3つの柱 ===== -->
         <section class="py-8 grid grid-cols-1 md:grid-cols-3 gap-6">
             <div class="cast-card rounded-3xl p-7 space-y-4">
@@ -203,6 +233,46 @@
             </div>
         </section>
 
+
+        <!-- ===== 対応ソース ===== -->
+        <section class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+                <span class="text-[#fca73f]">✦</span>
+                <span>Sources</span>
+            </h2>
+            <p class="text-slate-400 text-sm">ライブラリに足せる音楽の入口。After#Light 以外の棚も、自分で増やしていける。</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <div class="cast-card rounded-3xl p-6 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-mono font-bold text-white">フォルダ型ソース</h3>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">対応</span>
+                    </div>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">nginx の autoindex (JSON) を開くたびに読み直すフォルダ式。ID3 タグで曲情報を補完し、フォルダ内をそのままキュー再生。</p>
+                </div>
+                <div class="cast-card rounded-3xl p-6 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-mono font-bold text-white">Subsonic</h3>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30">対応</span>
+                    </div>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">Navidrome / 本家 Subsonic 互換サーバーに接続。アーティスト→アルバム→曲と潜れて、カバーアートと歌詞にも対応。</p>
+                </div>
+                <div class="cast-card rounded-3xl p-6 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-mono font-bold text-white">JSON カタログ</h3>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-400/15 text-slate-300 border border-slate-400/30">予定</span>
+                    </div>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">After#Light の release.json をそのまま棚にする。歌詞付きの公式カタログとして読む想定。</p>
+                </div>
+                <div class="cast-card rounded-3xl p-6 space-y-2">
+                    <div class="flex items-center justify-between gap-2">
+                        <h3 class="font-mono font-bold text-white">AzuraCast オンデマンド</h3>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-400/15 text-slate-300 border border-slate-400/30">予定</span>
+                    </div>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">聴いている局のオンデマンド配信をライブラリとして取り込む。ラジオの棚と地続きになる。</p>
+                </div>
+            </div>
+        </section>
+
         <!-- ===== スクリーンショット (枠) ===== -->
         <section class="py-10 space-y-4">
             <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
@@ -221,6 +291,63 @@
                 </div>
             </div>
             <p class="text-xs font-mono text-slate-500">スクリーンショットは準備中。アプリの画面が入り次第、ここに並びます。</p>
+        </section>
+
+
+        <!-- ===== ダウンロード ===== -->
+        <section class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+                <span class="text-[#fca73f]">✦</span>
+                <span>Download</span>
+            </h2>
+            <div class="cast-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
+                <div class="flex-1 space-y-1.5">
+                    <div class="font-mono font-bold text-white text-lg">#Castation* <span class="text-[#fca73f]">v0.1.0</span></div>
+                    <p class="text-sm font-mono text-slate-400">2026-11-29 リリース // 署名済み APK // Android 8.0 (API 26) 以降</p>
+                    <p class="text-xs font-mono text-slate-500">現在は身内向けに配布しています。公開ダウンロードは準備中。</p>
+                </div>
+                <span class="px-4 py-2 rounded-xl border border-[#fca73f]/40 bg-[#fca73f]/10 text-[#fca73f] font-mono font-bold text-xs text-center flex-shrink-0">身内向け配布中</span>
+            </div>
+        </section>
+
+        <!-- ===== 更新履歴 ===== -->
+        <section class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+                <span class="text-[#fca73f]">✦</span>
+                <span>Changelog</span>
+            </h2>
+            <div class="border-l-2 border-slate-800 ml-1 space-y-6">
+                <div class="pl-5 relative">
+                    <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#fca73f]"></span>
+                    <div class="font-mono text-[11px] text-[#fca73f] font-bold">2026-12-02</div>
+                    <h3 class="font-mono font-bold text-white mt-0.5">Subsonic ソースを追加</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">音楽フォルダ→アーティスト→アルバム→曲と潜れるフォルダ式に、カバーアートと歌詞表示も対応。</p>
+                </div>
+                <div class="pl-5 relative">
+                    <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#fca73f]"></span>
+                    <div class="font-mono text-[11px] text-[#fca73f] font-bold">2026-12-01</div>
+                    <h3 class="font-mono font-bold text-white mt-0.5">ライブラリのソース基盤とフォルダ型ソース</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">「ソース追加」の土台を実装し、ファイルマネージャ式ナビゲーションに刷新。キュー／倍速／スリープタイマー／再生EQ、サウンドパッドと配信10バンドEQも追加。</p>
+                </div>
+                <div class="pl-5 relative">
+                    <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#fca73f]"></span>
+                    <div class="font-mono text-[11px] text-[#fca73f] font-bold">2026-11-30</div>
+                    <h3 class="font-mono font-bold text-white mt-0.5">システム音声の取り込み</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">MediaProjection 経由で他アプリの音を配信ミックスへ合流できるように（実機では使える音源がほぼ無く、機能としては残置）。</p>
+                </div>
+                <div class="pl-5 relative">
+                    <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#fca73f]"></span>
+                    <div class="font-mono text-[11px] text-[#fca73f] font-bold">2026-11-29</div>
+                    <h3 class="font-mono font-bold text-white mt-0.5">ライブ配信 (DJ接続) と v0.1.0 配布</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">自分の AzuraCast へ DJ 接続して生放送できる機能を実装し、実機で放送に乗ることを確認。身内向け APK v0.1.0 を本番の鍵で署名して配布。</p>
+                </div>
+                <div class="pl-5 relative">
+                    <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#fca73f]"></span>
+                    <div class="font-mono text-[11px] text-[#fca73f] font-bold">2026-11-28</div>
+                    <h3 class="font-mono font-bold text-white mt-0.5">#Castation* 開発開始</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">ラジオ＋音楽プレイヤーの自作 Android アプリとして着手。Kotlin / Jetpack Compose / Media3。</p>
+                </div>
+            </div>
         </section>
 
         <!-- ===== 開発ログ ===== -->
@@ -268,5 +395,53 @@
 
     <!-- エフェクト用 JS -->
     <script src="/js/effects.js?v=20261116-1"></script>
+
+    <!-- NOW ON AIR カード (このページ専用) -->
+    <script>
+    (function () {
+        var API = 'https://cast.architectural-n.net/api/nowplaying/nerurus_room_rest';
+        var np = null;
+        function fmt(s) { s = Math.max(0, Math.floor(s || 0)); return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+        function tick() {
+            if (!np) return;
+            var cur = np.elapsed + (Date.now() - np.at) / 1000;
+            var pct = np.duration > 0 ? Math.min(100, cur / np.duration * 100) : 0;
+            document.getElementById('np-bar').style.width = pct + '%';
+            document.getElementById('np-elapsed').textContent = fmt(cur);
+            document.getElementById('np-duration').textContent = fmt(np.duration);
+        }
+        async function fetchNp() {
+            try {
+                var res = await fetch(API, { cache: 'no-store' });
+                if (!res.ok) return;
+                var data = await res.json();
+                var song = data.now_playing && data.now_playing.song;
+                if (song) {
+                    document.getElementById('np-title').textContent = song.title || 'Unknown Title';
+                    document.getElementById('np-artist').textContent = song.artist || '';
+                    if (song.art) document.getElementById('np-art').src = song.art;
+                }
+                np = { elapsed: (data.now_playing && data.now_playing.elapsed) || 0, duration: (data.now_playing && data.now_playing.duration) || 0, at: Date.now() };
+                var live = data.live || {};
+                var dot = document.getElementById('np-live-dot');
+                var lt = document.getElementById('np-live-text');
+                if (live.is_live) {
+                    lt.textContent = 'LIVE // ' + (live.streamer_name || '');
+                    dot.className = 'w-2 h-2 rounded-full bg-red-500 animate-pulse';
+                } else {
+                    lt.textContent = 'NOW ON AIR';
+                    dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+                }
+                if (data.listeners) document.getElementById('np-listeners').textContent = 'リスナー ' + (data.listeners.current || 0) + '人';
+                var next = data.playing_next && data.playing_next.song;
+                document.getElementById('np-next').textContent = next ? ('NEXT: ' + (next.artist ? next.artist + ' — ' : '') + (next.title || '')) : '';
+                tick();
+            } catch (e) { /* 取得失敗時は静かに何もしない */ }
+        }
+        fetchNp();
+        setInterval(fetchNp, 15000);
+        setInterval(tick, 1000);
+    })();
+    </script>
 </body>
 </html>
