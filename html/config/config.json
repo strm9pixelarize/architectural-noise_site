@@ -67,6 +67,11 @@
       "id": "music",
       "label": "Music",
       "icon": "./icons/music.svg"
+    },
+    {
+      "id": "application",
+      "label": "Application",
+      "icon": "./icons/border-all.svg"
     }
   ],
   "projects": [
@@ -229,6 +234,20 @@
       },
       "page": "",
       "schematic": "+---------------------------------------+\n| Server: Chromium renders matrix.html  |\n|   -> DDP (IP) -> Raspberry Pi / FPP   |\n|     -> L2 frames -> 5A-75B -> Panels  |\n+---------------------------------------+"
+    },
+    {
+      "id": "castation",
+      "category": "application",
+      "title": "#Castation*",
+      "subtitle": "Self-made Radio & Music Player for Android",
+      "status": "TESTING",
+      "statusColor": "amber",
+      "date": "2026.12",
+      "image": "./heroImage/tokyo_station.webp",
+      "tags": ["Android", "Kotlin", "AzuraCast"],
+      "description": "ラジオと音楽プレイヤーを1つにした自作Androidアプリ「#Castation*」の開発記録ページ。（枠のみ・内容はこれから）",
+      "page": "./castation/",
+      "schematic": ""
     }
   ]
 }
