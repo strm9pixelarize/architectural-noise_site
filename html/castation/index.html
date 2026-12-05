@@ -254,6 +254,7 @@
                     <li>・ジャケットのグリッド表示と頭文字ジャンプ</li>
                     <li>・お気に入り（スター）で自分の棚を作る</li>
                     <li>・Material You ダイナミックカラー対応</li>
+                    <li>・暖色系ダークテーマに対応</li>
                 </ul>
             </div>
             <div class="cast-card rounded-3xl p-7 space-y-4">
@@ -337,11 +338,11 @@
             </h2>
             <div class="cast-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
                 <div class="flex-1 space-y-1.5">
-                    <div class="font-mono font-bold text-white text-lg">#Castation* <span class="text-[#fca73f]">v0.3.0</span></div>
-                    <p class="text-sm font-mono text-slate-400">2026-12-03 リリース // 署名済み APK // Android 8.0 (API 26) 以降</p>
-                    <p class="text-xs font-mono text-slate-500">現在は身内向けに配布しています。公開ダウンロードは準備中。</p>
+                    <div class="font-mono font-bold text-white text-lg">#Castation* <span class="text-[#fca73f]">v0.5.0_internal-debug</span></div>
+                    <p class="text-sm font-mono text-slate-400">2026-12-05 ビルド確認 // 署名済み APK // Android 8.0 (API 26) 以降</p>
+                    <p class="text-xs font-mono text-slate-500">名前だけ internal-debug で、中身はいつもの本番鍵で署名した release ビルド（そのまま上書きインストール可）。検証用に身内向け配布中で、公開ダウンロードは準備中。</p>
                 </div>
-                <span class="px-4 py-2 rounded-xl border border-[#fca73f]/40 bg-[#fca73f]/10 text-[#fca73f] font-mono font-bold text-xs text-center flex-shrink-0">身内向け配布中</span>
+                <span class="px-4 py-2 rounded-xl border border-[#fca73f]/40 bg-[#fca73f]/10 text-[#fca73f] font-mono font-bold text-xs text-center flex-shrink-0">検証用・身内向け配布中</span>
             </div>
         </section>
 
@@ -352,6 +353,24 @@
                 <span>Changelog</span>
             </h2>
             <div class="border-l-2 border-slate-800 ml-1 space-y-6">
+                <div class="pl-5 relative">
+                    <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#fca73f]"></span>
+                    <div class="font-mono text-[11px] text-[#fca73f] font-bold">2026-12-05</div>
+                    <h3 class="font-mono font-bold text-white mt-0.5">リクエストタブの確定とアプリの軽量化</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">横画面のリクエストタブは「左＝検索・絞り込みペイン／右＝楽曲リスト」で確定。検索欄をタップするとアーティストチップのパネルが開き、チップは小型ピル＋横スクロールに。あわせてアイコンライブラリを core に切り替え、R8 minify とリソース圧縮を有効化して軽量化（全機能の回帰確認中）。</p>
+                </div>
+                <div class="pl-5 relative">
+                    <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#fca73f]"></span>
+                    <div class="font-mono text-[11px] text-[#fca73f] font-bold">2026-12-04</div>
+                    <h3 class="font-mono font-bold text-white mt-0.5">ダークテーマと配信画面の横画面対応</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">暖色系のダークテーマに完全対応（全画面プレイヤーでタイトルが黒文字になる問題も修正）。タブを再タップすると、そのタブのトップへ戻るように。配信デッキと DJ 接続フォームも横画面2カラム化し、リクエスト行をカード化。</p>
+                </div>
+                <div class="pl-5 relative">
+                    <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#fca73f]"></span>
+                    <div class="font-mono text-[11px] text-[#fca73f] font-bold">2026-12-04</div>
+                    <h3 class="font-mono font-bold text-white mt-0.5">v0.5.0_internal-debug を用意</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">次の配布版として versionCode を 5 に引き上げ。ピンチでラジオのグリッド列数を2〜4列に変更、ライブラリ一覧の横画面2カラム化、縦画面の再生操作列を横画面と統一、アンビエント背景がパンチホールの帯まで届くよう修正、再生EQのスイッチ位置を固定。「このアプリについて」のロゴ7回タップで開く開発者オプション（ビルド情報・キャッシュ管理）も追加。</p>
+                </div>
                 <div class="pl-5 relative">
                     <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#fca73f]"></span>
                     <div class="font-mono text-[11px] text-[#fca73f] font-bold">2026-12-03</div>
