@@ -90,6 +90,7 @@
         .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
         .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
         .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+        .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
         .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
         .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
         .space-y-10 > :not([hidden]) ~ :not([hidden]) { margin-top: 2.5rem; }
@@ -428,11 +429,8 @@
                 <p class="text-slate-400 text-sm mt-1">#Castation* 本体の GitHub コミット履歴から自動生成しています（サイト更新時に取り込み）。<span id="dev-log-meta" class="text-slate-500"></span></p>
             </div>
 
-            <div id="dev-log-list" class="space-y-8">
+            <div id="dev-log-list" class="space-y-3 pb-16">
                 <p class="font-mono text-sm text-slate-500">Loading...</p>
-            </div>
-            <div class="pt-6 pb-16">
-                <button id="dev-log-more" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-100 font-mono font-bold text-xs transition" hidden>過去のコミットも見る</button>
             </div>
         </div>
         </section>
@@ -508,27 +506,41 @@
     })();
     </script>
 
-    <!-- Dev Logs: コミット履歴 (commits.json から自動描画) -->
+    <!-- Dev Logs: コミット履歴 (commits.json から自動描画、日付ごとのアコーディオン) -->
     <script>
     (function () {
-        var INITIAL = 40;
-        var all = [];
         var listEl = document.getElementById('dev-log-list');
-        var moreBtn = document.getElementById('dev-log-more');
-        function render(limit) {
+        function render(all) {
             listEl.textContent = '';
-            var shown = 0;
             var i = 0;
-            while (i < all.length && shown < limit) {
+            var first = true;
+            while (i < all.length) {
                 var date = all[i].date;
+                var dayCommits = [];
+                while (i < all.length && all[i].date === date) { dayCommits.push(all[i]); i++; }
+
                 var group = document.createElement('div');
-                var head = document.createElement('div');
-                head.className = 'font-mono text-[11px] text-[#fca73f] font-bold mb-2';
-                var count = 0;
-                var rows = document.createElement('div');
-                rows.className = 'space-y-1.5';
-                while (i < all.length && all[i].date === date && shown < limit) {
-                    var c = all[i];
+                group.className = 'cast-card rounded-2xl overflow-hidden';
+
+                var head = document.createElement('button');
+                head.type = 'button';
+                head.className = 'w-full flex items-center gap-3 px-4 py-3 text-left';
+                head.setAttribute('aria-expanded', first ? 'true' : 'false');
+                var dateSpan = document.createElement('span');
+                dateSpan.className = 'font-mono text-xs text-[#fca73f] font-bold';
+                dateSpan.textContent = date;
+                var countSpan = document.createElement('span');
+                countSpan.className = 'font-mono text-[11px] text-slate-400';
+                countSpan.textContent = dayCommits.length + ' commits';
+                var chev = document.createElement('span');
+                chev.className = 'text-slate-400 text-xs ml-auto';
+                chev.textContent = first ? '▾' : '▸';
+                head.appendChild(dateSpan); head.appendChild(countSpan); head.appendChild(chev);
+
+                var body = document.createElement('div');
+                body.className = 'space-y-1.5 px-4 pb-4';
+                if (!first) body.style.display = 'none';
+                dayCommits.forEach(function (c) {
                     var row = document.createElement('div');
                     row.className = 'flex items-baseline gap-3 font-mono text-sm';
                     var t = document.createElement('span');
@@ -541,22 +553,29 @@
                     s.className = 'text-slate-600 text-[10px] flex-shrink-0 ml-auto';
                     s.textContent = c.sha;
                     row.appendChild(t); row.appendChild(m); row.appendChild(s);
-                    rows.appendChild(row);
-                    i++; shown++; count++;
-                }
-                head.textContent = date + ' // ' + count + ' commits';
-                group.appendChild(head); group.appendChild(rows);
+                    body.appendChild(row);
+                });
+
+                head.addEventListener('click', (function (b, cv, hd) {
+                    return function () {
+                        var open = b.style.display !== 'none';
+                        b.style.display = open ? 'none' : '';
+                        cv.textContent = open ? '▸' : '▾';
+                        hd.setAttribute('aria-expanded', open ? 'false' : 'true');
+                    };
+                })(body, chev, head));
+
+                group.appendChild(head); group.appendChild(body);
                 listEl.appendChild(group);
+                first = false;
             }
-            moreBtn.hidden = shown >= all.length;
         }
-        moreBtn.addEventListener('click', function () { render(all.length); });
         fetch('/castation/commits.json', { cache: 'no-store' })
             .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
             .then(function (data) {
-                all = data.commits || [];
+                var all = data.commits || [];
                 document.getElementById('dev-log-meta').textContent = '全' + (data.total || all.length) + '件 // ' + (data.generated_at || '') + ' 時点';
-                render(INITIAL);
+                render(all);
             })
             .catch(function () {
                 listEl.innerHTML = '<p class="font-mono text-sm text-slate-500">コミット履歴を読み込めませんでした。</p>';
