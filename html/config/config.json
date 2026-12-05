@@ -244,10 +244,10 @@
       "statusColor": "amber",
       "date": "2026.12",
       "image": "./heroImage/tokyo_station.webp",
-      "tags": ["Android", "Kotlin", "AzuraCast"],
-      "description": "聴く、見る、届ける。ラジオと音楽プレイヤーの融合。自作Androidアプリ「#Castation*」の公式ページ。",
+      "tags": ["Android", "Kotlin", "AzuraCast", "Subsonic"],
+      "description": "聴く、見る、届ける。ラジオと音楽プレイヤーの融合。ラジオ再生・リクエスト・DJ生配信と、フォルダ型／Subsonicの音楽ライブラリを1つに統合。最新版 v0.5.0_internal-debug を検証用に配布中。",
       "page": "./castation/",
-      "schematic": ""
+      "schematic": "#Castation* (Kotlin / Compose / Media3)\n├─ Radio : AzuraCast 再生 / リクエスト / DJ生配信\n├─ Library : フォルダ型 / Subsonic\n└─ Player : 全画面4ページ / EQ / ダークテーマ"
     }
   ]
 }
