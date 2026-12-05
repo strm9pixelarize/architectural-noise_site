@@ -418,14 +418,16 @@
                     <span class="text-[#fca73f]">✦</span>
                     <span>Dev Logs</span>
                 </h2>
-                <p class="text-slate-400 text-sm mt-1">開発記録の一覧</p>
+                <p class="text-slate-400 text-sm mt-1">#Castation* 本体の GitHub コミット履歴から自動生成しています（サイト更新時に取り込み）。<span id="dev-log-meta" class="text-slate-500"></span></p>
             </div>
 
-            <div id="log-filters" class="flex flex-wrap gap-2"></div>
+            <div id="dev-log-list" class="space-y-8">
+                <p class="font-mono text-sm text-slate-500">Loading...</p>
+            </div>
+            <div class="pt-6 pb-16">
+                <button id="dev-log-more" class="px-5 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-slate-100 font-mono font-bold text-xs transition" hidden>過去のコミットも見る</button>
+            </div>
         </div>
-
-        <!-- Articles Grid -->
-        <div id="log-articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-16"></div>
         </section>
 
     </main>
@@ -448,11 +450,6 @@
 <script src="/js/telemetry.js?v=20261202-1"></script>
 <script src="/js/radio.js?v=20261202-1"></script>
 <script src="/js/script.js?v=20261202-3"></script>
-    <script src="/js/log-articles.js?v=20261116-2"></script>
-    <script>
-        initLogArticles('/castation/articles/list.json', '// CASTATION_LOG_READER');
-    </script>
-
     <!-- エフェクト用 JS -->
     <script src="/js/effects.js?v=20261116-1"></script>
 
@@ -501,6 +498,62 @@
         fetchNp();
         setInterval(fetchNp, 15000);
         setInterval(tick, 1000);
+    })();
+    </script>
+
+    <!-- Dev Logs: コミット履歴 (commits.json から自動描画) -->
+    <script>
+    (function () {
+        var INITIAL = 40;
+        var all = [];
+        var listEl = document.getElementById('dev-log-list');
+        var moreBtn = document.getElementById('dev-log-more');
+        function render(limit) {
+            listEl.textContent = '';
+            var shown = 0;
+            var i = 0;
+            while (i < all.length && shown < limit) {
+                var date = all[i].date;
+                var group = document.createElement('div');
+                var head = document.createElement('div');
+                head.className = 'font-mono text-[11px] text-[#fca73f] font-bold mb-2';
+                var count = 0;
+                var rows = document.createElement('div');
+                rows.className = 'space-y-1.5';
+                while (i < all.length && all[i].date === date && shown < limit) {
+                    var c = all[i];
+                    var row = document.createElement('div');
+                    row.className = 'flex items-baseline gap-3 font-mono text-sm';
+                    var t = document.createElement('span');
+                    t.className = 'text-slate-500 text-[11px] flex-shrink-0';
+                    t.textContent = c.time;
+                    var m = document.createElement('span');
+                    m.className = 'text-slate-300 leading-relaxed';
+                    m.textContent = c.message;
+                    var s = document.createElement('span');
+                    s.className = 'text-slate-600 text-[10px] flex-shrink-0 ml-auto';
+                    s.textContent = c.sha;
+                    row.appendChild(t); row.appendChild(m); row.appendChild(s);
+                    rows.appendChild(row);
+                    i++; shown++; count++;
+                }
+                head.textContent = date + ' // ' + count + ' commits';
+                group.appendChild(head); group.appendChild(rows);
+                listEl.appendChild(group);
+            }
+            moreBtn.hidden = shown >= all.length;
+        }
+        moreBtn.addEventListener('click', function () { render(all.length); });
+        fetch('/castation/commits.json', { cache: 'no-store' })
+            .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+            .then(function (data) {
+                all = data.commits || [];
+                document.getElementById('dev-log-meta').textContent = '全' + (data.total || all.length) + '件 // ' + (data.generated_at || '') + ' 時点';
+                render(INITIAL);
+            })
+            .catch(function () {
+                listEl.innerHTML = '<p class="font-mono text-sm text-slate-500">コミット履歴を読み込めませんでした。</p>';
+            });
     })();
     </script>
 </body>

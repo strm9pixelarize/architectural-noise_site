@@ -1,0 +1,1627 @@
+{
+ "generated_at": "2026-12-05 11:57 JST",
+ "repo": "strm9pixelarize/castation",
+ "total": 270,
+ "commits": [
+  {
+   "sha": "fbe3df5",
+   "date": "2026-12-05",
+   "time": "10:46",
+   "message": "Size: enable R8 minify + resource shrinking for release, with keep rules for the name-located pieces"
+  },
+  {
+   "sha": "cd34b1c",
+   "date": "2026-12-05",
+   "time": "10:46",
+   "message": "Size: material-icons-extended -> core (only Filled/AutoMirrored icons are used, 41 of them)"
+  },
+  {
+   "sha": "d613035",
+   "date": "2026-12-04",
+   "time": "17:11",
+   "message": "Request tab landscape: swap sides (filter pane left, song list right); sort toggles natural width so the artist label stops wrapping"
+  },
+  {
+   "sha": "a8f58ce",
+   "date": "2026-12-04",
+   "time": "17:09",
+   "message": "Request filter chips: compact pills in one horizontally scrolling row"
+  },
+  {
+   "sha": "466d286",
+   "date": "2026-12-04",
+   "time": "17:03",
+   "message": "Request filters: panel expands from the search field (wrapping chips + sort row), tap a chip to filter - no pane scrolling"
+  },
+  {
+   "sha": "0d09b96",
+   "date": "2026-12-04",
+   "time": "16:56",
+   "message": "Request filter pane: single scrolling list below the search field (weighted chips list was squeezed to zero height in short landscape)"
+  },
+  {
+   "sha": "f450726",
+   "date": "2026-12-04",
+   "time": "16:52",
+   "message": "Fullscreen player: pin the transparent Surface content colour to onSurface (title rendered black in dark mode)"
+  },
+  {
+   "sha": "0d9e68f",
+   "date": "2026-12-04",
+   "time": "16:49",
+   "message": "Request tab landscape: song list on the left, search/filter/sort pane on the right"
+  },
+  {
+   "sha": "2f8ebd3",
+   "date": "2026-12-04",
+   "time": "16:02",
+   "message": "DJ connection form: two-column field pairs in landscape"
+  },
+  {
+   "sha": "94e30f6",
+   "date": "2026-12-04",
+   "time": "16:02",
+   "message": "Broadcast deck: two-column block layout in landscape"
+  },
+  {
+   "sha": "5867a54",
+   "date": "2026-12-04",
+   "time": "16:02",
+   "message": "Request tab: card-backed rows for readability over the ambient backdrop, two per row in landscape"
+  },
+  {
+   "sha": "1f86637",
+   "date": "2026-12-04",
+   "time": "16:00",
+   "message": "Re-tapping the current tab returns it to its top (closes detail, scrolls list to 0)"
+  },
+  {
+   "sha": "0c427aa",
+   "date": "2026-12-04",
+   "time": "15:59",
+   "message": "Dark theme: complete the warm dark color scheme (was a one-line stub with Material defaults)"
+  },
+  {
+   "sha": "731aff6",
+   "date": "2026-12-04",
+   "time": "02:04",
+   "message": "Version 0.5.0_internal-debug (code 5) for the internal verification build"
+  },
+  {
+   "sha": "58aa9cc",
+   "date": "2026-12-04",
+   "time": "01:59",
+   "message": "Developer options: tap the #Castation* title 7 times on About to unlock (build info, cache, disable)"
+  },
+  {
+   "sha": "0d08781",
+   "date": "2026-12-04",
+   "time": "01:51",
+   "message": "Subsonic detail: directory rows pair up two per row in landscape; kana index accounts for chunked rows"
+  },
+  {
+   "sha": "2c69913",
+   "date": "2026-12-04",
+   "time": "01:48",
+   "message": "Playback EQ landscape: keep the right column's slot when off so the toggle stays in the left column"
+  },
+  {
+   "sha": "f93357b",
+   "date": "2026-12-04",
+   "time": "01:35",
+   "message": "Portrait player: same transport layout as landscape (shuffle flanks prev, repeat flanks next); extras row keeps cast/speed/sleep/EQ"
+  },
+  {
+   "sha": "edc6e7a",
+   "date": "2026-12-04",
+   "time": "01:11",
+   "message": "Ambient backdrop: move base colour + backdrop outside the safe-area clip so they reach the punch-hole strip"
+  },
+  {
+   "sha": "632c5da",
+   "date": "2026-12-04",
+   "time": "01:00",
+   "message": "Fix ambient backdrop hidden behind PlayerContent's opaque Surface: paint base colour + backdrop in the sheet, Surface transparent"
+  },
+  {
+   "sha": "30e5ddc",
+   "date": "2026-12-04",
+   "time": "00:54",
+   "message": "Ambient backdrop: paint under the punch-hole cutout (sheet-level backdrop + short-edges cutout mode)"
+  },
+  {
+   "sha": "2cdcd1b",
+   "date": "2026-12-04",
+   "time": "00:28",
+   "message": "Landscape player: center titles and transport; shuffle flanks prev, repeat flanks next"
+  },
+  {
+   "sha": "36dba37",
+   "date": "2026-12-04",
+   "time": "00:22",
+   "message": "Now playing: drop the wavy progress bar under the live-stream label"
+  },
+  {
+   "sha": "1ce1fa5",
+   "date": "2026-12-03",
+   "time": "23:53",
+   "message": "Fullscreen rail: overlay the full window height so its center matches the main rail (status bar area included)"
+  },
+  {
+   "sha": "892999c",
+   "date": "2026-12-03",
+   "time": "23:42",
+   "message": "SubsonicDetail: add the scroll imports for the playlist picker change"
+  },
+  {
+   "sha": "272a655",
+   "date": "2026-12-03",
+   "time": "23:37",
+   "message": "Rails: center both landscape rails on the full window height so their middles line up"
+  },
+  {
+   "sha": "55af047",
+   "date": "2026-12-03",
+   "time": "23:26",
+   "message": "Player: hide shuffle/repeat while a live radio stream plays"
+  },
+  {
+   "sha": "9c1611c",
+   "date": "2026-12-03",
+   "time": "23:23",
+   "message": "Broadcast settings: section cards go two-column in landscape, header unchanged"
+  },
+  {
+   "sha": "c62e564",
+   "date": "2026-12-03",
+   "time": "23:18",
+   "message": "Dialogs: make tall text areas scrollable so landscape stops clipping lower fields (add-station, playlist picker, EQ band)"
+  },
+  {
+   "sha": "82074ea",
+   "date": "2026-12-03",
+   "time": "23:09",
+   "message": "About: section cards go two-column in landscape, title block unchanged"
+  },
+  {
+   "sha": "76bf015",
+   "date": "2026-12-03",
+   "time": "22:05",
+   "message": "LibraryScreen: add the Spacer import for the two-column rows"
+  },
+  {
+   "sha": "c910bdd",
+   "date": "2026-12-03",
+   "time": "22:04",
+   "message": "Landscape: Explore cards and Library source cards go two-column instead of stretching full width"
+  },
+  {
+   "sha": "7c4c251",
+   "date": "2026-12-03",
+   "time": "21:53",
+   "message": "MainTabRail: onWidthChanged takes Float (pixel width), not Int"
+  },
+  {
+   "sha": "ff0d7d4",
+   "date": "2026-12-03",
+   "time": "21:42",
+   "message": "FullscreenPlayer: add the WindowInsets import for the rail change"
+  },
+  {
+   "sha": "8817975",
+   "date": "2026-12-03",
+   "time": "21:42",
+   "message": "Rails: stop double-applying side insets (dead space on the left), and park the mini card by the rail's measured width"
+  },
+  {
+   "sha": "66b33c1",
+   "date": "2026-12-03",
+   "time": "21:00",
+   "message": "Main rail: drop the forced 80dp width that squeezed its items to the right edge"
+  },
+  {
+   "sha": "11dc902",
+   "date": "2026-12-03",
+   "time": "18:31",
+   "message": "Landscape: main tabs move to a right rail; mini card parks left of it near the bottom"
+  },
+  {
+   "sha": "4dda25f",
+   "date": "2026-12-03",
+   "time": "17:15",
+   "message": "Landscape: collapse the mini player into a small card floating at the bottom right"
+  },
+  {
+   "sha": "0bd494a",
+   "date": "2026-12-03",
+   "time": "16:36",
+   "message": "Fullscreen player: ambient artwork backdrop, landscape right tab rail, Auto-style transport row"
+  },
+  {
+   "sha": "537cef5",
+   "date": "2026-12-03",
+   "time": "16:09",
+   "message": "Route playback speed to the cast receiver while casting"
+  },
+  {
+   "sha": "3aea53e",
+   "date": "2026-12-03",
+   "time": "16:04",
+   "message": "CastPlayback: use RemoteMediaClient.mediaInfo (MediaQueueItem has no mediaInfo accessor)"
+  },
+  {
+   "sha": "b898388",
+   "date": "2026-12-03",
+   "time": "16:02",
+   "message": "Keep the mini player and QS panel alive while casting (local mirror + cast state reseed)"
+  },
+  {
+   "sha": "80bf629",
+   "date": "2026-12-03",
+   "time": "15:54",
+   "message": "Cap the Coil disk cache at 64MB and add cache size/clear to About"
+  },
+  {
+   "sha": "cca0997",
+   "date": "2026-12-03",
+   "time": "15:42",
+   "message": "SubsonicDetail: restore the runtime.Composable import with its annotation"
+  },
+  {
+   "sha": "215add8",
+   "date": "2026-12-03",
+   "time": "15:39",
+   "message": "AutoLibrary: add StationStore/DefaultStations imports for autoStations"
+  },
+  {
+   "sha": "122dd59",
+   "date": "2026-12-03",
+   "time": "15:39",
+   "message": "Brush-up B5 fix: move autoStations() into AutoLibraryCallback (its only caller)"
+  },
+  {
+   "sha": "91718fb",
+   "date": "2026-12-03",
+   "time": "15:24",
+   "message": "Brush-up B fix: restore @Composable/@OptIn eaten at the split boundary and getValue/setValue imports"
+  },
+  {
+   "sha": "3c61442",
+   "date": "2026-12-03",
+   "time": "15:19",
+   "message": "Brush-up B5: extract Android Auto library callback into AutoLibrary.kt"
+  },
+  {
+   "sha": "4b8a969",
+   "date": "2026-12-03",
+   "time": "15:18",
+   "message": "Brush-up B2-B4: split Subsonic rows, Library folder detail/editor, NowPlaying block"
+  },
+  {
+   "sha": "50185d5",
+   "date": "2026-12-03",
+   "time": "15:17",
+   "message": "Brush-up B1: split LibrarySources.kt into models/store, FolderSourceApi, SubsonicApi"
+  },
+  {
+   "sha": "01f14e5",
+   "date": "2026-12-03",
+   "time": "15:13",
+   "message": "Brush-up A fix: restore imports the detector hid (URL strings ate lines)"
+  },
+  {
+   "sha": "326fb8c",
+   "date": "2026-12-03",
+   "time": "15:10",
+   "message": "Brush-up A: remove 357 unused imports left over from file splits"
+  },
+  {
+   "sha": "7d89d8f",
+   "date": "2026-12-03",
+   "time": "15:04",
+   "message": "Route repeat/shuffle to the Cast receiver while casting"
+  },
+  {
+   "sha": "75a6803",
+   "date": "2026-12-03",
+   "time": "14:59",
+   "message": "Fix EqProcessor crash: never put a buffer into itself (copy via scratch)"
+  },
+  {
+   "sha": "7ec0a63",
+   "date": "2026-12-03",
+   "time": "14:46",
+   "message": "Fix EqProcessor: BaseAudioProcessor leaves queueInput to the subclass"
+  },
+  {
+   "sha": "0d4056a",
+   "date": "2026-12-03",
+   "time": "14:19",
+   "message": "Software 10-band EQ: biquad DSP in the player, free frequency/Q per band"
+  },
+  {
+   "sha": "39bf36c",
+   "date": "2026-12-03",
+   "time": "13:56",
+   "message": "Fix cast dialog crash: give MainActivity an AppCompat DayNight theme"
+  },
+  {
+   "sha": "9b3ffa4",
+   "date": "2026-12-03",
+   "time": "13:53",
+   "message": "Fix cast button crash: MainActivity must be a FragmentActivity for the route dialog"
+  },
+  {
+   "sha": "0365554",
+   "date": "2026-12-03",
+   "time": "13:22",
+   "message": "Playlists on the phone: create, add songs (long-press), remove, delete"
+  },
+  {
+   "sha": "5756f2d",
+   "date": "2026-12-03",
+   "time": "13:18",
+   "message": "Comment: match the library tree doc to playlists/favorites"
+  },
+  {
+   "sha": "e83be8d",
+   "date": "2026-12-03",
+   "time": "13:17",
+   "message": "Android Auto library: playlists and favorites only (car-side browsing limits)"
+  },
+  {
+   "sha": "3226060",
+   "date": "2026-12-03",
+   "time": "13:11",
+   "message": "Subsonic: optional home (LAN) URL with fallback, and search no longer locks while stalled"
+  },
+  {
+   "sha": "b5c5641",
+   "date": "2026-12-03",
+   "time": "13:04",
+   "message": "Fix: restore the paged() helper dropped in the chunk refactor"
+  },
+  {
+   "sha": "35f9ea0",
+   "date": "2026-12-03",
+   "time": "13:02",
+   "message": "Android Auto: collapse any browse level over 24 rows into range nodes"
+  },
+  {
+   "sha": "3eebd3e",
+   "date": "2026-12-03",
+   "time": "12:58",
+   "message": "Android Auto: group artists by server index letters for the car list"
+  },
+  {
+   "sha": "5e7c135",
+   "date": "2026-12-03",
+   "time": "12:56",
+   "message": "TEMP: log Android Auto browse requests (page/pageSize/total)"
+  },
+  {
+   "sha": "ee1738a",
+   "date": "2026-12-03",
+   "time": "12:55",
+   "message": "TEMP: log Android Auto browse requests (page/pageSize/total)"
+  },
+  {
+   "sha": "62c864b",
+   "date": "2026-12-03",
+   "time": "12:51",
+   "message": "Android Auto: honor browse paging so long lists page through fully"
+  },
+  {
+   "sha": "c12e05a",
+   "date": "2026-12-03",
+   "time": "12:47",
+   "message": "Android Auto: library tab with Subsonic artists/albums/songs (album queue)"
+  },
+  {
+   "sha": "1415f7a",
+   "date": "2026-12-03",
+   "time": "12:44",
+   "message": "Fix: onSetMediaItems/onAddMediaItems take MediaSession in the callback signature"
+  },
+  {
+   "sha": "ff83dd3",
+   "date": "2026-12-03",
+   "time": "12:42",
+   "message": "Android Auto: resolve browsed items back to URIs when a controller plays them"
+  },
+  {
+   "sha": "7f85988",
+   "date": "2026-12-03",
+   "time": "12:36",
+   "message": "Android Auto discovery: also declare the legacy MediaBrowserService action"
+  },
+  {
+   "sha": "a6e3b60",
+   "date": "2026-12-03",
+   "time": "12:25",
+   "message": "Fix cast button crash: give MediaRouteButton an AppCompat themed context"
+  },
+  {
+   "sha": "d1dfee8",
+   "date": "2026-12-03",
+   "time": "12:14",
+   "message": "Fix: restore NowExtras annotation displaced by the cast button insert"
+  },
+  {
+   "sha": "451f856",
+   "date": "2026-12-03",
+   "time": "12:12",
+   "message": "Fix: MediaQueueItem id property is itemId, not queueItemId"
+  },
+  {
+   "sha": "df3708d",
+   "date": "2026-12-03",
+   "time": "11:49",
+   "message": "Chromecast: cast streams and Subsonic queues to a TV (default receiver)"
+  },
+  {
+   "sha": "fb982b9",
+   "date": "2026-12-03",
+   "time": "11:14",
+   "message": "Fix: MediaLibrarySession is nested in MediaLibraryService; import LibraryResult"
+  },
+  {
+   "sha": "9d6c008",
+   "date": "2026-12-03",
+   "time": "11:12",
+   "message": "Android Auto: MediaLibraryService with a browsable station tree"
+  },
+  {
+   "sha": "71ad2ff",
+   "date": "2026-12-03",
+   "time": "10:59",
+   "message": "Station grid: pinch in/out changes the column count (2-4, saved)"
+  },
+  {
+   "sha": "c971540",
+   "date": "2026-12-03",
+   "time": "02:11",
+   "message": "Playback EQ overlay: two columns in landscape (settings left, faders right)"
+  },
+  {
+   "sha": "388162e",
+   "date": "2026-12-03",
+   "time": "02:09",
+   "message": "Compact the playback EQ overlay in short (landscape) heights"
+  },
+  {
+   "sha": "e20e54e",
+   "date": "2026-12-03",
+   "time": "02:06",
+   "message": "Compact landscape transport row so song pages fit without scrolling"
+  },
+  {
+   "sha": "a133d48",
+   "date": "2026-12-03",
+   "time": "01:58",
+   "message": "Shrink the fullscreen collapse button so landscape needs less scrolling"
+  },
+  {
+   "sha": "be068df",
+   "date": "2026-12-03",
+   "time": "01:46",
+   "message": "Phase C: extract SubsonicBrowser and ProgramContentLoader into data layer"
+  },
+  {
+   "sha": "2f0a7cc",
+   "date": "2026-12-03",
+   "time": "01:31",
+   "message": "Phase B4: split artist/request/queue pages out of FullscreenPlayer"
+  },
+  {
+   "sha": "4238142",
+   "date": "2026-12-03",
+   "time": "01:30",
+   "message": "Phase B3: split pickers and config form out of BroadcastScreen"
+  },
+  {
+   "sha": "69f071a",
+   "date": "2026-12-03",
+   "time": "01:29",
+   "message": "Phase B2: split Subsonic detail out of LibraryScreen"
+  },
+  {
+   "sha": "e44b1a5",
+   "date": "2026-12-03",
+   "time": "01:29",
+   "message": "Phase B1: split RadioScreen into RadioDetail and RadioDialogs"
+  },
+  {
+   "sha": "d637378",
+   "date": "2026-12-03",
+   "time": "01:26",
+   "message": "Phase A: centralize mini player dimensions in PlayerLayout"
+  },
+  {
+   "sha": "efcc179",
+   "date": "2026-12-03",
+   "time": "01:07",
+   "message": "Mini player floats 10dp above the tab bar; FABs park 10dp above the mini player"
+  },
+  {
+   "sha": "1773991",
+   "date": "2026-12-03",
+   "time": "01:01",
+   "message": "Remove double side-inset padding on Scaffold (it insets content itself)"
+  },
+  {
+   "sha": "dc3a9c5",
+   "date": "2026-12-03",
+   "time": "00:52",
+   "message": "Keep transport slots fixed so the play button stays centered"
+  },
+  {
+   "sha": "ebfe8fa",
+   "date": "2026-12-03",
+   "time": "00:47",
+   "message": "Lay out fullscreen pages inside the safe area too (clip alone only masks)"
+  },
+  {
+   "sha": "81d239c",
+   "date": "2026-12-03",
+   "time": "00:42",
+   "message": "Keep the sheet card inside the horizontal safe area (geometry-level)"
+  },
+  {
+   "sha": "9fdf46d",
+   "date": "2026-12-03",
+   "time": "00:38",
+   "message": "Fix WindowInsets side getters: pass layoutDirection"
+  },
+  {
+   "sha": "38dc918",
+   "date": "2026-12-03",
+   "time": "00:36",
+   "message": "Add horizontal safe-area insets (side nav bar / display cutout) to sheet and Scaffold"
+  },
+  {
+   "sha": "5d66fc2",
+   "date": "2026-12-03",
+   "time": "00:25",
+   "message": "Fix BoxWithConstraints receiver error: hoist page size into locals"
+  },
+  {
+   "sha": "1fef41b",
+   "date": "2026-12-03",
+   "time": "00:22",
+   "message": "Landscape phase 3: station grid uses adaptive columns; Subsonic album grid column count follows the available width (2-6)"
+  },
+  {
+   "sha": "329a985",
+   "date": "2026-12-03",
+   "time": "00:21",
+   "message": "Landscape phase 2: two-column now-playing page in landscape (artwork left, scrolling controls right); portrait layout unchanged, sections extracted into Now* composables"
+  },
+  {
+   "sha": "30d3948",
+   "date": "2026-12-03",
+   "time": "00:18",
+   "message": "Landscape phase 1: handle config changes in Compose instead of recreating MainActivity on rotation"
+  },
+  {
+   "sha": "501a664",
+   "date": "2026-12-03",
+   "time": "00:16",
+   "message": "Version bump to 0.3.0 (code 3) for the next insider APK"
+  },
+  {
+   "sha": "2dd5ebf",
+   "date": "2026-12-03",
+   "time": "00:02",
+   "message": "Park the detail broadcast FAB 20.dp above the mini player's measured top edge too, same as the add FAB"
+  },
+  {
+   "sha": "642e27e",
+   "date": "2026-12-03",
+   "time": "00:00",
+   "message": "Park the station-list add FAB exactly 20.dp above the mini player's measured top edge instead of a fixed bottom padding"
+  },
+  {
+   "sha": "4b6fd1c",
+   "date": "2026-12-02",
+   "time": "23:57",
+   "message": "Revert the broadcast FAB raise: it was not overlapping at 92.dp (only the list add FAB was)"
+  },
+  {
+   "sha": "05c3d7a",
+   "date": "2026-12-02",
+   "time": "23:53",
+   "message": "Raise the radio FABs so they clear the mini player's top edge instead of sliding under it"
+  },
+  {
+   "sha": "19ba871",
+   "date": "2026-12-02",
+   "time": "23:43",
+   "message": "Program content section: group each kind under its own category label instead of title prefixes"
+  },
+  {
+   "sha": "2eebf10",
+   "date": "2026-12-02",
+   "time": "23:33",
+   "message": "Drop the mini player's wavy bar (too cramped); make the fullscreen seek bar fully wavy (wave as the slider track, thumb on top)"
+  },
+  {
+   "sha": "dea24b3",
+   "date": "2026-12-02",
+   "time": "23:29",
+   "message": "Add the wavy progress indicator to the mini player (bottom edge) and the fullscreen player (above the seek slider; flowing wave for live streams)"
+  },
+  {
+   "sha": "ad38039",
+   "date": "2026-12-02",
+   "time": "23:22",
+   "message": "Fix build: DirectoryResult's first field is name, not title"
+  },
+  {
+   "sha": "02d9293",
+   "date": "2026-12-02",
+   "time": "23:20",
+   "message": "Empty artist pages (track artist with no albums on the server) fall back to that artist's songs via search"
+  },
+  {
+   "sha": "292bda8",
+   "date": "2026-12-02",
+   "time": "23:14",
+   "message": "Artist jump: fall back to server search, land on the artist list instead of failing silently, and toast the stage that failed"
+  },
+  {
+   "sha": "bbcadbb",
+   "date": "2026-12-02",
+   "time": "23:08",
+   "message": "Fix Subsonic artist jump landing on the library home: fall back to host / single-source matching, and match artist names in both directions"
+  },
+  {
+   "sha": "2adda94",
+   "date": "2026-12-02",
+   "time": "23:05",
+   "message": "Fix crash opening the fullscreen player: clamp sheet layout progress to [0,1] (Expressive spring overshoot made bottom padding negative)"
+  },
+  {
+   "sha": "7bd8b89",
+   "date": "2026-12-02",
+   "time": "23:01",
+   "message": "Fix ExploreScreen: merge the two @OptIn annotations (OptIn is not repeatable)"
+  },
+  {
+   "sha": "0cc89b9",
+   "date": "2026-12-02",
+   "time": "22:57",
+   "message": "Stage 3 follow-up: add ExperimentalMaterial3ExpressiveApi opt-ins at the remaining Expressive call sites (PlayerSheet motion scheme, SpeedOverlay and AddSourceOverlay ToggleButtons) as insurance"
+  },
+  {
+   "sha": "5d510c9",
+   "date": "2026-12-02",
+   "time": "22:56",
+   "message": "Stage 3 of the Material 3 Expressive migration: ShortNavigationBar for both tab bars, LoadingIndicator for all loading spinners, ToggleButton for text-only single-choice chip rows (request sort, speed presets, library source kind and album sort), PlayerSheet snap animation follows MaterialTheme.motionScheme"
+  },
+  {
+   "sha": "21ae5ae",
+   "date": "2026-12-02",
+   "time": "22:46",
+   "message": "Stage 2 of the Material 3 Expressive migration: MaterialExpressiveTheme + MotionScheme.expressive(), color schemes unchanged"
+  },
+  {
+   "sha": "fb39029",
+   "date": "2026-12-02",
+   "time": "22:40",
+   "message": "compileSdk 37.0 -> 37.1: Compose 1.13 AAR metadata requires 37.1+ (37.2 would need AGP 9.4)"
+  },
+  {
+   "sha": "395db7f",
+   "date": "2026-12-02",
+   "time": "22:31",
+   "message": "Fix SDK 37 nullability: getMediaProjection() now returns MediaProjection?"
+  },
+  {
+   "sha": "97aee9e",
+   "date": "2026-12-02",
+   "time": "21:52",
+   "message": "Gradle daemon heap 1GB -> 2GB (+ metaspace cap): the 9.5 daemon died with OutOfMemoryError at startup under AGP 9"
+  },
+  {
+   "sha": "e13fb03",
+   "date": "2026-12-02",
+   "time": "21:03",
+   "message": "Stage 1 of the Material 3 Expressive migration: Gradle 9.5.0 / AGP 9.3.3 / Kotlin 2.2.20 / compileSdk 37 / Compose BOM 2026.11.01 (material3 1.5.0); AGP 9 built-in-Kotlin and new-DSL opt-outs keep the build files unchanged otherwise"
+  },
+  {
+   "sha": "ea842bd",
+   "date": "2026-12-02",
+   "time": "02:34",
+   "message": "Fullscreen player: tap the artist name to jump - to the in-player artist page for radio, or to that artist in the library for Subsonic tracks"
+  },
+  {
+   "sha": "6899014",
+   "date": "2026-12-02",
+   "time": "02:27",
+   "message": "Repair: remove a duplicated region of SubsonicSourceDetail spliced in by the previous edit (header-to-strip block appeared twice); verified balanced with a single strip and a single loading overlay"
+  },
+  {
+   "sha": "4908bad",
+   "date": "2026-12-02",
+   "time": "02:26",
+   "message": "Artist jump strip: scrub by sliding a finger along the letters (the touched letter highlights and the list follows)"
+  },
+  {
+   "sha": "faa0055",
+   "date": "2026-12-02",
+   "time": "02:24",
+   "message": "Remove the in-detail delete button: deletion now lives in the library home edit mode"
+  },
+  {
+   "sha": "1654ab3",
+   "date": "2026-12-02",
+   "time": "02:21",
+   "message": "Fix declaration order: jumpLetters must come after dispFolders"
+  },
+  {
+   "sha": "0d93c21",
+   "date": "2026-12-02",
+   "time": "02:19",
+   "message": "Subsonic: cover art on album/artist rows, cover grid for albums, sort chips (name/newest/frequent/random), starred view with in-app star toggles, and an initial-letter jump strip for the artist list"
+  },
+  {
+   "sha": "2326858",
+   "date": "2026-12-02",
+   "time": "02:17",
+   "message": "Library home: long-press a source for edit mode (reorder, edit name/URL/account, delete); the source form doubles as the editor"
+  },
+  {
+   "sha": "e2464bd",
+   "date": "2026-12-02",
+   "time": "02:08",
+   "message": "Fix DirectoryResult import: it is nested inside SubsonicApi"
+  },
+  {
+   "sha": "5961cde",
+   "date": "2026-12-02",
+   "time": "02:07",
+   "message": "Subsonic root: artists/albums segmented toggle (albums via getAlbumList2, 500 per page with a load-more button)"
+  },
+  {
+   "sha": "bc9726d",
+   "date": "2026-12-02",
+   "time": "02:03",
+   "message": "Fix search3 call: the call helper takes one joined extra string, not varargs"
+  },
+  {
+   "sha": "7a54bcd",
+   "date": "2026-12-02",
+   "time": "01:59",
+   "message": "Subsonic: add a filter/search field - typing filters the current level instantly, and a server-wide search3 (artists/albums/songs sections) is one tap away"
+  },
+  {
+   "sha": "89c550f",
+   "date": "2026-12-02",
+   "time": "01:55",
+   "message": "Subsonic: browse by ID3 structure (getArtists/getArtist/getAlbum) - Navidrome rejects music-folder ids in getMusicDirectory with Directory not found"
+  },
+  {
+   "sha": "ef7aac4",
+   "date": "2026-12-02",
+   "time": "01:53",
+   "message": "Subsonic: strip a trailing /app from the server URL (Navidrome UI path copied from a browser 404s the API) and surface HTTP status for non-JSON errors"
+  },
+  {
+   "sha": "206871e",
+   "date": "2026-12-02",
+   "time": "01:52",
+   "message": "Subsonic: strip a trailing /app from the server URL (Navidrome UI path copied from a browser 404s the API) and surface HTTP status for non-JSON errors"
+  },
+  {
+   "sha": "ef53e7a",
+   "date": "2026-12-02",
+   "time": "01:49",
+   "message": "Manifest: the cleartext attribute already existed (set to false) - flip it to true instead of duplicating it"
+  },
+  {
+   "sha": "d1d664a",
+   "date": "2026-12-02",
+   "time": "01:48",
+   "message": "Allow cleartext HTTP so LAN servers (http://192.168.x.x Subsonic/Navidrome, local folder sources) work; Android blocks them by default"
+  },
+  {
+   "sha": "d7665a7",
+   "date": "2026-12-02",
+   "time": "01:40",
+   "message": "Fix AddSourceOverlay: positional LibrarySource construction (named credential arguments were corrupted in transit) and add the missing FlowRow/ExperimentalLayoutApi imports"
+  },
+  {
+   "sha": "7f7bfaa",
+   "date": "2026-12-02",
+   "time": "01:37",
+   "message": "Library: Subsonic source kind (token auth, music-folder/artist/album browsing in the same file-manager style, cover art, background lyrics)"
+  },
+  {
+   "sha": "aec62ed",
+   "date": "2026-12-02",
+   "time": "01:31",
+   "message": "Playback speed: fine control panel with a 0.05-step slider (0.5x-2.0x, applies live) and preset chips, replacing the cycling button"
+  },
+  {
+   "sha": "532f0e5",
+   "date": "2026-12-01",
+   "time": "23:09",
+   "message": "Library: Modifier.padding has no (horizontal, top) overload; use start/top/end"
+  },
+  {
+   "sha": "e464a38",
+   "date": "2026-12-01",
+   "time": "23:06",
+   "message": "Library: enrich ID3 for the whole folder in the background and patch queued items when tags land (no more filename placeholders in the queue); lists keep their last row clear of the mini player"
+  },
+  {
+   "sha": "d0b7bed",
+   "date": "2026-12-01",
+   "time": "23:02",
+   "message": "Playback EQ overlay: clear the status bar (header was drawn underneath it)"
+  },
+  {
+   "sha": "3f1ef8d",
+   "date": "2026-12-01",
+   "time": "22:54",
+   "message": "Playback EQ: audiofx band/preset getters take Short indices"
+  },
+  {
+   "sha": "3a33490",
+   "date": "2026-12-01",
+   "time": "22:52",
+   "message": "Fix missing clickable/FontWeight imports in FullscreenPlayer (follow-up to the player upgrade)"
+  },
+  {
+   "sha": "7ceb7b6",
+   "date": "2026-12-01",
+   "time": "22:52",
+   "message": "Player upgrade for track playback: queue page, lyrics from library catalogs, shuffle/repeat, playback speed, sleep timer (service-side), and a device playback EQ overlay (audiofx, separate from the broadcast EQ)"
+  },
+  {
+   "sha": "2b0222e",
+   "date": "2026-12-01",
+   "time": "22:09",
+   "message": "Folder source becomes file-manager navigation: folders are tappable rows, each level fetched fresh, tracks play as the queue of the folder you are in"
+  },
+  {
+   "sha": "7ff43ef",
+   "date": "2026-12-01",
+   "time": "21:57",
+   "message": "Folder source: group by subfolder as-is (folder structure is the grouping; the ID3 album is only row metadata, so singles no longer splinter into one group per song)"
+  },
+  {
+   "sha": "27db2aa",
+   "date": "2026-12-01",
+   "time": "20:42",
+   "message": "Folder source: recurse into subfolders as albums (grouped headers, folder name is the album until ID3 refines it, per-folder cover art, playback follows the grouped order)"
+  },
+  {
+   "sha": "1e4e7dd",
+   "date": "2026-12-01",
+   "time": "18:01",
+   "message": "Library sources foundation + folder source: register a folder URL (+token), its JSON listing is re-read on every open so dropped files appear instantly, ID3 tags fill in per track (cached), tapping plays the folder as a queue"
+  },
+  {
+   "sha": "501979d",
+   "date": "2026-12-01",
+   "time": "01:46",
+   "message": "EQ: user-savable preset slot before Custom (tap to recall, save button stores the current curve, shared across stations)"
+  },
+  {
+   "sha": "dbad74f",
+   "date": "2026-12-01",
+   "time": "01:43",
+   "message": "EQ: keep the Custom chip always in the preset row so the section height never changes (faders no longer jump when Custom lights up)"
+  },
+  {
+   "sha": "131f3f8",
+   "date": "2026-12-01",
+   "time": "01:41",
+   "message": "EQ section restyled as graphic-EQ vertical faders (low left, high right, value on top, band label below); page scroll freezes while a fader is dragged"
+  },
+  {
+   "sha": "f30b980",
+   "date": "2026-12-01",
+   "time": "01:36",
+   "message": "10-band EQ on the final broadcast mix (live, per-station, in presets): biquad chain in the mixer, monitor hears the same EQ, settings section with presets and sliders"
+  },
+  {
+   "sha": "04d0a1e",
+   "date": "2026-12-01",
+   "time": "01:31",
+   "message": "Sound pad names (screen side): pencil per pad while off air opens a rename dialog; pads are DjPad(uri, name) now"
+  },
+  {
+   "sha": "ff30671",
+   "date": "2026-12-01",
+   "time": "01:30",
+   "message": "Sound pads get user-editable names (pencil on each pad while off air, rename dialog, names persisted with the pad list)"
+  },
+  {
+   "sha": "e4f7a18",
+   "date": "2026-12-01",
+   "time": "01:26",
+   "message": "Sound pads: one-shot jingles/effects fired from a pad grid in the DJ console, mixed over the music with automatic ducking, persisted like the queue"
+  },
+  {
+   "sha": "adbed6b",
+   "date": "2026-12-01",
+   "time": "01:14",
+   "message": "BroadcastService: check RECORD_AUDIO explicitly before connecting (clear error message, and it answers the MissingPermission lint)"
+  },
+  {
+   "sha": "3228822",
+   "date": "2026-12-01",
+   "time": "01:08",
+   "message": "System audio picker (rest of the change): blocked-marked apps are tappable too, with a caption explaining the badge is a prediction"
+  },
+  {
+   "sha": "d3c936d",
+   "date": "2026-12-01",
+   "time": "01:08",
+   "message": "System audio picker: let the user try blocked-marked apps too (badge is only a prediction), and read the manifest flag's raw string value as a fallback"
+  },
+  {
+   "sha": "1e0d578",
+   "date": "2026-12-01",
+   "time": "00:55",
+   "message": "Fix build: sysCapture must be declared before the try so the finally block can stop it"
+  },
+  {
+   "sha": "f4e2312",
+   "date": "2026-11-30",
+   "time": "13:36",
+   "message": "System audio capture: pick an app (static capturability marks from manifests), consent via MediaProjection, capture its playback into the DJ mix on the music bus"
+  },
+  {
+   "sha": "ba5c886",
+   "date": "2026-11-30",
+   "time": "01:29",
+   "message": "Remove the invalid values-v31-night directory (renamed to values-night-v31)"
+  },
+  {
+   "sha": "9e78045",
+   "date": "2026-11-30",
+   "time": "01:29",
+   "message": "Rename values-v31-night to values-night-v31 (qualifier order: night comes before version)"
+  },
+  {
+   "sha": "2e8b857",
+   "date": "2026-11-30",
+   "time": "01:27",
+   "message": "Widget follows Material You dynamic color on Android 12+ (system palette resources, light and dark tones); fixed cream/navy remains the fallback below 12, matching the app"
+  },
+  {
+   "sha": "5ab3f45",
+   "date": "2026-11-30",
+   "time": "01:23",
+   "message": "Add a 4x1 compact widget variant (separate picker entry, smaller layout, same behavior and configuration)"
+  },
+  {
+   "sha": "f80c297",
+   "date": "2026-11-30",
+   "time": "01:12",
+   "message": "Widget: drop the pencil (edit) button — the add-time configuration picks the starting station and prev/next seek covers moving around"
+  },
+  {
+   "sha": "95edcf0",
+   "date": "2026-11-30",
+   "time": "01:07",
+   "message": "Fix 'Can't load widget': remove the setSelected reflection call (not a remotable method on Android 16, the host threw ActionException and dropped the whole RemoteViews) and restore the widget's own icons"
+  },
+  {
+   "sha": "7e261d7",
+   "date": "2026-11-30",
+   "time": "00:57",
+   "message": "Widget bisect B: swap all vector icons for framework drawables to test whether vector inflation is what the real-device launcher rejects"
+  },
+  {
+   "sha": "c2eeeb8",
+   "date": "2026-11-30",
+   "time": "00:52",
+   "message": "Widget layout bisect: back to the proven single-row structure (no FrameLayout overlay, no marquee attributes), keeping prev/next buttons"
+  },
+  {
+   "sha": "8498eca",
+   "date": "2026-11-30",
+   "time": "00:40",
+   "message": "Widget: prev/next station seek buttons (binding follows the move), marquee for long station and song names, edit pencil moved to the corner"
+  },
+  {
+   "sha": "f4defb7",
+   "date": "2026-11-30",
+   "time": "00:26",
+   "message": "Home-screen widget: per-widget station binding with configure-on-add and pencil re-edit, Now Playing + artwork, play/pause through the playback session; widgets refresh on song changes and app foreground. Version 0.2.0 (code 2) for the next tester build"
+  },
+  {
+   "sha": "bd34f4a",
+   "date": "2026-11-29",
+   "time": "18:21",
+   "message": "About page moves inside the Scaffold content (bottom tabs stay visible, status bar inset applies, bottom clears the mini player)"
+  },
+  {
+   "sha": "502fdf9",
+   "date": "2026-11-29",
+   "time": "18:19",
+   "message": "Replace the overflow menu with a direct 'About this app' navigation item (cast link lives on the About page)"
+  },
+  {
+   "sha": "f80c9a0",
+   "date": "2026-11-29",
+   "time": "18:15",
+   "message": "Overflow menu at the right end of the navigation bar, with an About / developer page (version, credits, links, libraries)"
+  },
+  {
+   "sha": "a5cb656",
+   "date": "2026-11-29",
+   "time": "18:09",
+   "message": "Connection test result: green with a check on success, red with a cross on failure"
+  },
+  {
+   "sha": "20ff073",
+   "date": "2026-11-29",
+   "time": "18:00",
+   "message": "Long single-line labels scroll as a slow marquee instead of wrapping (now-playing line, queue titles, on-demand titles, connection summary, preset names)"
+  },
+  {
+   "sha": "67c5542",
+   "date": "2026-11-29",
+   "time": "17:55",
+   "message": "Settings readability: group each section into its own soft card"
+  },
+  {
+   "sha": "f624fd2",
+   "date": "2026-11-29",
+   "time": "17:47",
+   "message": "Fix build: listener polling must sit below the onAir declaration; FlowRow needs the ExperimentalLayoutApi opt-in"
+  },
+  {
+   "sha": "4ea6706",
+   "date": "2026-11-29",
+   "time": "17:43",
+   "message": "Detailed DJ settings (gear icon): bitrate/channels, ducking level, crossfade length, noise suppressor / echo canceler / mic monitor, auto-reconnect, stream recording, connection test, presets, listener count"
+  },
+  {
+   "sha": "5487bbd",
+   "date": "2026-11-29",
+   "time": "09:37",
+   "message": "DJ console UI: mic/music volume sliders (live, persisted per station); settings form keeps the volumes"
+  },
+  {
+   "sha": "9038d8e",
+   "date": "2026-11-29",
+   "time": "09:35",
+   "message": "DJ console: live mic/music volume sliders (mic 0-200%, music 0-150%), applied in the mixer and saved per station"
+  },
+  {
+   "sha": "8cc33ae",
+   "date": "2026-11-29",
+   "time": "09:26",
+   "message": "On-demand picker: render as an in-window overlay instead of a Dialog (dialog window sizing kept clipping the list tail); back key closes it, bottom clears the mini player"
+  },
+  {
+   "sha": "bf87f1f",
+   "date": "2026-11-29",
+   "time": "09:21",
+   "message": "Fix clipped list tails: LazyColumn inside a Column needs weight(1f) (on-demand picker; same latent pattern in Explore)"
+  },
+  {
+   "sha": "557cca7",
+   "date": "2026-11-29",
+   "time": "09:19",
+   "message": "On-demand picker: respect system bar insets so the last rows are not clipped"
+  },
+  {
+   "sha": "cbcd958",
+   "date": "2026-11-29",
+   "time": "09:16",
+   "message": "DJ deck: pick songs from the station's on-demand catalog (downloaded to a local cache on add, then played like local files)"
+  },
+  {
+   "sha": "d302c0e",
+   "date": "2026-11-29",
+   "time": "09:09",
+   "message": "Broadcast screen: bottom padding clears the floating mini player so the settings button is reachable"
+  },
+  {
+   "sha": "88ed4e5",
+   "date": "2026-11-29",
+   "time": "09:05",
+   "message": "DJ console: music deck (file queue, crossfade, auto-advance), mic toggle with auto-ducking, local monitor playback; mixer replaces the mic-only pipeline"
+  },
+  {
+   "sha": "624bc6c",
+   "date": "2026-11-29",
+   "time": "08:51",
+   "message": "Fix predictive-back preview getting stuck offset: run the backAnim reset on the composition scope (navigating disables the handler and cancelled its own reset)"
+  },
+  {
+   "sha": "1c5bfbe",
+   "date": "2026-11-29",
+   "time": "08:47",
+   "message": "Predictive back across the app: sheet follows the gesture 1:1, radio nav previews the pop (scale/fade/drift), edit mode too; enableOnBackInvokedCallback set"
+  },
+  {
+   "sha": "bd77f85",
+   "date": "2026-11-29",
+   "time": "08:42",
+   "message": "Broadcast screen navigation slides/fades like list<->detail (outer AnimatedContent reusing stationNavTransition)"
+  },
+  {
+   "sha": "c743a18",
+   "date": "2026-11-29",
+   "time": "08:32",
+   "message": "Live broadcasting: detail FAB opens a broadcast screen; per-station DJ settings; mic -> AAC-LC/ADTS -> Icecast source in a microphone foreground service"
+  },
+  {
+   "sha": "883a673",
+   "date": "2026-11-29",
+   "time": "01:59",
+   "message": "Media session activity: tapping the notification / QS media panel opens the app"
+  },
+  {
+   "sha": "a0c042b",
+   "date": "2026-11-29",
+   "time": "01:44",
+   "message": "Explore cards get a preview button: play/pause the station right in the list"
+  },
+  {
+   "sha": "c33cfb5",
+   "date": "2026-11-29",
+   "time": "01:09",
+   "message": "Fix missing remember import in CastationApp"
+  },
+  {
+   "sha": "ab6ea88",
+   "date": "2026-11-29",
+   "time": "01:03",
+   "message": "New Explore tab: browse curated AzuraCast stations from directory.json, tap to listen, add to your list"
+  },
+  {
+   "sha": "ae26427",
+   "date": "2026-11-29",
+   "time": "00:45",
+   "message": "Add-station form: tappable 'what is this?' hint expanders under the base URL and shortcode fields"
+  },
+  {
+   "sha": "e7fbcca",
+   "date": "2026-11-29",
+   "time": "00:02",
+   "message": "Station detail: the station name stays on one line and slow-marquees when long"
+  },
+  {
+   "sha": "b0ec554",
+   "date": "2026-11-29",
+   "time": "00:00",
+   "message": "Release signing from a local keystore.properties so a signed APK can be built for sharing"
+  },
+  {
+   "sha": "16ba1bb",
+   "date": "2026-11-28",
+   "time": "23:58",
+   "message": "Station detail: mode switch becomes a segmented control with a check on the active mode"
+  },
+  {
+   "sha": "a7cc242",
+   "date": "2026-11-28",
+   "time": "23:46",
+   "message": "Station list: list/grid switch becomes two large filled icon toggle buttons"
+  },
+  {
+   "sha": "b62ffb5",
+   "date": "2026-11-28",
+   "time": "23:44",
+   "message": "Station list: the add button becomes a bottom-end FAB that rises above the mini player"
+  },
+  {
+   "sha": "b61444c",
+   "date": "2026-11-28",
+   "time": "23:34",
+   "message": "Player sheet: absorb the first 40dp of page overscroll so scrolling back to the top no longer grabs the sheet, and never fling-close a barely moved sheet"
+  },
+  {
+   "sha": "82ddab0",
+   "date": "2026-11-28",
+   "time": "23:25",
+   "message": "Request page: no crossfade on row art and a placeholder box, so scrolling rows stop flashing"
+  },
+  {
+   "sha": "334f84c",
+   "date": "2026-11-28",
+   "time": "23:16",
+   "message": "Station detail: drop the cramped lyrics block; the player's lyrics tab covers it"
+  },
+  {
+   "sha": "5a2b2c3",
+   "date": "2026-11-28",
+   "time": "23:07",
+   "message": "Requests move into the fullscreen player as their own page with artist filter and sorting; station detail is now info-only"
+  },
+  {
+   "sha": "e26d694",
+   "date": "2026-11-28",
+   "time": "22:56",
+   "message": "Station list: pass each card only its own info so unrelated updates skip it, add contentType"
+  },
+  {
+   "sha": "925a351",
+   "date": "2026-11-28",
+   "time": "22:53",
+   "message": "Station list: hoist Now Playing polling into a shared cache so fast scrolling no longer refetches cards"
+  },
+  {
+   "sha": "29f24ef",
+   "date": "2026-11-28",
+   "time": "22:46",
+   "message": "Station detail: program content section (topics and pickups) mirroring the site"
+  },
+  {
+   "sha": "94ad12d",
+   "date": "2026-11-28",
+   "time": "22:42",
+   "message": "Fix unclosed comment: Kotlin nests block comments, so a /* inside the doc broke it"
+  },
+  {
+   "sha": "457d98f",
+   "date": "2026-11-28",
+   "time": "22:40",
+   "message": "Station detail: add the site's Next Program countdown section for the cast station"
+  },
+  {
+   "sha": "b10c21b",
+   "date": "2026-11-28",
+   "time": "22:30",
+   "message": "Player header: drop the title text (bottom tabs already name the page)"
+  },
+  {
+   "sha": "64eca6a",
+   "date": "2026-11-28",
+   "time": "22:28",
+   "message": "Player header shows the current page's name instead of always Now Playing"
+  },
+  {
+   "sha": "ba31e4e",
+   "date": "2026-11-28",
+   "time": "22:26",
+   "message": "Info pages: remove the compact control strip (unused in practice)"
+  },
+  {
+   "sha": "340a8f9",
+   "date": "2026-11-28",
+   "time": "22:21",
+   "message": "Now playing page: remove the detail card (info already shown above the controls)"
+  },
+  {
+   "sha": "e08ca01",
+   "date": "2026-11-28",
+   "time": "22:15",
+   "message": "Symmetric 50% settle threshold for both swipe directions"
+  },
+  {
+   "sha": "d433046",
+   "date": "2026-11-28",
+   "time": "22:12",
+   "message": "Close threshold flipped: sheet only commits to closing after an 80% downward drag"
+  },
+  {
+   "sha": "2069e7e",
+   "date": "2026-11-28",
+   "time": "22:11",
+   "message": "Close threshold: sheet commits to closing once dragged below 80% open"
+  },
+  {
+   "sha": "21b7951",
+   "date": "2026-11-28",
+   "time": "22:03",
+   "message": "Fix sheet sticking mid-swipe: keep the mini layer alive while its drag is in progress"
+  },
+  {
+   "sha": "bf39a40",
+   "date": "2026-11-28",
+   "time": "22:01",
+   "message": "Mini swipe-up: use draggable on the row itself instead of a separate drag layer"
+  },
+  {
+   "sha": "3106110",
+   "date": "2026-11-28",
+   "time": "21:44",
+   "message": "Mini drag-up: shorter travel so a short flick opens the player"
+  },
+  {
+   "sha": "c33f71a",
+   "date": "2026-11-28",
+   "time": "21:09",
+   "message": "Fix build: precompute clip shape values outside createOutline (WindowInsets is @Composable)"
+  },
+  {
+   "sha": "832a263",
+   "date": "2026-11-28",
+   "time": "20:56",
+   "message": "Restore compose delegate imports removed by over-eager cleanup"
+  },
+  {
+   "sha": "a106a49",
+   "date": "2026-11-28",
+   "time": "20:55",
+   "message": "Unified player sheet: mini and fullscreen are one component, artwork flies between them (option B)"
+  },
+  {
+   "sha": "7b26203",
+   "date": "2026-11-28",
+   "time": "20:45",
+   "message": "Floating mini player: rounded card hovering above the nav bar in the overlay layer"
+  },
+  {
+   "sha": "ef535b0",
+   "date": "2026-11-28",
+   "time": "20:39",
+   "message": "Mini player: swipe up also opens the fullscreen player"
+  },
+  {
+   "sha": "fad4ffc",
+   "date": "2026-11-28",
+   "time": "20:37",
+   "message": "Player open/close is now a plain crossfade; remove the collapse-into-mini-player machinery"
+  },
+  {
+   "sha": "9614cec",
+   "date": "2026-11-28",
+   "time": "20:32",
+   "message": "Collapse feel: one accelerating fall (FastOutLinearIn 300ms), solid while shrinking, crossfade only in last quarter"
+  },
+  {
+   "sha": "b7a2f7b",
+   "date": "2026-11-28",
+   "time": "20:27",
+   "message": "Mini player gains artwork thumbnail; collapse crossfades into it (YT Music-style handoff)"
+  },
+  {
+   "sha": "7db5552",
+   "date": "2026-11-28",
+   "time": "20:17",
+   "message": "Fullscreen player: deterministic entry (collapse starts at 1 when mini bounds known), direct animated close"
+  },
+  {
+   "sha": "d7918c9",
+   "date": "2026-11-28",
+   "time": "20:00",
+   "message": "Fullscreen player: fix tab/pager feedback loop (pager is the single source of truth)"
+  },
+  {
+   "sha": "e0ee191",
+   "date": "2026-11-28",
+   "time": "19:17",
+   "message": "Add missing remember import in CastationApp"
+  },
+  {
+   "sha": "92cb727",
+   "date": "2026-11-28",
+   "time": "19:17",
+   "message": "Fullscreen player: collapse into the mini player (and grow out of it when opening)"
+  },
+  {
+   "sha": "756fc80",
+   "date": "2026-11-28",
+   "time": "19:05",
+   "message": "Fullscreen player: smooth slide-up entry and eased slide-out dismiss with gentle fade"
+  },
+  {
+   "sha": "48ce9db",
+   "date": "2026-11-28",
+   "time": "18:52",
+   "message": "Fullscreen player: swipe-down-to-dismiss anywhere via nested scroll"
+  },
+  {
+   "sha": "7e8459a",
+   "date": "2026-11-28",
+   "time": "18:49",
+   "message": "Fullscreen player: swipe down on header/artwork/control strip to dismiss"
+  },
+  {
+   "sha": "bae1088",
+   "date": "2026-11-28",
+   "time": "18:45",
+   "message": "Fullscreen player: let the bottom NavigationBar paint behind the gesture bar like the main screen"
+  },
+  {
+   "sha": "75d8394",
+   "date": "2026-11-28",
+   "time": "18:43",
+   "message": "Fullscreen player: render as main-window overlay instead of Dialog (fixes bottom bar clipping)"
+  },
+  {
+   "sha": "0794cf9",
+   "date": "2026-11-28",
+   "time": "18:41",
+   "message": "Fullscreen player: edge-to-edge dialog with system bar padding so the bottom nav bar is not clipped"
+  },
+  {
+   "sha": "c8f0a3a",
+   "date": "2026-11-28",
+   "time": "18:39",
+   "message": "Fix basicMarquee parameter: delayMillis -> repeatDelayMillis"
+  },
+  {
+   "sha": "2b302e8",
+   "date": "2026-11-28",
+   "time": "18:36",
+   "message": "Fullscreen player: bottom navigation bar, 4 full pages, compact controls on info pages, slow marquee titles"
+  },
+  {
+   "sha": "3497097",
+   "date": "2026-11-28",
+   "time": "18:29",
+   "message": "Fullscreen player: tab bar + swipeable pages for now playing / artist / lyrics / next"
+  },
+  {
+   "sha": "a4810a4",
+   "date": "2026-11-28",
+   "time": "18:25",
+   "message": "Fullscreen player: roomier controls, artist card, lyrics and next-up sections"
+  },
+  {
+   "sha": "e8b2b97",
+   "date": "2026-11-28",
+   "time": "18:19",
+   "message": "Fullscreen player: prev/next switch radio stations with station icons"
+  },
+  {
+   "sha": "3c6e1d9",
+   "date": "2026-11-28",
+   "time": "18:16",
+   "message": "Add fullscreen player (artwork, lyrics, seek for local files)"
+  },
+  {
+   "sha": "c10db26",
+   "date": "2026-11-28",
+   "time": "09:42",
+   "message": "Gentle screen transitions: tab crossfade, fade+small slide for detail and requests"
+  },
+  {
+   "sha": "fdf9d8b",
+   "date": "2026-11-28",
+   "time": "09:39",
+   "message": "Add-station: shortcode is optional, blank falls back to station list picker"
+  },
+  {
+   "sha": "6a66dfb",
+   "date": "2026-11-28",
+   "time": "09:27",
+   "message": "Fix last-station delete: branch on userStations membership, not equality with built-in"
+  },
+  {
+   "sha": "f3f5dbd",
+   "date": "2026-11-28",
+   "time": "09:22",
+   "message": "Built-in cast station is deletable too, with an empty-list state"
+  },
+  {
+   "sha": "1bbc3ad",
+   "date": "2026-11-28",
+   "time": "09:19",
+   "message": "Station edit mode: long-press to reorder and delete, order persisted"
+  },
+  {
+   "sha": "d4a81bd",
+   "date": "2026-11-28",
+   "time": "09:16",
+   "message": "Add stations by URL only: fetch instance station list and multi-select"
+  },
+  {
+   "sha": "3771aa6",
+   "date": "2026-11-28",
+   "time": "09:11",
+   "message": "Fix: DefaultMediaNotificationProvider is the correct Media3 1.5.1 class name"
+  },
+  {
+   "sha": "df914d0",
+   "date": "2026-11-28",
+   "time": "09:09",
+   "message": "Use monochrome app silhouette as media notification small icon (QS top-left)"
+  },
+  {
+   "sha": "c6d292d",
+   "date": "2026-11-28",
+   "time": "08:46",
+   "message": "Fix build: opt in to ExperimentalFoundationApi for combinedClickable"
+  },
+  {
+   "sha": "16991c5",
+   "date": "2026-11-28",
+   "time": "08:41",
+   "message": "Add stations: URL+shortcode form with connection check, persisted, long-press to delete"
+  },
+  {
+   "sha": "93f7a48",
+   "date": "2026-11-28",
+   "time": "08:38",
+   "message": "Move Now Playing polling into PlaybackService so QS/notification stay in sync without the UI"
+  },
+  {
+   "sha": "b2915c6",
+   "date": "2026-11-28",
+   "time": "08:33",
+   "message": "Adaptive Now Playing polling: aim next poll at the song's remaining time"
+  },
+  {
+   "sha": "53aef6d",
+   "date": "2026-11-28",
+   "time": "08:28",
+   "message": "Station list: live artwork + now playing on cards, list/grid view toggle (persisted)"
+  },
+  {
+   "sha": "b33e9bb",
+   "date": "2026-11-28",
+   "time": "02:24",
+   "message": "Speed up request list: prefetch artwork thumbnails, decode at display size"
+  },
+  {
+   "sha": "48c105c",
+   "date": "2026-11-28",
+   "time": "02:08",
+   "message": "Keep mini player/notification in sync with the song on air (poll Now Playing, refresh metadata)"
+  },
+  {
+   "sha": "d44f336",
+   "date": "2026-11-28",
+   "time": "02:01",
+   "message": "Add song requests: list, search, submit, accepted state (follows current mode)"
+  },
+  {
+   "sha": "5d2b435",
+   "date": "2026-11-28",
+   "time": "02:00",
+   "message": "Handle system back in station detail: return to list instead of exiting app"
+  },
+  {
+   "sha": "4ac022a",
+   "date": "2026-11-28",
+   "time": "01:56",
+   "message": "Persist switched mode: reopening a station keeps the last mode (no silent fallback)"
+  },
+  {
+   "sha": "aeac7fc",
+   "date": "2026-11-28",
+   "time": "01:52",
+   "message": "Fix auto-play silence: queue play requests until controller connects, resume same stream"
+  },
+  {
+   "sha": "387043a",
+   "date": "2026-11-28",
+   "time": "01:44",
+   "message": "Radio UX: list -> detail, auto-play, switch dialog with note from switch.json, name follows mode"
+  },
+  {
+   "sha": "9bfa014",
+   "date": "2026-11-28",
+   "time": "01:30",
+   "message": "Add Material You dynamic color (wallpaper-based, Android 12+)"
+  },
+  {
+   "sha": "b2bd192",
+   "date": "2026-11-28",
+   "time": "01:27",
+   "message": "Fix rootProject.name: Gradle project names cannot contain # or *"
+  },
+  {
+   "sha": "e6e59f6",
+   "date": "2026-11-28",
+   "time": "01:23",
+   "message": "Lower Gradle daemon heap to 1GB (daemon OOM on dev machine)"
+  },
+  {
+   "sha": "ff80ade",
+   "date": "2026-11-28",
+   "time": "01:09",
+   "message": "Initial scaffold: #Castation* radio + library player (Compose / Media3)"
+  },
+  {
+   "sha": "59f7ffb",
+   "date": "2026-11-28",
+   "time": "01:09",
+   "message": "Initial commit"
+  }
+ ]
+}
