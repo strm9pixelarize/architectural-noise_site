@@ -79,6 +79,18 @@
         .ml-auto { margin-left: auto; }
         .object-top { object-position: top; }
         .cast-shot-frame { aspect-ratio: 720 / 1600; }
+        /* スクショのゆっくり横流れ (マーキー): 2セット並べて -50% でループ */
+        .cast-marquee { overflow: hidden; }
+        .cast-marquee-track { display: flex; width: max-content; animation: cast-marquee 48s linear infinite; }
+        .cast-marquee:hover .cast-marquee-track { animation-play-state: paused; }
+        .cast-marquee-item { flex: none; width: min(68vw, 280px); margin-right: 1.5rem; }
+        @keyframes cast-marquee {
+            to { transform: translateX(-50%); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .cast-marquee { overflow-x: auto; }
+            .cast-marquee-track { animation: none; }
+        }
         .items-baseline { align-items: baseline; }
         .leading-\[1\.05\] { line-height: 1.05; }
         .text-\[\#fca73f\]\/70 { color: rgb(252 167 63 / 0.7); }
@@ -339,24 +351,44 @@
                 <span class="text-[#fca73f]">✦</span>
                 <span>Screenshots</span>
             </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div class="space-y-2">
+            <div class="cast-marquee">
+                <div class="cast-marquee-track">
+                <div class="cast-marquee-item space-y-2">
                     <div class="rounded-3xl overflow-hidden cast-shot-frame w-full border border-[#fca73f]/30">
                         <img src="/castation/images/shot-player.webp" alt="#Castation* の全画面プレイヤー（Sugarbit「無重力」を再生中）" loading="lazy" class="w-full h-full object-cover object-top">
                     </div>
                     <div class="font-mono text-xs text-[#fca73f]/70 tracking-widest text-center">SCREENSHOT // PLAYER</div>
                 </div>
-                <div class="space-y-2">
+                <div class="cast-marquee-item space-y-2">
                     <div class="rounded-3xl overflow-hidden cast-shot-frame w-full border border-[#fca73f]/30">
                         <img src="/castation/images/shot-library.webp" alt="#Castation* のラジオトップ（ステーション一覧とミニプレイヤー）" loading="lazy" class="w-full h-full object-cover object-top">
                     </div>
                     <div class="font-mono text-xs text-[#fca73f]/70 tracking-widest text-center">SCREENSHOT // LIBRARY</div>
                 </div>
-                <div class="space-y-2">
+                <div class="cast-marquee-item space-y-2">
                     <div class="rounded-3xl overflow-hidden cast-shot-frame w-full border border-[#fca73f]/30">
                         <img src="/castation/images/shot-onair.webp" alt="#Castation* の配信デッキ（ON AIR・生配信中）" loading="lazy" class="w-full h-full object-cover object-top">
                     </div>
                     <div class="font-mono text-xs text-[#fca73f]/70 tracking-widest text-center">SCREENSHOT // ON AIR</div>
+                </div>
+                <div class="cast-marquee-item space-y-2" aria-hidden="true">
+                    <div class="rounded-3xl overflow-hidden cast-shot-frame w-full border border-[#fca73f]/30">
+                        <img src="/castation/images/shot-player.webp" alt="" loading="lazy" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="font-mono text-xs text-[#fca73f]/70 tracking-widest text-center">SCREENSHOT // PLAYER</div>
+                </div>
+                <div class="cast-marquee-item space-y-2" aria-hidden="true">
+                    <div class="rounded-3xl overflow-hidden cast-shot-frame w-full border border-[#fca73f]/30">
+                        <img src="/castation/images/shot-library.webp" alt="" loading="lazy" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="font-mono text-xs text-[#fca73f]/70 tracking-widest text-center">SCREENSHOT // LIBRARY</div>
+                </div>
+                <div class="cast-marquee-item space-y-2" aria-hidden="true">
+                    <div class="rounded-3xl overflow-hidden cast-shot-frame w-full border border-[#fca73f]/30">
+                        <img src="/castation/images/shot-onair.webp" alt="" loading="lazy" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="font-mono text-xs text-[#fca73f]/70 tracking-widest text-center">SCREENSHOT // ON AIR</div>
+                </div>
                 </div>
             </div>
             <p class="text-xs font-mono text-slate-500">実際のアプリ画面（v0.5.0_internal-debug）。</p>
