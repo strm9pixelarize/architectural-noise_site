@@ -77,6 +77,7 @@
         }
         /* 2026-12-05 アコーディオン化の際に実物の tailwind.css と突き合わせて見つけた未収録分 */
         .ml-auto { margin-left: auto; }
+        .object-top { object-position: top; }
         .items-baseline { align-items: baseline; }
         .leading-\[1\.05\] { line-height: 1.05; }
         .text-\[\#fca73f\]\/70 { color: rgb(252 167 63 / 0.7); }
@@ -338,17 +339,26 @@
                 <span>Screenshots</span>
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-6">
-                <div class="cast-shot rounded-3xl aspect-[9/16] max-h-96 w-full flex items-center justify-center">
-                    <span class="font-mono text-xs text-[#fca73f]/70 tracking-widest">SCREENSHOT // PLAYER</span>
+                <div class="space-y-2">
+                    <div class="rounded-3xl overflow-hidden aspect-[9/16] max-h-96 w-full border border-[#fca73f]/30">
+                        <img src="/castation/images/shot-player.webp" alt="#Castation* の全画面プレイヤー（Sugarbit「無重力」を再生中）" loading="lazy" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="font-mono text-xs text-[#fca73f]/70 tracking-widest text-center">SCREENSHOT // PLAYER</div>
                 </div>
-                <div class="cast-shot rounded-3xl aspect-[9/16] max-h-96 w-full flex items-center justify-center">
-                    <span class="font-mono text-xs text-[#fca73f]/70 tracking-widest">SCREENSHOT // LIBRARY</span>
+                <div class="space-y-2">
+                    <div class="rounded-3xl overflow-hidden aspect-[9/16] max-h-96 w-full border border-[#fca73f]/30">
+                        <img src="/castation/images/shot-library.webp" alt="#Castation* のラジオトップ（ステーション一覧とミニプレイヤー）" loading="lazy" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="font-mono text-xs text-[#fca73f]/70 tracking-widest text-center">SCREENSHOT // LIBRARY</div>
                 </div>
-                <div class="cast-shot rounded-3xl aspect-[9/16] max-h-96 w-full flex items-center justify-center">
-                    <span class="font-mono text-xs text-[#fca73f]/70 tracking-widest">SCREENSHOT // ON AIR</span>
+                <div class="space-y-2">
+                    <div class="rounded-3xl overflow-hidden aspect-[9/16] max-h-96 w-full border border-[#fca73f]/30">
+                        <img src="/castation/images/shot-onair.webp" alt="#Castation* の配信デッキ（ON AIR・生配信中）" loading="lazy" class="w-full h-full object-cover object-top">
+                    </div>
+                    <div class="font-mono text-xs text-[#fca73f]/70 tracking-widest text-center">SCREENSHOT // ON AIR</div>
                 </div>
             </div>
-            <p class="text-xs font-mono text-slate-500">スクリーンショットは準備中。アプリの画面が入り次第、ここに並びます。</p>
+            <p class="text-xs font-mono text-slate-500">実際のアプリ画面（v0.5.0_internal-debug）。表示は 9:16 に切り取っています。</p>
         </section>
 
 
