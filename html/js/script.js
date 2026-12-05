@@ -510,6 +510,38 @@ async function openInspector(id) {
                             </a>
                         </div>
                     `;
+                } else {
+                    // 記事が無いセクションは commits.json (GitHubコミット履歴) の最新コミットで代替表示する
+                    try {
+                        const cres = await fetch(`${p.page.replace(/^\.\//, '/')}commits.json`);
+                        if (cres.ok) {
+                            const cdata = await cres.json();
+                            const commits = (cdata && cdata.commits) || [];
+                            if (commits.length > 0) {
+                                const c0 = commits[0];
+                                const msg = String(c0.message || '').replace(/[`$]/g, '');
+                                latestArticleHtml = `
+                        <div class="bg-slate-900 border border-[#fca73f]/40 rounded-xl p-4 font-mono text-xs space-y-2 shadow-inner">
+                            <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+                                <span class="text-[#fca73f] font-bold flex items-center gap-1.5">
+                                    <span>// LATEST LOG ENTRY</span>
+                                </span>
+                                <span class="text-[10px] text-slate-400">${c0.date} ${c0.time}</span>
+                            </div>
+                            <a href="${p.page}#log-section" class="block group pt-1">
+                                <h4 class="text-slate-100 font-bold group-hover:text-[#fca73f] transition flex items-center justify-between gap-2">
+                                    <span class="truncate">${msg}</span>
+                                    <span class="text-[10px] text-slate-400 group-hover:translate-x-1 group-hover:text-[#fca73f] transition-transform flex-shrink-0">→</span>
+                                </h4>
+                                <p class="text-slate-400 text-[11px] mt-1 line-clamp-2 font-sans">commit ${c0.sha} // GitHub</p>
+                            </a>
+                        </div>
+                    `;
+                            }
+                        }
+                    } catch (e) {
+                        console.warn('[Inspector Commit Fetch Error]', e);
+                    }
                 }
             }
         } catch (e) {
