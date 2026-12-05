@@ -81,6 +81,10 @@ def fetch_docker_stacks() -> list[dict]:
         stack_name = stack_match.group(1) if stack_match else c_name
         is_compose = bool(stack_match)
 
+        # infra.hidden=true ラベルが付いたコンテナを含むスタックは公開ページに出さない
+        # (compose 側で labels: ["infra.hidden=true"] を付けて宣言する)
+        is_hidden = bool(re.search(r"infra\.hidden\s*=\s*(true|1|yes)\b", labels, re.IGNORECASE))
+
         stack_id = re.sub(r"[^a-zA-Z0-9_-]", "-", stack_name).lower()
         c_status, c_color = get_container_status_style(state)
         c_ports = parse_docker_ports(data.get("Ports", ""))
@@ -90,10 +94,14 @@ def fetch_docker_stacks() -> list[dict]:
                 "id": stack_id,
                 "name": stack_name,
                 "is_compose": is_compose,
+                "hidden": False,
                 "containers": [],
                 "all_ports": set(),
                 "search_blob": "",
             }
+
+        if is_hidden:
+            stacks_map[stack_id]["hidden"] = True
 
         stacks_map[stack_id]["containers"].append({
             "name": c_name,
@@ -108,6 +116,9 @@ def fetch_docker_stacks() -> list[dict]:
 
     results = []
     for stack_id, info in stacks_map.items():
+        if info.get("hidden"):
+            print(f"[INFO] infra.hidden のため除外: {stack_id}")
+            continue
         containers = sorted(info["containers"], key=lambda x: x["name"])
         total = len(containers)
         running = sum(1 for c in containers if c["status"] == "RUNNING")
