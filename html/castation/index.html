@@ -361,7 +361,7 @@
             <div class="cast-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
                 <div class="flex-1 space-y-1.5">
                     <div class="font-mono font-bold text-white text-lg">#Castation* <span class="text-[#fca73f]">v0.5.0_internal-debug</span></div>
-                    <p class="text-sm font-mono text-slate-400">2026-12-05 ビルド確認 // 署名済み APK // Android 8.0 (API 26) 以降</p>
+                    <p class="text-sm font-mono text-slate-400">2026-12-05 ビルド確認 // 署名済み APK // Android 8.0 (API 26) 以降 // アプリサイズ約11MB</p>
                     <p class="text-xs font-mono text-slate-500">名前だけ internal-debug で、中身はいつもの本番鍵で署名した release ビルド（そのまま上書きインストール可）。検証用に身内向け配布中で、公開ダウンロードは準備中。</p>
                 </div>
                 <span class="px-4 py-2 rounded-xl border border-[#fca73f]/40 bg-[#fca73f]/10 text-[#fca73f] font-mono font-bold text-xs text-center flex-shrink-0">検証用・身内向け配布中</span>
@@ -379,7 +379,7 @@
                     <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#fca73f]"></span>
                     <div class="font-mono text-[11px] text-[#fca73f] font-bold">2026-12-05</div>
                     <h3 class="font-mono font-bold text-white mt-0.5">リクエストタブの確定とアプリの軽量化</h3>
-                    <p class="text-sm font-mono text-slate-400 leading-relaxed">横画面のリクエストタブは「左＝検索・絞り込みペイン／右＝楽曲リスト」で確定。検索欄をタップするとアーティストチップのパネルが開き、チップは小型ピル＋横スクロールに。あわせてアイコンライブラリを core に切り替え、R8 minify とリソース圧縮を有効化して軽量化（全機能の回帰確認中）。</p>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">横画面のリクエストタブは「左＝検索・絞り込みペイン／右＝楽曲リスト」で確定。検索欄をタップするとアーティストチップのパネルが開き、チップは小型ピル＋横スクロールに。あわせて R8 minify とリソース圧縮を有効化して軽量化し、App size は 110MB → 11MB まで削減（未使用アイコン等も R8 が stripping）。minify 後も Chromecast へのキャスト再生が動作することを実機で確認済み。</p>
                 </div>
                 <div class="pl-5 relative">
                     <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#fca73f]"></span>
