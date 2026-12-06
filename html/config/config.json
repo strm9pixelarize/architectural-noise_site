@@ -248,6 +248,19 @@
       "description": "聴く、見る、届ける。ラジオと音楽プレイヤーの融合。ラジオ再生・リクエスト・DJ生配信と、フォルダ型／Subsonicの音楽ライブラリを1つに統合。最新版 v0.5.0_internal-debug を検証用に配布中。",
       "page": "./castation/",
       "schematic": "#Castation* (Kotlin / Compose / Media3)\n├─ Radio : AzuraCast 再生 / リクエスト / DJ生配信\n├─ Library : フォルダ型 / Subsonic\n└─ Player : 全画面4ページ / EQ / ダークテーマ"
+    },
+    {
+      "id": "phone_server",
+      "category": "infrastructure",
+      "title": "スマホミニサーバー",
+      "subtitle": "Mini Server on Essential Phone PH-1 (Termux + proot Ubuntu)",
+      "status": "TESTING",
+      "statusColor": "amber",
+      "date": "2026.12",
+      "image": "./heroImage/phone-server.webp",
+      "tags": ["Android", "Termux", "Ubuntu", "Cloudflare Tunnel"],
+      "description": "余った Essential Phone PH-1 をミニサーバーに。Termux + proot Ubuntu の上で nginx を動かし、静的サイトとファイル置き場を Cloudflare Tunnel で公開する計画。Phase 0 として、再起動しても Termux:Boot が全自動で復帰するところまで到達。",
+      "schematic": "Essential Phone PH-1 (純正 Android 10)\n├─ Termux : cloudflared / 起動スクリプト (Boot で自動起動)\n└─ proot Ubuntu : nginx (静的サイト + ファイル置き場)\n     └─ Cloudflare Tunnel で外部公開"
     }
   ]
 }
