@@ -25,11 +25,8 @@ function renderServerInfo() {
         }
     }
 
-    if (configServerInfo.os) {
-        const osName = configServerInfo.os.prettyName || configServerInfo.os.name || '--';
-        safeSetText('info-os-spec', osName);
-    }
     if (configServerInfo.memory?.total) {
+        safeSetText('info-mem-spec', `Total ${formatBytes(configServerInfo.memory.total)}`);
         safeSetText('detail-mem-total', formatBytes(configServerInfo.memory.total));
     }
     if (Array.isArray(configServerInfo.swap) && configServerInfo.swap[0]) {
