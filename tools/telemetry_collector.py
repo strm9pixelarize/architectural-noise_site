@@ -136,7 +136,13 @@ def main():
                 try:
                     write_json_to(SUB_OUT_PATH, fetch_json(SUB_URL + "/telemetry.json"))
                     if loop % SUB_INFO_EVERY == 0:
-                        write_json_to(SUB_INFO_OUT_PATH, fetch_json(SUB_URL + "/info.json"))
+                        info = fetch_json(SUB_URL + "/info.json")
+                        # 公開側の写しにはサブサーバーの LAN 内 IP を残さない
+                        # (.201 の生データは LAN 内でのみ参照される前提)
+                        for entry in info.get("localip", []):
+                            if isinstance(entry, dict):
+                                entry["ipv4"] = ""
+                        write_json_to(SUB_INFO_OUT_PATH, info)
                 except Exception as e:
                     print(f"[collector] sub fetch error: {e}", flush=True)
             loop += 1
