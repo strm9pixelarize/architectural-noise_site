@@ -7,6 +7,8 @@ html/serverInfo/info.json
 html/infrastructure/config.json
 html/telemetry.json
 html/telemetry.json.tmp
+html/info-sub.json
+html/telemetry-sub.json
 
 # === Tailwind CSS ===
 /tailwind
