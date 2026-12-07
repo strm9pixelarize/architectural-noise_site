@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EveryWire — スマホミニサーバー // #Architectural*Noise</title>
+    <meta name="description" content="EveryWire — Essential Phone PH-1 (Android) の中で動く司令塔型ミニサーバー。Termux + proot Ubuntu + 自作管理デーモン + Cloudflare Tunnel で、自宅サーバーの公開構成をポケットサイズに再現。">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Markdown & Highlight.js -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="/css/style.css?v=20261202-1">
+
+    <!-- Tailwind CSS -->
+    <link rel="stylesheet" href="/css/tailwind.css?v=20261116-2">
+<link rel="icon" href="/favicon.ico" data-favicon-blue="/favicon-blue.ico" class="site-favicon">
+
+    <!-- EveryWire (スマホミニサーバー) 専用スタイル (ターミナル / サーバールーム寄りの世界観) -->
+    <style>
+        .ms-bg {
+            background-color: #060a07 !important;
+            background-image:
+                radial-gradient(ellipse 70% 45% at 50% -10%, rgba(74, 222, 128, 0.10), transparent),
+                linear-gradient(to right, rgba(74, 222, 128, 0.05) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(74, 222, 128, 0.05) 1px, transparent 1px) !important;
+            background-size: 100% 100%, 28px 28px, 28px 28px;
+        }
+        .ms-panel {
+            background: rgba(10, 17, 12, 0.88);
+            border: 1px solid #223526;
+            box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+        }
+        .ms-term-bar {
+            display: flex; align-items: center; gap: 0.5rem;
+            padding: 0.55rem 0.9rem;
+            border-bottom: 1px solid #223526;
+            background: rgba(74, 222, 128, 0.05);
+            font-family: "JetBrains Mono", monospace;
+            font-size: 11px; color: #8fae97;
+        }
+        .ms-dot { width: 10px; height: 10px; border-radius: 9999px; flex: none; }
+        .ms-led {
+            width: 8px; height: 8px; border-radius: 9999px; flex: none;
+            background: #4ade80; box-shadow: 0 0 8px rgba(74, 222, 128, 0.9);
+            animation: ms-blink 2.2s ease-in-out infinite;
+        }
+        @keyframes ms-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+        @media (prefers-reduced-motion: reduce) { .ms-led { animation: none; } }
+        .ms-prompt { color: #4ade80; font-weight: 700; }
+        .ms-dim { color: #8fae97; }
+        .ms-out { color: #c9d6cc; }
+        .ms-ok { color: #4ade80; font-weight: 700; }
+        .ms-warn { color: #fbbf24; font-weight: 700; }
+        .ms-fail { color: #f87171; font-weight: 700; }
+        .ms-glow { text-shadow: 0 0 26px rgba(74, 222, 128, 0.4), 0 0 70px rgba(74, 222, 128, 0.18); }
+        .ms-chip {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            padding: 0.3rem 0.65rem; border: 1px solid #2b4431; border-radius: 0.375rem;
+            background: rgba(74, 222, 128, 0.06);
+            font-family: "JetBrains Mono", monospace; font-size: 11px; color: #c9d6cc;
+        }
+        .ms-flow-arrow { color: #4ade80; font-family: "JetBrains Mono", monospace; text-align: center; font-size: 13px; line-height: 1.2; }
+        .ms-flow-arrow small { display: block; color: #8fae97; font-size: 10px; }
+        .ms-shot {
+            border: 1.5px dashed rgba(74, 222, 128, 0.4);
+            background: rgba(74, 222, 128, 0.04);
+        }
+        .ms-log-row { display: flex; gap: 0.75rem; align-items: baseline; }
+        .ms-log-tag { flex: none; width: 5.2rem; text-align: center; }
+        .ms-table { width: 100%; border-collapse: collapse; font-family: "JetBrains Mono", monospace; font-size: 13px; }
+        .ms-table th, .ms-table td { border: 1px solid #223526; padding: 0.55rem 0.8rem; text-align: left; vertical-align: top; }
+        .ms-table th { color: #8fae97; font-weight: 600; background: rgba(74, 222, 128, 0.05); white-space: nowrap; }
+        .ms-table td { color: #dbe7dd; }
+        /* 事前ビルド済み tailwind.css に含まれていないユーティリティの補完 (このページで使用する分) */
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+        .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+        .pb-16 { padding-bottom: 4rem; }
+        .p-7 { padding: 1.75rem; }
+        .flex-1 { flex: 1 1 0%; }
+        .gap-5 { gap: 1.25rem; }
+        .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+        .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+        .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+        .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+        .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+        .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+        .space-y-10 > :not([hidden]) ~ :not([hidden]) { margin-top: 2.5rem; }
+        @media (min-width: 640px) {
+            .sm\:py-24 { padding-top: 6rem; padding-bottom: 6rem; }
+            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+            .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+        }
+        /* 2026-12-08 実物の tailwind.css と突き合わせて見つけた未収録分 (このページの緑系配色まわり) */
+        .aspect-\[9\/16\] { aspect-ratio: 9 / 16; }
+        .bg-\[\#060a07\]\/70 { background-color: rgb(6 10 7 / 0.7); }
+        .bg-\[\#060a07\]\/85 { background-color: rgb(6 10 7 / 0.85); }
+        .bg-\[\#4ade80\] { background-color: #4ade80; }
+        .bg-\[\#4ade80\]\/10 { background-color: rgb(74 222 128 / 0.1); }
+        .border-\[\#223526\] { border-color: #223526; }
+        .border-\[\#2b4431\] { border-color: #2b4431; }
+        .border-\[\#4ade80\]\/40 { border-color: rgb(74 222 128 / 0.4); }
+        .flex-none { flex: none; }
+        .hover\:bg-\[\#22c55e\]:hover { background-color: #22c55e; }
+        .hover\:text-\[\#22c55e\]:hover { color: #22c55e; }
+        .hover\:text-\[\#4ade80\]:hover { color: #4ade80; }
+        .leading-tight { line-height: 1.25; }
+        .ml-2 { margin-left: 0.5rem; }
+        .pl-5 { padding-left: 1.25rem; }
+        .selection\:bg-\[\#4ade80\]::-moz-selection { background-color: #4ade80; }
+        .selection\:bg-\[\#4ade80\]::selection { background-color: #4ade80; }
+        .selection\:text-slate-950::-moz-selection { color: rgb(2 6 23); }
+        .selection\:text-slate-950::selection { color: rgb(2 6 23); }
+        .shadow-\[0_10px_36px_-10px_rgba\(74\,222\,128\,0\.55\)\] { box-shadow: 0 10px 36px -10px rgba(74, 222, 128, 0.55); }
+        .text-\[\#4ade80\] { color: #4ade80; }
+        .text-\[\#4ade80\]\/70 { color: rgb(74 222 128 / 0.7); }
+        .text-\[\#8fae97\] { color: #8fae97; }
+        .text-\[13px\] { font-size: 13px; }
+        .underline { text-decoration-line: underline; }
+        @media (min-width: 640px) {
+            .sm\:text-5xl { font-size: 3rem; line-height: 1; }
+        }
+    </style>
+</head>
+<body class="ms-bg text-slate-100 min-h-screen font-sans antialiased selection:bg-[#4ade80] selection:text-slate-950 flex flex-col">
+    <!-- 音声再生用 -->
+    <audio id="radio-audio" preload="none"></audio>
+
+    <!-- 画面下部中央に浮遊するコンパクトプレイヤーバー -->
+    <div id="radio-player-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-2xl h-20 bg-[#fca73f]/90 backdrop-blur-md border border-[#fca73f]/50 text-slate-900 z-50 px-4 flex items-center justify-between rounded-2xl shadow-2xl">
+        <div class="flex items-center gap-2.5 min-w-0 max-w-[45%]">
+            <img id="radio-art" src="/heroImage/tokyo_station.webp" alt="Artwork" loading="lazy" decoding="async" class="w-8 h-8 rounded-lg object-cover border border-slate-900/20 shadow-sm flex-shrink-0">
+            <div class="min-w-0">
+                <div id="radio-title" class="text-xs font-bold text-slate-900 font-mono truncate">ON AIR // Loading...</div>
+                <div id="radio-artist" class="text-[10px] text-slate-800/80 font-mono truncate">ねるるラジオ</div>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <button id="radio-play-btn" onclick="toggleRadioPlay()" class="w-8 h-8 rounded-full bg-slate-900 hover:bg-slate-800 text-[#fca73f] flex items-center justify-center transition shadow-md group flex-shrink-0" aria-label="Play Radio">
+                <span id="radio-play-icon" class="flex items-center justify-center"></span>
+            </button>
+            <div class="hidden sm:flex items-center gap-1.5 bg-[#f7f4eb]/80 px-2 py-0.5 rounded-md border border-slate-900/10">
+                <span id="radio-live-dot" class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
+                <span id="radio-live-text" class="text-[9px] font-mono text-slate-900 font-bold tracking-wider uppercase">LIVE</span>
+            </div>
+        </div>
+
+        <div class="flex items-center justify-end gap-2">
+            <span id="radio-volume-icon" class="flex items-center justify-center flex-shrink-0"></span>
+            <input id="radio-volume" type="range" min="0" max="1" step="0.01" value="0.8" oninput="changeRadioVolume(this.value)" class="w-16 h-1 bg-[#f7f4eb] rounded-lg appearance-none cursor-pointer accent-slate-900">
+        </div>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="border-b border-[#223526] bg-[#060a07]/85 backdrop-blur-md sticky top-0 z-40 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="/everywire/" class="flex items-center gap-2.5 font-mono font-bold text-[#4ade80] hover:text-[#22c55e] transition group">
+                <div class="w-8 h-8 rounded-md bg-white/5 border border-[#2b4431] flex items-center justify-center text-[#4ade80] group-hover:scale-105 transition-transform">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zm0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zM6 4h2v1H6V4zm0 8h2v1H6v-1zm0 8h2v1H6v-1z"/></svg>
+                </div>
+                <span>EVERYWIRE // PH-1</span>
+            </a>
+
+            <div class="flex items-center gap-3">
+                <a href="/" class="text-xs font-mono text-slate-300 hover:text-[#4ade80] transition flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/5 border border-white/10">
+                    <svg class="w-3.5 h-3.5 fill-current"><use href="/icons/sprites.svg#home"></use></svg> MAIN SITE
+                </a>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow w-full">
+
+        <!-- ===== HERO ===== -->
+        <section class="py-16 sm:py-24 space-y-10">
+            <div class="ms-panel rounded-lg overflow-hidden">
+                <div class="ms-term-bar">
+                    <span class="ms-dot" style="background:#f87171"></span>
+                    <span class="ms-dot" style="background:#fbbf24"></span>
+                    <span class="ms-dot" style="background:#4ade80"></span>
+                    <span class="ml-2">neruru@ph-1: ~/everywire — bash</span>
+                </div>
+                <div class="p-6 sm:p-8 font-mono text-[13px] leading-relaxed">
+                    <div><span class="ms-prompt">neruru@ph-1</span><span class="ms-dim">:</span><span style="color:#7dd3fc">~/everywire</span><span class="ms-dim">$</span> <span class="ms-out">./status.sh</span></div>
+                    <div class="ms-dim">----------------------------------------</div>
+                    <div><span class="ms-out">daemon      </span> <span class="ms-ok">● running</span> <span class="ms-dim">(管理デーモン / localhost API)</span></div>
+                    <div><span class="ms-out">nginx       </span> <span class="ms-ok">● running</span> <span class="ms-dim">(静的サイト + ファイル置き場)</span></div>
+                    <div><span class="ms-out">cloudflared </span> <span class="ms-ok">● running</span> <span class="ms-dim">(named tunnel)</span></div>
+                    <div><span class="ms-out">boot        </span> <span class="ms-ok">● armed  </span> <span class="ms-dim">(Termux:Boot → 全自動で復旧)</span></div>
+                    <div class="ms-dim">----------------------------------------</div>
+                    <div><span class="ms-prompt">neruru@ph-1</span><span class="ms-dim">:</span><span style="color:#7dd3fc">~/everywire</span><span class="ms-dim">$</span> <span class="ms-out">█</span></div>
+                </div>
+            </div>
+
+            <div class="text-center space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#4ade80]/10 border border-[#4ade80]/40 text-[#4ade80] text-xs font-mono font-bold">
+                    <span class="ms-led"></span>
+                    <span>RUNNING // EVERYWIRE</span>
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl font-extrabold font-mono text-white ms-glow">EveryWire</h1>
+                <p class="font-mono text-sm text-[#4ade80]" style="letter-spacing:0.35em">— スマホミニサーバー —</p>
+
+                <p class="text-sm sm:text-base font-mono text-slate-400 max-w-2xl leading-relaxed mx-auto">
+                    EveryWire は、自宅サーバー + Cloudflare Tunnel の公開構成を、余った Android スマホ
+                    (Essential Phone PH-1) の中にミニ版として再現したプロジェクト。
+                    Termux + proot Ubuntu の中で「管理デーモン」とサービス群が動き、
+                    専用の管理アプリから Portainer のような感覚で操作できる——司令塔型の小さなサーバー。
+                </p>
+
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <a href="https://mini.architectural-n.net" target="_blank" rel="noopener" class="px-6 py-3 rounded-md bg-[#4ade80] hover:bg-[#22c55e] text-slate-950 font-mono font-bold text-sm transition shadow-[0_10px_36px_-10px_rgba(74,222,128,0.55)]">
+                        $ open mini.architectural-n.net
+                    </a>
+                    <a href="#architecture" class="px-6 py-3 rounded-md bg-white/5 hover:bg-white/10 border border-[#2b4431] text-slate-100 font-mono font-bold text-sm transition">
+                        仕組みを見る
+                    </a>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-2">
+                    <span class="ms-chip"><span class="ms-led"></span>STATUS: RUNNING</span>
+                    <span class="ms-chip">BATTERY: 88%</span>
+                    <span class="ms-chip">TEMP: 34.0°C</span>
+                    <span class="ms-chip">UPTIME: 再起動から自動復旧</span>
+                </div>
+                <p class="font-mono text-[11px] text-slate-500">※ ステータスはダッシュボード実測値 (2026-12-08 時点) のスナップショットです</p>
+            </div>
+
+            <!-- CPU グラフ風モチーフ (装飾) -->
+            <div class="ms-panel rounded-lg p-5">
+                <div class="flex items-center justify-between font-mono text-[11px] text-[#8fae97]">
+                    <span>// CPU — cpuidle fallback</span>
+                    <span>now 16.2% / max 53.6%</span>
+                </div>
+                <svg viewBox="0 0 600 80" class="w-full h-20 mt-2" preserveAspectRatio="none" aria-hidden="true">
+                    <polyline points="0,62 20,58 40,64 60,40 80,66 100,30 120,60 140,22 160,55 180,68 200,36 220,58 240,18 260,50 280,64 300,28 320,57 340,70 360,33 380,60 400,24 420,52 440,66 460,38 480,59 500,20 520,48 540,63 560,35 580,56 600,44" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+                    <line x1="0" y1="79" x2="600" y2="79" stroke="#223526" stroke-width="1"/>
+                </svg>
+                <p class="font-mono text-[11px] text-slate-500 mt-1">Android の制限で /proc/stat が読めないため、CPU 使用率は cpuidle のアイドル時間から算出している (後述)。</p>
+            </div>
+        </section>
+
+        <!-- ===== 概要 ===== -->
+        <section class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+                <span class="text-[#4ade80]">▸</span>
+                <span>About</span>
+            </h2>
+            <div class="ms-panel rounded-lg p-6 sm:p-8 space-y-4 font-mono text-sm text-slate-300 leading-relaxed">
+                <p>
+                    本家の自宅サーバーは Ubuntu Server + Docker / Portainer + Cloudflare Tunnel という構成で動いている。
+                    「あの構成を、机の上のスマホ1台で再現できないか」という実験がこのプロジェクト。
+                    舞台は長く使ってきた Essential Phone PH-1 (純正 ROM / Android 10)。
+                </p>
+                <p>
+                    問題は、素の Android では Docker が使えないこと。そこで設計を変えた。
+                    Termux + proot Ubuntu の中に、Python 標準ライブラリだけで書いた「管理デーモン」(localhost API) を常駐させ、
+                    サービスの起動・停止・監視は全部デーモンが引き受ける。操作は Kotlin / Jetpack Compose のネイティブ管理アプリから。
+                    デーモンが司令塔、アプリがコンソール——という「司令塔型」で、Portainer 的な操作感をスマホの中に作った。
+                </p>
+                <p>
+                    公開の作法は本家と同じで、サービスは 127.0.0.1 にだけ bind し、外の世界と繋がるのは cloudflared だけ。
+                    固定 URL は <a class="text-[#4ade80] underline" href="https://mini.architectural-n.net" target="_blank" rel="noopener">mini.architectural-n.net</a> (named tunnel)。
+                    端末を再起動しても、Termux:Boot → デーモン → サービス自動起動の順で無人復旧する (2026-12-08 に実機で確認済み)。
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== サービスの状態 (systemctl 風) ===== -->
+        <section class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+                <span class="text-[#4ade80]">▸</span>
+                <span>Services</span>
+            </h2>
+            <div class="ms-panel rounded-lg overflow-hidden">
+                <div class="ms-term-bar">
+                    <span class="ms-dot" style="background:#f87171"></span>
+                    <span class="ms-dot" style="background:#fbbf24"></span>
+                    <span class="ms-dot" style="background:#4ade80"></span>
+                    <span class="ml-2">$ systemctl status — スマホの中のサービス一覧</span>
+                </div>
+                <div class="p-6 font-mono text-[13px] leading-relaxed space-y-4">
+                    <div>
+                        <div><span class="ms-ok">●</span> <span class="ms-out font-bold">phone-daemon.service</span> <span class="ms-dim">— 管理デーモン (司令塔)</span></div>
+                        <div class="ms-dim pl-5">Loaded: Termux / Python 標準ライブラリのみ — Active: <span class="ms-ok">active (running)</span> — localhost API でアプリからの命令を受ける</div>
+                    </div>
+                    <div>
+                        <div><span class="ms-ok">●</span> <span class="ms-out font-bold">nginx.service</span> <span class="ms-dim">— 静的サイト + ファイル置き場</span></div>
+                        <div class="ms-dim pl-5">Loaded: proot Ubuntu — Active: <span class="ms-ok">active (running)</span> — 127.0.0.1 にだけ bind</div>
+                    </div>
+                    <div>
+                        <div><span class="ms-ok">●</span> <span class="ms-out font-bold">cloudflared.service</span> <span class="ms-dim">— Cloudflare Tunnel</span></div>
+                        <div class="ms-dim pl-5">Loaded: Termux — Active: <span class="ms-ok">active (running)</span> — 外と繋がるのはこのプロセスだけ</div>
+                    </div>
+                    <div>
+                        <div><span class="ms-ok">●</span> <span class="ms-out font-bold">termux-boot.service</span> <span class="ms-dim">— 再起動時の自動起動</span></div>
+                        <div class="ms-dim pl-5">Loaded: Termux:Boot — Active: <span class="ms-ok">armed</span> — 端末起動 → デーモン → autostart なサービス、の順で復旧</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 仕組み ===== -->
+        <section id="architecture" class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+                <span class="text-[#4ade80]">▸</span>
+                <span>Architecture</span>
+            </h2>
+            <p class="text-slate-400 text-sm font-mono">命令は上から下へ、公開は一番下の1本だけ。</p>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="ms-panel rounded-lg p-5 text-center">
+                    <div class="font-mono font-bold text-white">管理アプリ (Android / Kotlin・Compose)</div>
+                    <div class="font-mono text-xs text-slate-400 mt-1">Portainer 風コンソール。サービスの操作もグラフもここから</div>
+                </div>
+                <div class="ms-flow-arrow">▼<small>localhost API (Bearer 認証)</small></div>
+                <div class="ms-panel rounded-lg p-5 text-center" style="border-color:#4ade80">
+                    <div class="font-mono font-bold text-[#4ade80]">管理デーモン (Python 標準ライブラリのみ)</div>
+                    <div class="font-mono text-xs text-slate-400 mt-1">司令塔。サービスの起動/停止・死活監視・メトリクス収集・異常通知を一手に引き受ける</div>
+                </div>
+                <div class="ms-flow-arrow">▼<small>起動 / 停止 / 再起動 / 監視</small></div>
+                <div class="ms-panel rounded-lg p-5 text-center">
+                    <div class="font-mono font-bold text-white">proot Ubuntu のサービス群</div>
+                    <div class="font-mono text-xs text-slate-400 mt-1">nginx (静的サイト + ファイル置き場) など。全サービス 127.0.0.1 bind</div>
+                </div>
+                <div class="ms-flow-arrow">▼<small>HTTP (localhost)</small></div>
+                <div class="ms-panel rounded-lg p-5 text-center">
+                    <div class="font-mono font-bold text-white">cloudflared (Termux)</div>
+                    <div class="font-mono text-xs text-slate-400 mt-1">外と繋がる唯一のプロセス。named tunnel で固定 URL</div>
+                </div>
+                <div class="ms-flow-arrow">▼<small>Cloudflare Tunnel</small></div>
+                <div class="ms-panel rounded-lg p-5 text-center">
+                    <div class="font-mono font-bold text-white">Internet — mini.architectural-n.net</div>
+                    <div class="font-mono text-xs text-slate-400 mt-1">このスマホが配信している公開サイト</div>
+                </div>
+                <p class="font-mono text-[11px] text-slate-500 text-center mt-4">+ 再起動時は Termux:Boot がデーモンを自動起動し、autostart 設定のサービスが続いて上がる</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
+                <div class="ms-panel rounded-lg p-6 space-y-2">
+                    <h3 class="font-mono font-bold text-white">Termux</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">Android 上の土台。cloudflared と起動スクリプトが住む。Termux:Boot / Termux:API のプラグインもここにぶら下がる。</p>
+                </div>
+                <div class="ms-panel rounded-lg p-6 space-y-2">
+                    <h3 class="font-mono font-bold text-white">proot Ubuntu</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">root なしで動く Ubuntu 環境。nginx などのサービス本体は本家の作法そのままにここで動かす。</p>
+                </div>
+                <div class="ms-panel rounded-lg p-6 space-y-2">
+                    <h3 class="font-mono font-bold text-white">管理デーモン</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">Python 標準ライブラリだけで書いた常駐プログラム。localhost API を公開し、サービスの生死とリソースを見張る司令塔。</p>
+                </div>
+                <div class="ms-panel rounded-lg p-6 space-y-2">
+                    <h3 class="font-mono font-bold text-white">cloudflared</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">Cloudflare Tunnel の出口。インバウンドの穴を開けずに、固定 hostname で公開するための唯一の窓口。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 管理アプリでできること ===== -->
+        <section class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+                <span class="text-[#4ade80]">▸</span>
+                <span>Console Features</span>
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="ms-panel rounded-lg p-6 space-y-2">
+                    <div class="font-mono text-xs text-[#4ade80]">$ service start / stop / restart</div>
+                    <h3 class="font-mono font-bold text-white">サービスの起動・停止・再起動</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">ダッシュボードと詳細画面からワンタップ。状態とヘルスチェック結果もその場で見える。</p>
+                </div>
+                <div class="ms-panel rounded-lg p-6 space-y-2">
+                    <div class="font-mono text-xs text-[#4ade80]">$ service autostart on|off</div>
+                    <h3 class="font-mono font-bold text-white">autostart の個別切替</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">サービスごとに「再起動後に自動で上げるか」をアプリから切替。定義ファイルの該当行だけを安全に書き換える。</p>
+                </div>
+                <div class="ms-panel rounded-lg p-6 space-y-2">
+                    <div class="font-mono text-xs text-[#4ade80]">$ tail -f service.log</div>
+                    <h3 class="font-mono font-bold text-white">ログのリアルタイム follow</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">増分だけを取得して末尾に継ぎ足す方式。一番下にいる時だけ自動スクロールし、読んでいる途中は引っ張らない。</p>
+                </div>
+                <div class="ms-panel rounded-lg p-6 space-y-2">
+                    <div class="font-mono text-xs text-[#4ade80]">$ top — last 24h</div>
+                    <h3 class="font-mono font-bold text-white">リソースグラフ</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">システムとサービス別の CPU / メモリを折れ線で表示。履歴は24時間保持され、デーモン再起動後も読み戻される。</p>
+                </div>
+                <div class="ms-panel rounded-lg p-6 space-y-2">
+                    <div class="font-mono text-xs text-[#4ade80]">$ notify — on failure</div>
+                    <h3 class="font-mono font-bold text-white">異常の Android 通知</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">異常終了・不健全・復旧を検知して通知。イベントは先に永続化され、通知が失敗しても成功するまで再試行するので取りこぼさない。</p>
+                </div>
+                <div class="ms-panel rounded-lg p-6 space-y-2">
+                    <div class="font-mono text-xs text-[#4ade80]">$ tunnel token / update.sh</div>
+                    <h3 class="font-mono font-bold text-white">Tunnel 登録とアップデート</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed">Cloudflare Tunnel のトークンをアプリの設定画面から登録すると named tunnel に切替。デーモンの更新は update.sh 一発で、既存のサービス定義は保持される。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== スクリーンショット (枠) ===== -->
+        <section class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+                <span class="text-[#4ade80]">▸</span>
+                <span>Screenshots</span>
+            </h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <!-- SCREENSHOT 差し込み位置 1: 管理アプリのダッシュボード (デーモン状態 + CPU/メモリグラフ)。ファイルは /everywire/images/shot-dashboard.webp を想定し、優が VS Code から commit & push する (バイナリは push-files 不可のため)。差し込み時は下の .ms-shot ブロックを <img> に置き換える -->
+                <div class="ms-shot rounded-lg aspect-[9/16] flex items-center justify-center">
+                    <span class="font-mono text-xs text-[#4ade80]/70 tracking-widest">SCREENSHOT // DASHBOARD — 差し込み予定</span>
+                </div>
+                <!-- SCREENSHOT 差し込み位置 2: サービス詳細 (autostart トグル + ログ follow)。ファイルは /everywire/images/shot-detail.webp を想定。同上、優が VS Code から push 後に <img> へ置き換える -->
+                <div class="ms-shot rounded-lg aspect-[9/16] flex items-center justify-center">
+                    <span class="font-mono text-xs text-[#4ade80]/70 tracking-widest">SCREENSHOT // SERVICE DETAIL — 差し込み予定</span>
+                </div>
+            </div>
+            <p class="text-xs font-mono text-slate-500">実機スクリーンショットは後日差し込み予定。</p>
+        </section>
+
+        <!-- ===== 苦労話 (ジャーナル風) ===== -->
+        <section class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+                <span class="text-[#4ade80]">▸</span>
+                <span>Troubleshooting Log</span>
+            </h2>
+            <p class="text-slate-400 text-sm font-mono">動くまでの山場を、ジャーナル風に抜粋。</p>
+            <div class="ms-panel rounded-lg overflow-hidden">
+                <div class="ms-term-bar">
+                    <span class="ms-dot" style="background:#f87171"></span>
+                    <span class="ms-dot" style="background:#fbbf24"></span>
+                    <span class="ms-dot" style="background:#4ade80"></span>
+                    <span class="ml-2">$ journalctl — EveryWire 構築の記録</span>
+                </div>
+                <div class="p-6 font-mono text-[13px] leading-relaxed space-y-6">
+                    <div class="space-y-1.5">
+                        <div class="ms-log-row"><span class="ms-log-tag ms-fail">[FAILED]</span><span class="ms-out">Termux のプラグインが入らない</span></div>
+                        <p class="text-slate-400 pl-5">Termux 本体とプラグイン (Boot / API) の入手元が混ざると署名が揃わず、インストールが弾かれる。純正 Android 10 の PH-1 では Play 版も使えないため、入手元を GitHub 版に統一して解決。</p>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim">入手元を1つに統一 — 署名一致</span></div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="ms-log-row"><span class="ms-log-tag ms-fail">[FAILED]</span><span class="ms-out">proot-distro login が PH-1 でクラッシュする</span></div>
+                        <p class="text-slate-400 pl-5">seccomp の加速とカーネル 4.4 の相性で assertion 落ち。環境変数 <span class="ms-out">PROOT_NO_SECCOMP=1</span> を付けるのが PH-1 での必須作法になり、インストーラと起動スクリプトの全 login に組み込んだ。</p>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim">PROOT_NO_SECCOMP=1 — 全スクリプトに適用</span></div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="ms-log-row"><span class="ms-log-tag ms-fail">[FAILED]</span><span class="ms-out">GitHub 版 cloudflared が DNS を誤認する</span></div>
+                        <p class="text-slate-400 pl-5">公式バイナリは Android 上で DNS を [::1]:53 と誤認して名前解決できない (curl は通るのに)。Termux パッケージ版の cloudflared に切り替えたら一発で通った。</p>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim">pkg 版 cloudflared — trycloudflare 疎通</span></div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="ms-log-row"><span class="ms-log-tag ms-fail">[FAILED]</span><span class="ms-out">nginx が proot セッション終了と道連れに死ぬ</span></div>
+                        <p class="text-slate-400 pl-5">デーモン化した nginx は、起動した proot セッションが終わると一緒に殺される。nginx を <span class="ms-out">-g 'daemon off;'</span> でフォアグラウンド起動し、そのセッションを保持する方式が必須だった。</p>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim">daemon off + セッション保持 — 再起動テスト合格</span></div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="ms-log-row"><span class="ms-log-tag ms-warn">[ WARN ]</span><span class="ms-out">/proc/stat が読めない (Permission denied)</span></div>
+                        <p class="text-slate-400 pl-5">Android の SELinux が Termux からの /proc/stat 読み取りを塞いでいて、システム CPU が取れない。代わりに cpuidle のアイドル時間の増分から使用率を算出する第2経路を用意し、サービス別 CPU も経過時間ベースにフォールバックさせた。</p>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim">cpuidle 経路 — 実機で CPU 表示を確認</span></div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-out">再起動テスト: 無人復旧を確認 (2026-12-08)</span></div>
+                        <p class="text-slate-400 pl-5">初回は Termux:Boot が発火せず失敗。Boot アプリを一度開く + 電池の最適化を外す仕込みと、boot スクリプトへの実行ログ追加を経て再テストし、~/mini-boot.log に exit=0 が残る形で合格した。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== スペック (neofetch 風) ===== -->
+        <section class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+                <span class="text-[#4ade80]">▸</span>
+                <span>Specs</span>
+            </h2>
+            <div class="ms-panel rounded-lg overflow-hidden">
+                <div class="ms-term-bar">
+                    <span class="ms-dot" style="background:#f87171"></span>
+                    <span class="ms-dot" style="background:#fbbf24"></span>
+                    <span class="ms-dot" style="background:#4ade80"></span>
+                    <span class="ml-2">$ neofetch — このサーバーの実体</span>
+                </div>
+                <div class="p-6 sm:p-8 flex flex-col sm:flex-row gap-8">
+                    <pre class="font-mono text-[#4ade80] text-xs leading-tight flex-none" aria-hidden="true">      ┌─────────┐
+      │  PH-1   │
+      │         │
+      │  mini   │
+      │  server │
+      │    ●    │
+      └─────────┘</pre>
+                    <div class="font-mono text-[13px] leading-relaxed space-y-1.5 min-w-0">
+                        <div><span class="text-[#4ade80] font-bold">neruru@ph-1</span></div>
+                        <div class="ms-dim">---------------------</div>
+                        <div><span class="text-[#4ade80]">Host</span><span class="ms-out">: Essential Phone PH-1</span></div>
+                        <div><span class="text-[#4ade80]">SoC</span><span class="ms-out">: Snapdragon 835 (8 cores)</span></div>
+                        <div><span class="text-[#4ade80]">Memory</span><span class="ms-out">: 4 GB</span></div>
+                        <div><span class="text-[#4ade80]">Storage</span><span class="ms-out">: 128 GB</span></div>
+                        <div><span class="text-[#4ade80]">OS</span><span class="ms-out">: Android 10 (純正 ROM) + Ubuntu (proot)</span></div>
+                        <div><span class="text-[#4ade80]">Runtime</span><span class="ms-out">: Termux + proot-distro</span></div>
+                        <div><span class="text-[#4ade80]">Daemon</span><span class="ms-out">: Python (標準ライブラリのみ)</span></div>
+                        <div><span class="text-[#4ade80]">Console</span><span class="ms-out">: Kotlin / Jetpack Compose の管理アプリ</span></div>
+                        <div><span class="text-[#4ade80]">Tunnel</span><span class="ms-out">: Cloudflare Tunnel (named)</span></div>
+                        <div><span class="text-[#4ade80]">URL</span><span class="ms-out">: </span><a class="text-[#4ade80] underline" href="https://mini.architectural-n.net" target="_blank" rel="noopener">mini.architectural-n.net</a></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="ms-panel rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
+                <div class="flex-1 space-y-1.5 font-mono">
+                    <div class="text-white font-bold">$ curl -I https://mini.architectural-n.net</div>
+                    <p class="text-sm text-slate-400">この公開サイト自体、上の PH-1 の中で動いている nginx が配信しています。本家のプロジェクト一覧にも「EveryWire」として掲載中。</p>
+                </div>
+                <a href="https://mini.architectural-n.net" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-md bg-[#4ade80] hover:bg-[#22c55e] text-slate-950 font-mono font-bold text-xs transition text-center flex-shrink-0">スマホが配信するサイトを開く</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer Navigation -->
+    <footer class="mt-auto border-t border-[#223526] bg-[#060a07]/70 backdrop-blur-md pt-8 pb-28">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono">
+            <div>
+                <span>© 2026 ARCHITECTURAL NOISE</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5">EveryWire — a smartphone, serving.</span>
+            </div>
+            <div id="footer-links" class="flex items-center gap-4"></div>
+        </div>
+    </footer>
+
+
+    <!-- Nginx SSI Include -->
+
+    <script src="/js/theme-water.js?v=20261202-1"></script>
+<script src="/js/telemetry.js?v=20261208-1"></script>
+<script src="/js/radio.js?v=20261202-1"></script>
+<script src="/js/script.js?v=20261205-1"></script>
+    <!-- エフェクト用 JS -->
+    <script src="/js/effects.js?v=20261116-1"></script>
+</body>
+</html>
