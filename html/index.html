@@ -113,6 +113,19 @@
                 </button>
             </div>
 
+            <!-- テレメトリ表示対象の切替 (メイン / サブ) -->
+            <style>
+                .tele-target-switch { display: flex; gap: 0.5rem; }
+                .tele-target-btn { flex: 1; padding: 0.45rem 0.5rem; border-radius: 0.65rem; border: 1px solid #cbd5e1; background: rgba(255,255,255,0.6); font-family: 'JetBrains Mono', monospace; font-size: 0.65rem; font-weight: 600; letter-spacing: 0.08em; color: #64748b; cursor: pointer; transition: color 0.2s, background 0.2s, border-color 0.2s; }
+                .tele-target-btn:hover { color: #0f172a; border-color: #94a3b8; }
+                .tele-target-active { background: #1e293b; color: #ffffff; border-color: #1e293b; }
+                .tele-target-active:hover { color: #fca73f; border-color: #1e293b; }
+            </style>
+            <div class="tele-target-switch" role="group" aria-label="表示するサーバー">
+                <button type="button" data-tele-target="main" class="tele-target-btn tele-target-active">MAIN SERVER</button>
+                <button type="button" data-tele-target="sub" class="tele-target-btn">SUB SERVER</button>
+            </div>
+
             <!-- OS / Kernel / Host 基本情報 -->
             <div class="space-y-1 font-mono text-xs text-slate-600 bg-white/60 p-3 rounded-xl border border-slate-200">
                 <div class="flex justify-between"><span class="text-slate-400">OS:</span><span id="info-os-version" class="font-semibold text-slate-800">--</span></div>
@@ -431,7 +444,7 @@
     <script type="application/json" id="data-partners"><!--# include file="partner/config.json" --></script>
 
     <script src="js/theme-water.js?v=20261202-1" defer></script>
-    <script src="js/telemetry.js?v=20261207-1" defer></script>
+    <script src="js/telemetry.js?v=20261208-1" defer></script>
     <script src="js/radio.js?v=20261202-1" defer></script>
     <script src="js/script.js?v=20261205-1" defer></script>
 

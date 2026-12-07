@@ -182,13 +182,14 @@ function updateTelemetryUI(data) {
 // テレメトリ取得の開始: 収集係が2秒ごとに書き出す JSON を2秒ごとに読みに行く
 function startTelemetry() {
     stopTelemetry();
+    initTelemetryTarget();
 
     telemetryHistory.cpu.length = 0;
     telemetryHistory.mem.length = 0;
 
     const fetchTelemetry = async () => {
         try {
-            const res = await fetch('/telemetry.json', { cache: 'no-store' });
+            const res = await fetch(telemetryTarget === 'sub' ? '/telemetry-sub.json' : '/telemetry.json', { cache: 'no-store' });
             if (!res.ok) return;
             updateTelemetryUI(await res.json());
         } catch (e) {
@@ -207,3 +208,48 @@ function stopTelemetry() {
     }
 }
 
+
+// テレメトリ表示対象の切替 (メインサーバー / サブサーバー)
+// 静的情報はメイン分が SSI で埋め込まれた configServerInfo、サブ分は
+// 収集係が書き出す /info-sub.json を切り替えて renderServerInfo し直す。
+let telemetryTarget = 'main';
+let telemetryTargetReady = false;
+let mainServerInfoCache = null;
+let subServerInfoCache = null;
+
+function initTelemetryTarget() {
+    if (telemetryTargetReady) return;
+    telemetryTargetReady = true;
+    document.querySelectorAll('[data-tele-target]').forEach(btn => {
+        btn.addEventListener('click', () => setTelemetryTarget(btn.dataset.teleTarget));
+    });
+    let saved = 'main';
+    try { saved = localStorage.getItem('an-telemetry-target') || 'main'; } catch (e) {}
+    if (saved === 'sub') setTelemetryTarget('sub');
+}
+
+async function setTelemetryTarget(target) {
+    telemetryTarget = target === 'sub' ? 'sub' : 'main';
+    try { localStorage.setItem('an-telemetry-target', telemetryTarget); } catch (e) {}
+    document.querySelectorAll('[data-tele-target]').forEach(btn => {
+        btn.classList.toggle('tele-target-active', btn.dataset.teleTarget === telemetryTarget);
+    });
+    if (mainServerInfoCache === null && configServerInfo) mainServerInfoCache = configServerInfo;
+    if (telemetryTarget === 'sub') {
+        if (!subServerInfoCache) {
+            try {
+                const res = await fetch('/info-sub.json', { cache: 'no-store' });
+                if (res.ok) subServerInfoCache = await res.json();
+            } catch (e) {}
+        }
+        if (subServerInfoCache) {
+            configServerInfo = subServerInfoCache;
+            renderServerInfo();
+        }
+    } else if (mainServerInfoCache) {
+        configServerInfo = mainServerInfoCache;
+        renderServerInfo();
+    }
+    // ポーリング中なら取得先も切り替える (startTelemetry が履歴もリセットする)
+    if (telemetryTimer) startTelemetry();
+}

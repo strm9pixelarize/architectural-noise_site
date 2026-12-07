@@ -11,11 +11,19 @@ import json
 import os
 import shutil
 import time
+import urllib.request
 
 PROC = os.environ.get("TELEMETRY_PROC", "/host/proc")
 OUT_PATH = os.environ.get("TELEMETRY_OUT", "/out/telemetry.json")
 DISK_PATH = os.environ.get("TELEMETRY_DISK_PATH", "/out")
 INTERVAL = 2
+
+# サブサーバー (.201 の sub_telemetry_server.py) からの取得は任意。
+# TELEMETRY_SUB_URL が空なら何もしない (従来動作のまま)。
+SUB_URL = os.environ.get("TELEMETRY_SUB_URL", "").rstrip("/")
+SUB_OUT_PATH = os.environ.get("TELEMETRY_SUB_OUT", "/out/telemetry-sub.json")
+SUB_INFO_OUT_PATH = os.environ.get("TELEMETRY_SUB_INFO_OUT", "/out/info-sub.json")
+SUB_INFO_EVERY = 30  # 静的情報は 30 回に 1 回 (約 60 秒) だけ取り直す
 
 
 def read_cpu_times():
@@ -68,15 +76,26 @@ def read_net(iface):
 
 
 def write_json(payload):
-    tmp = OUT_PATH + ".tmp"
+    write_json_to(OUT_PATH, payload)
+
+
+def write_json_to(path, payload):
+    tmp = path + ".tmp"
     with open(tmp, "w") as f:
         json.dump(payload, f)
-    os.replace(tmp, OUT_PATH)  # 原子的に差し替える (読み側が中途半端な状態を見ない)
+    os.replace(tmp, path)  # 原子的に差し替える (読み側が中途半端な状態を見ない)
+
+
+def fetch_json(url):
+    req = urllib.request.Request(url, headers={"User-Agent": "telemetry-collector"})
+    with urllib.request.urlopen(req, timeout=1.5) as res:
+        return json.load(res)
 
 
 def main():
     iface = default_interface()
-    print(f"[collector] proc={PROC} out={OUT_PATH} iface={iface}", flush=True)
+    print(f"[collector] proc={PROC} out={OUT_PATH} iface={iface} sub={SUB_URL or '-'}", flush=True)
+    loop = 0
 
     prev_idle, prev_total = read_cpu_times()
     prev_rx, prev_tx = read_net(iface) if iface else (0, 0)
@@ -112,6 +131,15 @@ def main():
                 "network": {"network": {"rx_sec": rx_sec, "tx_sec": tx_sec}},
                 "disk": {"drive": {"used": disk.used, "size": disk.total}},
             })
+
+            if SUB_URL:
+                try:
+                    write_json_to(SUB_OUT_PATH, fetch_json(SUB_URL + "/telemetry.json"))
+                    if loop % SUB_INFO_EVERY == 0:
+                        write_json_to(SUB_INFO_OUT_PATH, fetch_json(SUB_URL + "/info.json"))
+                except Exception as e:
+                    print(f"[collector] sub fetch error: {e}", flush=True)
+            loop += 1
         except Exception as e:
             print(f"[collector] error: {e}", flush=True)
             time.sleep(INTERVAL)
