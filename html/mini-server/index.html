@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>スマホミニサーバー // #Architectural*Noise</title>
-    <meta name="description" content="Essential Phone PH-1 (Android) の中で動く司令塔型ミニサーバー。Termux + proot Ubuntu + 自作管理デーモン + Cloudflare Tunnel で、自宅サーバーの公開構成をポケットサイズに再現。">
+    <title>EveryWire — スマホミニサーバー // #Architectural*Noise</title>
+    <meta name="description" content="EveryWire — Essential Phone PH-1 (Android) の中で動く司令塔型ミニサーバー。Termux + proot Ubuntu + 自作管理デーモン + Cloudflare Tunnel で、自宅サーバーの公開構成をポケットサイズに再現。">
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -23,7 +23,7 @@
     <link rel="stylesheet" href="/css/tailwind.css?v=20261116-2">
 <link rel="icon" href="/favicon.ico" data-favicon-blue="/favicon-blue.ico" class="site-favicon">
 
-    <!-- スマホミニサーバー専用スタイル (ターミナル / サーバールーム寄りの世界観) -->
+    <!-- EveryWire (スマホミニサーバー) 専用スタイル (ターミナル / サーバールーム寄りの世界観) -->
     <style>
         .ms-bg {
             background-color: #060a07 !important;
@@ -168,7 +168,7 @@
                 <div class="w-8 h-8 rounded-md bg-white/5 border border-[#2b4431] flex items-center justify-center text-[#4ade80] group-hover:scale-105 transition-transform">
                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M4 1h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zm0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zm0 8h16a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4a1 1 0 0 1 1-1zM6 4h2v1H6V4zm0 8h2v1H6v-1zm0 8h2v1H6v-1z"/></svg>
                 </div>
-                <span>MINI SERVER // PH-1</span>
+                <span>EVERYWIRE // PH-1</span>
             </a>
 
             <div class="flex items-center gap-3">
@@ -207,13 +207,14 @@
             <div class="text-center space-y-6">
                 <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md bg-[#4ade80]/10 border border-[#4ade80]/40 text-[#4ade80] text-xs font-mono font-bold">
                     <span class="ms-led"></span>
-                    <span>RUNNING // MINI SERVER ON A SMARTPHONE</span>
+                    <span>RUNNING // EVERYWIRE</span>
                 </div>
 
-                <h1 class="text-4xl sm:text-5xl font-extrabold font-mono text-white ms-glow">スマホミニサーバー</h1>
+                <h1 class="text-4xl sm:text-5xl font-extrabold font-mono text-white ms-glow">EveryWire</h1>
+                <p class="font-mono text-sm text-[#4ade80]" style="letter-spacing:0.35em">— スマホミニサーバー —</p>
 
                 <p class="text-sm sm:text-base font-mono text-slate-400 max-w-2xl leading-relaxed mx-auto">
-                    自宅サーバー + Cloudflare Tunnel の公開構成を、余った Android スマホ
+                    EveryWire は、自宅サーバー + Cloudflare Tunnel の公開構成を、余った Android スマホ
                     (Essential Phone PH-1) の中にミニ版として再現したプロジェクト。
                     Termux + proot Ubuntu の中で「管理デーモン」とサービス群が動き、
                     専用の管理アプリから Portainer のような感覚で操作できる——司令塔型の小さなサーバー。
@@ -438,7 +439,7 @@
                     <span class="ms-dot" style="background:#f87171"></span>
                     <span class="ms-dot" style="background:#fbbf24"></span>
                     <span class="ms-dot" style="background:#4ade80"></span>
-                    <span class="ml-2">$ journalctl — スマホミニサーバー構築の記録</span>
+                    <span class="ml-2">$ journalctl — EveryWire 構築の記録</span>
                 </div>
                 <div class="p-6 font-mono text-[13px] leading-relaxed space-y-6">
                     <div class="space-y-1.5">
@@ -515,7 +516,7 @@
             <div class="ms-panel rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
                 <div class="flex-1 space-y-1.5 font-mono">
                     <div class="text-white font-bold">$ curl -I https://mini.architectural-n.net</div>
-                    <p class="text-sm text-slate-400">この公開サイト自体、上の PH-1 の中で動いている nginx が配信しています。本家のプロジェクト一覧にも「スマホミニサーバー」として掲載中。</p>
+                    <p class="text-sm text-slate-400">この公開サイト自体、上の PH-1 の中で動いている nginx が配信しています。本家のプロジェクト一覧にも「EveryWire」として掲載中。</p>
                 </div>
                 <a href="https://mini.architectural-n.net" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-md bg-[#4ade80] hover:bg-[#22c55e] text-slate-950 font-mono font-bold text-xs transition text-center flex-shrink-0">スマホが配信するサイトを開く</a>
             </div>
@@ -528,7 +529,7 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono">
             <div>
                 <span>© 2026 ARCHITECTURAL NOISE</span>
-                <span class="block text-[10px] text-slate-500 mt-0.5">Mini Server — a smartphone, serving.</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5">EveryWire — a smartphone, serving.</span>
             </div>
             <div id="footer-links" class="flex items-center gap-4"></div>
         </div>
