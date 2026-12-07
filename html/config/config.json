@@ -260,6 +260,7 @@
       "image": "./heroImage/phone-server.webp",
       "tags": ["Android", "Termux", "Ubuntu", "Cloudflare Tunnel"],
       "description": "余った Essential Phone PH-1 をミニサーバーに。Termux + proot Ubuntu の上で nginx を動かし、静的サイトとファイル置き場を Cloudflare Tunnel で公開する計画。Phase 0 として、再起動しても Termux:Boot が全自動で復帰するところまで到達。",
+      "page": "./mini-server/",
       "schematic": "Essential Phone PH-1 (純正 Android 10)\n├─ Termux : cloudflared / 起動スクリプト (Boot で自動起動)\n└─ proot Ubuntu : nginx (静的サイト + ファイル置き場)\n     └─ Cloudflare Tunnel で外部公開"
     }
   ]
