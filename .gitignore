@@ -9,6 +9,7 @@ html/telemetry.json
 html/telemetry.json.tmp
 html/info-sub.json
 html/telemetry-sub.json
+html/telemetry-gpu.json
 
 # === Tailwind CSS ===
 /tailwind
