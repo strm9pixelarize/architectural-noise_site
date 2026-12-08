@@ -179,6 +179,27 @@ function updateTelemetryUI(data) {
     }
 }
 
+
+// GPU テレメトリの表示反映 (telemetry-gpu.json)
+// データが無い / gpu が null の間はカード自体を隠す
+function updateGpuUI(data) {
+    const card = document.getElementById('gpu-card');
+    if (!card) return;
+    const gpu = data?.gpu;
+    if (!gpu) {
+        card.classList.add('hidden');
+        return;
+    }
+    card.classList.remove('hidden');
+    if (gpu.name) safeSetText('info-gpu-name', gpu.name);
+    if (typeof gpu.usage === 'number') safeSetText('metric-gpu', `${gpu.usage.toFixed(1)}%`);
+    if (gpu.vram_used != null && gpu.vram_total) {
+        safeSetText('detail-gpu-vram', `${formatBytes(gpu.vram_used)} / ${formatBytes(gpu.vram_total)}`);
+    }
+    if (typeof gpu.temp === 'number') safeSetText('detail-gpu-temp', `${Math.round(gpu.temp)}°C`);
+    if (typeof gpu.power === 'number') safeSetText('detail-gpu-power', `${gpu.power.toFixed(0)} W`);
+}
+
 // テレメトリ取得の開始: 収集係が2秒ごとに書き出す JSON を2秒ごとに読みに行く
 function startTelemetry() {
     stopTelemetry();
@@ -194,6 +215,13 @@ function startTelemetry() {
             updateTelemetryUI(await res.json());
         } catch (e) {
             // ファイルがまだ無い・一時的な失敗は無視して次回に任せる
+        }
+        // GPU はメインサーバーのみ (ホスト側の gpu_telemetry.py が書き出す)
+        if (telemetryTarget === 'main') {
+            try {
+                const res = await fetch('/telemetry-gpu.json', { cache: 'no-store' });
+                if (res.ok) updateGpuUI(await res.json());
+            } catch (e) {}
         }
     };
     fetchTelemetry();
@@ -236,6 +264,8 @@ async function setTelemetryTarget(target) {
     });
     if (mainServerInfoCache === null && configServerInfo) mainServerInfoCache = configServerInfo;
     if (telemetryTarget === 'sub') {
+        const gpuCard = document.getElementById('gpu-card');
+        if (gpuCard) gpuCard.classList.add('hidden');
         if (!subServerInfoCache) {
             try {
                 const res = await fetch('/info-sub.json', { cache: 'no-store' });

@@ -166,6 +166,25 @@
                     </div>
                 </div>
 
+                <!-- GPU -->
+                <div id="gpu-card" class="hidden rounded-xl bg-white/60 border border-slate-200 overflow-hidden">
+                    <button onclick="toggleMetricDetail('gpu-detail')" class="w-full p-3.5 text-left flex items-start justify-between hover:bg-white/90 transition group">
+                        <div class="w-full pr-2">
+                            <div class="marquee-container mb-1">
+                                <span id="info-gpu-name" class="marquee-text text-xs text-[#fca73f] font-semibold" title="--">--</span>
+                            </div>
+                            <span class="text-[10px] text-slate-500 block">GPU LOAD</span>
+                            <span id="metric-gpu" class="text-xl font-bold text-slate-800 mt-1 block">--</span>
+                        </div>
+                        <span id="gpu-detail-icon" class="text-slate-400 text-xs mt-1 transition-transform duration-200 group-hover:text-slate-600">▼</span>
+                    </button>
+                    <div id="gpu-detail" class="hidden px-3.5 pb-3.5 pt-2 border-t border-slate-200/80 bg-slate-100/50 text-[11px] space-y-1.5 text-slate-600">
+                        <div class="flex justify-between"><span class="text-slate-400">VRAM:</span><span id="detail-gpu-vram">--</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Temperature:</span><span id="detail-gpu-temp">--</span></div>
+                        <div class="flex justify-between"><span class="text-slate-400">Power:</span><span id="detail-gpu-power">--</span></div>
+                    </div>
+                </div>
+
                 <!-- MEMORY -->
                 <div class="rounded-xl bg-white/60 border border-slate-200 overflow-hidden">
                     <button onclick="toggleMetricDetail('mem-detail')" class="w-full p-3.5 text-left flex items-start justify-between hover:bg-white/90 transition group">
