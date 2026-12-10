@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#Architectural*Noise. — 移転しました / We have moved</title>
+<meta name="description" content="旧サイト main.architectural-n.net は閉鎖し、新サイト architectural-n.net へ移転しました。This legacy site has moved to architectural-n.net.">
+<meta http-equiv="refresh" content="6; url=https://architectural-n.net/">
+<link rel="icon" href="/favicon.ico">
+<link rel="canonical" href="https://architectural-n.net/">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Hiragino Kaku Gothic ProN", "Yu Gothic", "Noto Sans JP", system-ui, sans-serif;
+    background: #020617;
+    color: #e2e8f0;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  /* 背景グリッド */
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background:
+      linear-gradient(rgba(148,163,184,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148,163,184,.07) 1px, transparent 1px);
+    background-size: 32px 32px;
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 75%);
+  }
+  /* オレンジのグロー */
+  body::after {
+    content: "";
+    position: fixed; inset: 0;
+    background: radial-gradient(ellipse 55% 40% at 50% 42%, rgba(252,167,63,.16), transparent 70%);
+    animation: glow 4s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+  @keyframes glow { from { opacity: .55; } to { opacity: 1; } }
+  /* 巨大な透かし # */
+  .watermark {
+    position: fixed;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-weight: 800;
+    font-size: min(120vh, 160vw);
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(252,167,63,.13);
+    user-select: none;
+    pointer-events: none;
+    animation: drift 14s ease-in-out infinite alternate;
+  }
+  @keyframes drift { from { transform: translate(-2%, 1%) rotate(-2deg); } to { transform: translate(2%, -1%) rotate(2deg); } }
+  main {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    max-width: 44rem;
+    width: 100%;
+  }
+  .kicker {
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: .72rem;
+    letter-spacing: .35em;
+    color: #fca73f;
+    opacity: 0;
+    animation: rise .7s ease .15s forwards;
+  }
+  h1 {
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: clamp(1.7rem, 6.5vw, 3.4rem);
+    font-weight: 800;
+    letter-spacing: .01em;
+    margin: 1.1rem 0 .4rem;
+    min-height: 1.25em;
+    white-space: nowrap;
+  }
+  h1 .hash { color: #fca73f; }
+  .cursor {
+    display: inline-block;
+    width: .55em; height: 1em;
+    margin-left: .08em;
+    vertical-align: -.12em;
+    background: #fca73f;
+    animation: blink .8s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  .line {
+    opacity: 0;
+    transform: translateY(14px);
+    animation: rise .7s ease forwards;
+  }
+  @keyframes rise { to { opacity: 1; transform: none; } }
+  .ja { font-size: clamp(1.05rem, 3.4vw, 1.35rem); font-weight: 700; margin-top: 1.2rem; animation-delay: 1.9s; }
+  .en { color: #94a3b8; margin-top: .45rem; animation-delay: 2.15s; }
+  .addr {
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    margin-top: 1.6rem;
+    color: #cbd5e1;
+    animation-delay: 2.4s;
+  }
+  .addr .old { color: #64748b; text-decoration: line-through; text-decoration-color: rgba(252,167,63,.7); }
+  .addr .arrow { color: #fca73f; margin: 0 .5em; }
+  .addr .new { color: #fca73f; font-weight: 700; }
+  .bar-wrap {
+    margin: 2.2rem auto 0;
+    max-width: 22rem;
+    animation-delay: 2.65s;
+  }
+  .bar {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(148,163,184,.22);
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    width: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #fca73f, #ffe9bd);
+    transform-origin: left;
+  }
+  .count {
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: .78rem;
+    color: #94a3b8;
+    margin-top: .7rem;
+    letter-spacing: .08em;
+  }
+  .btn {
+    display: inline-block;
+    margin-top: 1.8rem;
+    padding: .85rem 2.2rem;
+    border-radius: 999px;
+    background: #fca73f;
+    color: #1c1005;
+    font-weight: 800;
+    text-decoration: none;
+    box-shadow: 0 0 32px rgba(252,167,63,.35);
+    transition: transform .18s ease, box-shadow .18s ease;
+    animation-delay: 2.9s;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 40px rgba(252,167,63,.5); }
+  footer {
+    position: fixed;
+    bottom: 1.2rem; left: 0; right: 0;
+    text-align: center;
+    font-family: ui-monospace, "JetBrains Mono", monospace;
+    font-size: .68rem;
+    letter-spacing: .25em;
+    color: #475569;
+    z-index: 1;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .watermark, body::after, .cursor { animation: none; }
+    .kicker, .line { animation: none; opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<div class="watermark" aria-hidden="true">#</div>
+<main>
+  <p class="kicker">LEGACY SITE // CLOSED</p>
+  <h1><span id="typed"></span><span class="cursor" aria-hidden="true"></span></h1>
+  <p class="line ja">このサイトは移転しました。</p>
+  <p class="line en">This site has moved to a new home.</p>
+  <p class="line addr"><span class="old">main.architectural-n.net</span><span class="arrow">→</span><span class="new">architectural-n.net</span></p>
+  <div class="line bar-wrap">
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    <p class="count" id="count">REDIRECTING…</p>
+  </div>
+  <a class="line btn" href="https://architectural-n.net/">今すぐ移動する →</a>
+</main>
+<footer>© 2026 ARCHITECTURAL NOISE</footer>
+<script>
+(function () {
+  var DEST = "https://architectural-n.net/";
+  var SECONDS = 5;
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // タイピング: # だけオレンジ
+  var typed = document.getElementById("typed");
+  var text = "#Architectural*Noise.";
+  function render(n) {
+    var s = text.slice(0, n);
+    typed.innerHTML = '<span class="hash">' + s.slice(0, 1) + "</span>" + s.slice(1);
+  }
+  if (reduced) {
+    render(text.length);
+  } else {
+    var i = 0;
+    render(0);
+    var typer = setInterval(function () {
+      i++;
+      render(i);
+      if (i >= text.length) clearInterval(typer);
+    }, 55);
+  }
+
+  // カウントダウン → 自動リダイレクト
+  var fill = document.getElementById("barFill");
+  var count = document.getElementById("count");
+  var start = Date.now();
+  var total = SECONDS * 1000;
+  function tick() {
+    var left = Math.max(0, total - (Date.now() - start));
+    fill.style.transform = "scaleX(" + left / total + ")";
+    count.textContent = "REDIRECTING IN " + Math.ceil(left / 1000) + "s …";
+    if (left <= 0) {
+      window.location.replace(DEST);
+      return;
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
