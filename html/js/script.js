@@ -104,8 +104,8 @@ function renderPartnersSummary() {
     `).join('');
 }
 
-// DOM構築後の初期化処理
-window.addEventListener('DOMContentLoaded', () => {
+// DOM構築後の初期化処理 (PJAX 遷移時にも router.js から再実行される)
+function initPageFromBlobs() {
     function safeParseJSON(elementId, label) {
         const el = document.getElementById(elementId);
         if (!el) return null;
@@ -132,6 +132,18 @@ window.addEventListener('DOMContentLoaded', () => {
     configProfile      = safeParseJSON('data-profile', '/config/config_profile.json');
     configPartners     = safeParseJSON('data-partners', '/config/config_partners.json');
 
+    // テレメトリ表示対象が SUB のときは、SSI のメイン静的情報で上書きしない
+    if (typeof telemetryTarget !== 'undefined' && telemetryTarget === 'sub'
+        && typeof subServerInfoCache !== 'undefined' && subServerInfoCache) {
+        configServerInfo = subServerInfoCache;
+    }
+
+    // PJAX でインスペクタの無いページへ移ったら開閉状態をリセット
+    if (!document.getElementById('inspector-modal')) {
+        inspectorOpen = false;
+        currentInspectorId = null;
+    }
+
     if (configHeader) renderHeader();
     if (configFooter) renderFooter();
     if (configMain) renderMainContent();
@@ -140,8 +152,25 @@ window.addEventListener('DOMContentLoaded', () => {
     if (configProfile) renderProfileSummary();
     if (configPartners) renderPartnersSummary();
 
-    hideLoadingScreen();
-});
+    setupDrawerSwipes();
+
+    if (window.__anPjaxNav) {
+        // PJAX でトップへ戻ったときはローディング画面を再生しない
+        const loader = document.getElementById('loading-screen');
+        if (loader) loader.classList.add('hidden');
+        loadingScreenHidden = true;
+    } else {
+        hideLoadingScreen();
+    }
+}
+
+// router.js のタイマー記録下で初期化し、ヒーロー/タイピングのタイマーを
+// ページ離脱時に止められるようにする
+window.__anInitPage = function () {
+    if (typeof window.__anTrack === 'function') window.__anTrack(initPageFromBlobs);
+    else initPageFromBlobs();
+};
+window.addEventListener('DOMContentLoaded', () => window.__anInitPage());
 
 // ヘッダーナビゲーションの描画
 function renderHeader() {
@@ -256,7 +285,8 @@ function setupDrawerSwipes() {
         addSwipeToClose(document.getElementById(id), fnName);
     });
     // #log-modal は log-articles.js が動的に生成するため、出現したら付け直す
-    if (document.getElementById('log-section') && !document.getElementById('log-modal')) {
+    if (document.getElementById('log-section') && !document.getElementById('log-modal') && !window.__anLogSwipeObs) {
+        window.__anLogSwipeObs = true;
         const obs = new MutationObserver(() => {
             const modal = document.getElementById('log-modal');
             if (modal) {
@@ -562,6 +592,7 @@ async function openInspector(id) {
     }
 
     const content = document.getElementById('modal-content');
+    if (!content) return;
     content.innerHTML = `
         <div class="space-y-4">
             <div class="flex items-center justify-between">

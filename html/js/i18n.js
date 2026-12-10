@@ -455,11 +455,11 @@
 
     document.addEventListener("DOMContentLoaded", function () {
         applyI18n();
-        var btn = document.getElementById("lang-toggle");
-        if (btn) {
-            btn.addEventListener("click", function () {
-                window.setAnLang(window.anLang === "ja" ? "en" : "ja");
-            });
+    });
+    // PJAX でヘッダーが差し替わっても効くよう委譲で受ける
+    document.addEventListener("click", function (e) {
+        if (e.target.closest && e.target.closest("#lang-toggle")) {
+            window.setAnLang(window.anLang === "ja" ? "en" : "ja");
         }
     });
 })();

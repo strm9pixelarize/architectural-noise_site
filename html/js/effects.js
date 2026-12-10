@@ -152,13 +152,15 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-        document.querySelectorAll('.fx-toggle').forEach(btn => {
-            btn.addEventListener('click', (e) => {
+        // PJAX でヘッダーが差し替わっても効くよう委譲で受ける
+        document.addEventListener('click', (e) => {
+            if (e.target.closest && e.target.closest('.fx-toggle')) {
                 e.stopPropagation();
                 setEnabled(!enabled);
-            });
+            }
         });
         document.addEventListener('an-langchange', reflectButtons);
+        document.addEventListener('an-pjax', reflectButtons);
         window.addEventListener('pointermove', onMove, { passive: true });
         window.addEventListener('pointerdown', onClick, { passive: true });
         setEnabled(initialState(), false);

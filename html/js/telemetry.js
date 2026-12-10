@@ -248,8 +248,16 @@ let subServerInfoCache = null;
 function initTelemetryTarget() {
     if (telemetryTargetReady) return;
     telemetryTargetReady = true;
-    document.querySelectorAll('[data-tele-target]').forEach(btn => {
-        btn.addEventListener('click', () => setTelemetryTarget(btn.dataset.teleTarget));
+    // PJAX でドロワーが差し替わっても効くよう委譲で受ける
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest && e.target.closest('[data-tele-target]');
+        if (btn) setTelemetryTarget(btn.dataset.teleTarget);
+    });
+    // PJAX で戻ってきたドロワーにも選択状態を反映する
+    document.addEventListener('an-pjax', () => {
+        document.querySelectorAll('[data-tele-target]').forEach(btn => {
+            btn.classList.toggle('tele-target-active', btn.dataset.teleTarget === telemetryTarget);
+        });
     });
     let saved = 'main';
     try { saved = localStorage.getItem('an-telemetry-target') || 'main'; } catch (e) {}
