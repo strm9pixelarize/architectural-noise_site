@@ -10,10 +10,13 @@
 //   filterBtnClass: フィルターボタンへの追加クラス
 //   specsHeading / markdownHeading / noLogLabel: モーダル内の見出し文言
 //   onData       : データ読み込み直後のページ固有処理 (infrastructure のトポロジー反映)
+// i18n: config 由来テキストは loc() 経由で *_en フィールドを拾う (i18n.js 未読込時は日本語)。
+//       言語切替 ("an-langchange") でタイトル・説明・フィルター・カード・開いているモーダルを再描画する。
 const Catalog = (() => {
     let cfg = null;
     let data = null;
     let activeFilter = 'all';
+    let openItemId = null;
 
     const DEFAULT_STATUS_COLOR = 'bg-[#fca73f]/20 border-[#fca73f]/40 text-[#fca73f]';
 
@@ -28,6 +31,20 @@ const Catalog = (() => {
             onData: null
         }, options);
         document.addEventListener('DOMContentLoaded', load);
+        document.addEventListener('an-langchange', () => { if (data) renderAll(); });
+    }
+
+    // config の *_en フィールドを拾う。i18n.js が無ければ従来通り元の値
+    function loc(obj, field) {
+        if (typeof window !== 'undefined' && typeof window.anLoc === 'function') {
+            return window.anLoc(obj, field);
+        }
+        return obj ? obj[field] : undefined;
+    }
+
+    function locList(obj, field) {
+        const v = loc(obj, field);
+        return Array.isArray(v) ? v : (obj[field] || []);
     }
 
     function load() {
@@ -42,22 +59,39 @@ const Catalog = (() => {
             }
 
             data = JSON.parse(text);
-
-            if (cfg.ids.title && data.sectionTitle) {
-                const titleEl = document.getElementById(cfg.ids.title);
-                if (titleEl) titleEl.innerText = data.sectionTitle;
-            }
-            if (cfg.ids.desc && data.description) {
-                const descEl = document.getElementById(cfg.ids.desc);
-                if (descEl) descEl.innerText = data.description;
-            }
-
-            if (typeof cfg.onData === 'function') cfg.onData(data);
-
-            renderFilters();
-            renderItems();
+            renderAll();
         } catch (e) {
             console.error('[Catalog Data Parse Error]', e);
+        }
+    }
+
+    // 初回描画と言語切替時の再描画で共通。フィルター選択と開いているモーダルは保持する
+    function renderAll() {
+        if (cfg.ids.title && data.sectionTitle) {
+            const titleEl = document.getElementById(cfg.ids.title);
+            if (titleEl) titleEl.innerText = loc(data, 'sectionTitle');
+        }
+        if (cfg.ids.desc && data.description) {
+            const descEl = document.getElementById(cfg.ids.desc);
+            if (descEl) descEl.innerText = loc(data, 'description');
+        }
+
+        if (typeof cfg.onData === 'function') cfg.onData(data);
+
+        renderFilters();
+        renderItems();
+
+        if (openItemId) {
+            const content = document.getElementById(cfg.ids.content);
+            const expanded = content
+                ? Array.from(content.querySelectorAll('[id^="spec-detail-"]:not(.hidden)')).map(el => el.id)
+                : [];
+            open(openItemId).then(() => {
+                expanded.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el && el.classList.contains('hidden')) toggleSpec(id);
+                });
+            });
         }
     }
 
@@ -80,7 +114,7 @@ const Catalog = (() => {
         container.innerHTML = data.categories.map(cat => `
             <button onclick="Catalog.filter('${cat.id}')" class="px-3.5 py-1.5 rounded-xl text-xs font-mono font-bold transition flex items-center gap-2 ${cfg.filterBtnClass} ${activeFilter === cat.id ? 'bg-slate-900 text-[#fca73f] shadow-md' : 'bg-white text-slate-700 border border-slate-300 hover:bg-slate-100'}">
                 ${iconHtml(cat.icon)}
-                <span>${cat.label}</span>
+                <span>${loc(cat, 'label')}</span>
             </button>
         `).join('');
     }
@@ -115,7 +149,7 @@ const Catalog = (() => {
             specBox = `
                 <div class="bg-slate-950/60 rounded-xl p-3 border border-slate-800 space-y-1 font-mono text-[11px]">
                     ${cfg.cardSpecRows.map(([label, key]) => `
-                        <div class="flex justify-between"><span class="text-slate-500">${label}:</span><span class="text-slate-200 truncate pl-2">${item[key] || '--'}</span></div>
+                        <div class="flex justify-between"><span class="text-slate-500">${label}:</span><span class="text-slate-200 truncate pl-2">${loc(item, key) || '--'}</span></div>
                     `).join('')}
                 </div>
             `;
@@ -125,26 +159,26 @@ const Catalog = (() => {
             <div onclick="Catalog.open('${item.id}')" class="bg-slate-900/90 border border-slate-800 rounded-2xl overflow-hidden backdrop-blur-md shadow-xl hover:border-[#fca73f]/50 transition duration-300 cursor-pointer flex flex-col justify-between group">
                 <div>
                     <div class="h-48 bg-slate-950 relative overflow-hidden">
-                        <img src="${item.image || '/heroImage/profile.webp'}" alt="${item.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <img src="${item.image || '/heroImage/profile.webp'}" alt="${loc(item, 'name')}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
                         <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold border backdrop-blur-md ${item.statusColor || DEFAULT_STATUS_COLOR}">
-                            ${item.status}
+                            ${loc(item, 'status')}
                         </span>
                     </div>
 
                     <div class="p-5 space-y-3">
                         <div>
-                            <div class="text-[10px] font-mono text-[#fca73f] font-bold uppercase tracking-wider">${item.model || ''}</div>
-                            <h2 class="text-lg font-bold font-mono text-white group-hover:text-[#fca73f] transition">${item.name}</h2>
+                            <div class="text-[10px] font-mono text-[#fca73f] font-bold uppercase tracking-wider">${loc(item, 'model') || ''}</div>
+                            <h2 class="text-lg font-bold font-mono text-white group-hover:text-[#fca73f] transition">${loc(item, 'name')}</h2>
                         </div>
 
                         ${specBox}
 
-                        <p class="text-slate-400 text-xs line-clamp-2 font-sans pt-1 leading-relaxed">${item.summary || ''}</p>
+                        <p class="text-slate-400 text-xs line-clamp-2 font-sans pt-1 leading-relaxed">${loc(item, 'summary') || ''}</p>
                     </div>
                 </div>
 
                 <div class="p-5 pt-0 flex flex-wrap gap-1.5">
-                    ${tagsHtml(item.tags)}
+                    ${tagsHtml(locList(item, 'tags'))}
                 </div>
             </div>
         `;
@@ -157,14 +191,14 @@ const Catalog = (() => {
                 <div class="space-y-4">
                     <div class="flex items-center justify-between">
                         <span class="px-2.5 py-1 rounded-lg text-[10px] font-mono font-bold border backdrop-blur-md ${item.statusColor || DEFAULT_STATUS_COLOR}">
-                            ${item.status}
+                            ${loc(item, 'status')}
                         </span>
-                        <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">${item.type || 'Container'}</span>
+                        <span class="text-[10px] font-mono text-slate-400 uppercase tracking-wider">${loc(item, 'type') || 'Container'}</span>
                     </div>
 
                     <div>
-                        <h3 class="text-lg font-bold font-mono text-white group-hover:text-[#fca73f] transition">${item.name}</h3>
-                        <p class="text-slate-400 text-xs line-clamp-2 font-sans mt-2 leading-relaxed">${item.summary || ''}</p>
+                        <h3 class="text-lg font-bold font-mono text-white group-hover:text-[#fca73f] transition">${loc(item, 'name')}</h3>
+                        <p class="text-slate-400 text-xs line-clamp-2 font-sans mt-2 leading-relaxed">${loc(item, 'summary') || ''}</p>
                     </div>
 
                     ${item.ports && item.ports.length > 0 ? `
@@ -176,7 +210,7 @@ const Catalog = (() => {
                 </div>
 
                 <div class="pt-4 mt-4 border-t border-slate-800 flex flex-wrap gap-1.5">
-                    ${tagsHtml(item.tags)}
+                    ${tagsHtml(locList(item, 'tags'))}
                 </div>
             </div>
         `;
@@ -184,7 +218,7 @@ const Catalog = (() => {
 
     // SPECIFICATIONS (文字列 = 単純行 / オブジェクト = アコーディオン)
     function specsHtml(item) {
-        return Object.entries(item.specs || {}).map(([k, v], idx) => {
+        return Object.entries(loc(item, 'specs') || {}).map(([k, v], idx) => {
             if (typeof v === 'string') {
                 return `
                     <div class="flex justify-between py-2 border-b border-slate-200 text-xs font-mono">
@@ -250,11 +284,11 @@ const Catalog = (() => {
                         <div class="bg-slate-950/90 border border-slate-800/90 rounded-xl p-3 space-y-1.5">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2 min-w-0">
-                                    <span class="font-bold text-slate-100 truncate">${c.name}</span>
-                                    ${c.role ? `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[9px] flex-shrink-0">${c.role}</span>` : ''}
+                                    <span class="font-bold text-slate-100 truncate">${loc(c, 'name')}</span>
+                                    ${loc(c, 'role') ? `<span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 text-[9px] flex-shrink-0">${loc(c, 'role')}</span>` : ''}
                                 </div>
                                 <span class="px-2 py-0.5 rounded text-[9px] font-bold border flex-shrink-0 ${c.statusColor || 'bg-emerald-500/15 border-emerald-500/40 text-emerald-400'}">
-                                    ${c.status}
+                                    ${loc(c, 'status')}
                                 </span>
                             </div>
                             <div class="text-[10px] text-slate-400 truncate" title="${c.image}">
@@ -307,6 +341,7 @@ const Catalog = (() => {
     async function open(itemId) {
         const item = allItems().find(i => i.id === itemId);
         if (!item) return;
+        openItemId = itemId;
 
         const content = document.getElementById(cfg.ids.content);
         const markdown = await markdownSection(item);
@@ -315,12 +350,12 @@ const Catalog = (() => {
             content.innerHTML = `
                 <div class="space-y-5">
                     <div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${item.statusColor}">${item.status}</span>
-                        <h2 class="text-2xl font-bold font-mono text-slate-900 mt-2">${item.name}</h2>
-                        <p class="text-xs font-mono text-slate-500">${item.type || 'Infrastructure Stack'}</p>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold border ${item.statusColor}">${loc(item, 'status')}</span>
+                        <h2 class="text-2xl font-bold font-mono text-slate-900 mt-2">${loc(item, 'name')}</h2>
+                        <p class="text-xs font-mono text-slate-500">${loc(item, 'type') || 'Infrastructure Stack'}</p>
                     </div>
 
-                    ${item.summary ? `<p class="text-slate-700 text-sm font-sans leading-relaxed">${item.summary}</p>` : ''}
+                    ${loc(item, 'summary') ? `<p class="text-slate-700 text-sm font-sans leading-relaxed">${loc(item, 'summary')}</p>` : ''}
 
                     ${containersHtml(item)}
 
@@ -335,12 +370,12 @@ const Catalog = (() => {
                     </div>
 
                     <div>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold ${item.statusColor}">${item.status}</span>
-                        <h2 class="text-2xl font-bold font-mono text-slate-900 mt-1">${item.name}</h2>
-                        <p class="text-xs font-mono text-slate-500">${item.model}</p>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold ${item.statusColor}">${loc(item, 'status')}</span>
+                        <h2 class="text-2xl font-bold font-mono text-slate-900 mt-1">${loc(item, 'name')}</h2>
+                        <p class="text-xs font-mono text-slate-500">${loc(item, 'model')}</p>
                     </div>
 
-                    <p class="text-slate-700 text-sm font-sans leading-relaxed">${item.summary || ''}</p>
+                    <p class="text-slate-700 text-sm font-sans leading-relaxed">${loc(item, 'summary') || ''}</p>
 
                     <div class="bg-white rounded-2xl p-4 border border-slate-300 space-y-1">
                         <h3 class="text-xs font-mono font-bold text-[#fca73f] uppercase mb-2">${cfg.specsHeading}</h3>
@@ -359,6 +394,7 @@ const Catalog = (() => {
     }
 
     function close() {
+        openItemId = null;
         const overlay = document.getElementById(cfg.ids.overlay);
         const modal = document.getElementById(cfg.ids.modal);
         modal.classList.add('translate-x-full');

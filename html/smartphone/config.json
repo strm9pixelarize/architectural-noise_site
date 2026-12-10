@@ -1,6 +1,7 @@
 {
   "sectionTitle": "SMARTPHONE // LAB & FLEET",
   "description": "メイン運用機、AOSP/カスタムROM検証機、ハードウェア検証端末の仕様・ログ一覧",
+  "description_en": "Specs and logs for my daily driver, AOSP / custom ROM test devices, and hardware verification handsets",
   "categories": [
     { "id": "all", "label": "ALL DEVICES", "icon": "fa-solid fa-mobile-screen-button" },
     { "id": "active", "label": "MAIN & DAILY", "icon": "fa-solid fa-star" },
@@ -21,6 +22,7 @@
       "ramRom": "12GB / 256GB",
       "tags": ["Daily Use", "Glyph Interface", "5G"],
       "summary": "メイン運用端末。背面モノクロLED（489 LEDs）によるGlyph Interfaceを活用した通知・タイマー表示が可能。",
+      "summary_en": "My daily driver. Its Glyph Interface — a monochrome LED array (489 LEDs) on the back — handles notifications and timer displays.",
       "article": "/articles/smartphone/nothing-phone-3.md",
       "specs": {
         "SoC": {
@@ -104,6 +106,7 @@
       "ramRom": "8GB / 256GB",
       "tags": ["Daily Use", "Foldable Phone", "Dual Display"],
       "summary": "サブ運用端末。デュアルAMOLEDディスプレイを活用したマルチタスク処理が可能。",
+      "summary_en": "A secondary device whose dual AMOLED displays make multitasking easy.",
       "article": "/articles/smartphone/surface-duo-2.md",
       "specs": {
         "SoC": {

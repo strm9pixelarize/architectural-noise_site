@@ -84,7 +84,7 @@
                 <span>HARDWARE & ELECTRONICS RIGS</span>
             </div>
             <h1 class="text-3xl font-bold font-mono text-slate-900" id="section-title">Gadgets & Rigs</h1>
-            <p id="section-desc" class="text-sm font-mono text-slate-600">
+            <p id="section-desc" class="text-sm font-mono text-slate-600" data-i18n="gadget.desc">
                 サーバーインフラ、オーディオ機材、マイコン・電子工作ボード、自作PCパーツ等の仕様・検証ログ一覧
             </p>
         </div>
@@ -107,7 +107,7 @@
                         <span class="text-[#fca73f]">✦</span>
                         <span>Gadget Logs</span>
                     </h2>
-                    <p class="text-slate-500 text-sm mt-1">ガジェット・電子工作の仕様と検証ログ一覧</p>
+                    <p class="text-slate-500 text-sm mt-1" data-i18n="gadget.logsDesc">ガジェット・電子工作の仕様と検証ログ一覧</p>
                 </div>
 
                 <div id="log-filters" class="flex flex-wrap gap-2"></div>
@@ -159,7 +159,7 @@
     <!-- Nginx SSI Include -->
     <script type="application/json" id="data-gadget"><!--# include file="config.json" --></script>
 
-    <script src="/js/i18n.js?v=20261210-1" defer></script>
+    <script src="/js/i18n.js?v=20261210-2" defer></script>
     <script src="/js/theme-water.js?v=20261202-1"></script>
 <script src="/js/telemetry.js?v=20261208-2"></script>
 <script src="/js/radio.js?v=20261210-1"></script>
@@ -172,7 +172,7 @@
     <script>
         initLogArticles('/gadget/articles/list.json', '// GADGET_LOG_READER');
     </script>
-    <script src="/js/catalog.js?v=20261202-2"></script>
+    <script src="/js/catalog.js?v=20261210-1"></script>
     <script>
         Catalog.init({
             dataId: 'data-gadget',

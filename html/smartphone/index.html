@@ -84,7 +84,7 @@
                 <span>HARDWARE & CUSTOM OS LAB</span>
             </div>
             <h1 class="text-3xl font-bold font-mono text-slate-900">Smartphone Fleet & Logs</h1>
-            <p id="section-desc" class="text-sm font-mono text-slate-600">
+            <p id="section-desc" class="text-sm font-mono text-slate-600" data-i18n="smartphone.desc">
                 メイン端末・AOSP/カスタムROM検証機・各種モバイルハードウェアの動作記録
             </p>
         </div>
@@ -107,7 +107,7 @@
                         <span class="text-[#fca73f]">✦</span>
                         <span>Device Logs</span>
                     </h2>
-                    <p class="text-slate-500 text-sm mt-1">モバイル端末の検証・チューニング記録</p>
+                    <p class="text-slate-500 text-sm mt-1" data-i18n="smartphone.logsDesc">モバイル端末の検証・チューニング記録</p>
                 </div>
 
                 <div id="log-filters" class="flex flex-wrap gap-2"></div>
@@ -159,7 +159,7 @@
     <!-- Nginx SSI Include -->
     <script type="application/json" id="data-smartphone"><!--# include file="config.json" --></script>
 
-    <script src="/js/i18n.js?v=20261210-1" defer></script>
+    <script src="/js/i18n.js?v=20261210-2" defer></script>
     <script src="/js/theme-water.js?v=20261202-1"></script>
 <script src="/js/telemetry.js?v=20261208-2"></script>
 <script src="/js/radio.js?v=20261210-1"></script>
@@ -172,7 +172,7 @@
     <script>
         initLogArticles('/smartphone/articles/list.json', '// SMARTPHONE_LOG_READER');
     </script>
-    <script src="/js/catalog.js?v=20261202-2"></script>
+    <script src="/js/catalog.js?v=20261210-1"></script>
     <script>
         Catalog.init({
             dataId: 'data-smartphone',

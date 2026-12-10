@@ -7,6 +7,10 @@ from pathlib import Path
 # configフォルダ配下の出力先パス
 CONFIG_PATH = Path(__file__).parent / "../html/infrastructure/config.json"
 
+# トップ説明文 (i18n: description_en はカタログ描画が英語表示時に拾う)
+DESCRIPTION_JA = "自作ホームサーバー、ネットワーク構成、Dockerスタック、セルフホストサービスの運用・検証ログ"
+DESCRIPTION_EN = "Operations and verification logs for my home-built server, network setup, Docker stacks, and self-hosted services"
+
 # Docker以外に監視したいホスト側の systemd サービス一覧
 SYSTEMD_TARGETS = [
     {"unit": "mirakurun.service", "id": "mirakurun", "name": "Mirakurun + coaxd", "category": "media-game", "ports": ["40772/TCP"], "role": "DTV Tuner Backend"},
@@ -190,7 +194,8 @@ def main():
     else:
         config = {
             "sectionTitle": "INFRASTRUCTURE & LAB // NETWORK ARCHITECTURE",
-            "description": "自作ホームサーバー、ネットワーク構成、Dockerスタック、セルフホストサービスの運用・検証ログ",
+            "description": DESCRIPTION_JA,
+            "description_en": DESCRIPTION_EN,
             "topology": {
                 "router": {"name": "Yamaha RTX1300", "type": "Core Router / L2TP VPN", "ip": "192.168.1.1"},
                 "server": {"name": "Dell OptiPlex 3060 Micro", "type": "Core Host / Portainer Stacks", "os": "Ubuntu Server 26.04 LTS"},
@@ -205,6 +210,10 @@ def main():
             "services": [],
         }
 
+    # 既存 config に description_en が無ければ補う (手で編集済みの値は上書きしない。
+    # トップレベルの他の *_en も config を丸ごと引き継ぐため再生成で消えない)
+    config.setdefault("description_en", DESCRIPTION_EN)
+
     existing_map = {s["id"]: s for s in config.get("services", []) if "id" in s}
     detected = fetch_systemd_stacks() + fetch_docker_stacks()
     merged = []
@@ -215,11 +224,18 @@ def main():
             old = existing_map[sid]
             # 既存コンテナの role メモをコンテナ名単位で退避
             old_roles = {c["name"]: c.get("role", "") for c in old.get("containers", []) if "name" in c}
+            # コンテナ側に手書きされた *_en (role_en 等) も再生成で消さない
+            old_container_en = {
+                c["name"]: {k: v for k, v in c.items() if k.endswith("_en")}
+                for c in old.get("containers", []) if "name" in c
+            }
             for c in stack["containers"]:
                 if c["name"] in old_roles and old_roles[c["name"]]:
                     c["role"] = old_roles[c["name"]]
+                c.update(old_container_en.get(c["name"], {}))
 
-            # 手動編集フィールド（name, category, summary, article, tags）を保持しつつ最新状態を反映
+            # 手動編集フィールド（name, category, summary, article, tags）と
+            # summary_en 等の *_en は old を丸ごと使うため保持される。最新状態だけ反映
             old["type"] = stack["type"]
             old["status"] = stack["status"]
             old["statusColor"] = stack["statusColor"]

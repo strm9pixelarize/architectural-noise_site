@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>EveryWire — スマホミニサーバー // #Architectural*Noise</title>
+    <title data-i18n="ew.meta.title">EveryWire — スマホミニサーバー // #Architectural*Noise</title>
     <meta name="description" content="EveryWire — Essential Phone PH-1 (Android) の中で動く司令塔型ミニサーバー。Termux + proot Ubuntu + 自作管理デーモン + Cloudflare Tunnel で、自宅サーバーの公開構成をポケットサイズに再現。">
 
     <!-- Google Fonts -->
@@ -129,6 +129,9 @@
         @media (min-width: 640px) {
             .sm\:text-5xl { font-size: 3rem; line-height: 1; }
         }
+        /* i18n: 英語表示で長くなる箇所の最小調整 (ja 表示は不変) */
+        html[lang="en"] .ew-subtitle { letter-spacing: 0.18em !important; }
+        html[lang="en"] .ew-shot-label { letter-spacing: 0.05em; text-align: center; padding: 0 0.75rem; }
     </style>
 </head>
 <body class="ms-bg text-slate-100 min-h-screen font-sans antialiased selection:bg-[#4ade80] selection:text-slate-950 flex flex-col">
@@ -196,10 +199,10 @@
                 <div class="p-6 sm:p-8 font-mono text-[13px] leading-relaxed">
                     <div><span class="ms-prompt">neruru@ph-1</span><span class="ms-dim">:</span><span style="color:#7dd3fc">~/everywire</span><span class="ms-dim">$</span> <span class="ms-out">./status.sh</span></div>
                     <div class="ms-dim">----------------------------------------</div>
-                    <div><span class="ms-out">daemon      </span> <span class="ms-ok">● running</span> <span class="ms-dim">(管理デーモン / localhost API)</span></div>
-                    <div><span class="ms-out">nginx       </span> <span class="ms-ok">● running</span> <span class="ms-dim">(静的サイト + ファイル置き場)</span></div>
+                    <div><span class="ms-out">daemon      </span> <span class="ms-ok">● running</span> <span class="ms-dim" data-i18n="ew.hero.daemonNote">(管理デーモン / localhost API)</span></div>
+                    <div><span class="ms-out">nginx       </span> <span class="ms-ok">● running</span> <span class="ms-dim" data-i18n="ew.hero.nginxNote">(静的サイト + ファイル置き場)</span></div>
                     <div><span class="ms-out">cloudflared </span> <span class="ms-ok">● running</span> <span class="ms-dim">(named tunnel)</span></div>
-                    <div><span class="ms-out">boot        </span> <span class="ms-ok">● armed  </span> <span class="ms-dim">(Termux:Boot → 全自動で復旧)</span></div>
+                    <div><span class="ms-out">boot        </span> <span class="ms-ok">● armed  </span> <span class="ms-dim" data-i18n="ew.hero.bootNote">(Termux:Boot → 全自動で復旧)</span></div>
                     <div class="ms-dim">----------------------------------------</div>
                     <div><span class="ms-prompt">neruru@ph-1</span><span class="ms-dim">:</span><span style="color:#7dd3fc">~/everywire</span><span class="ms-dim">$</span> <span class="ms-out">█</span></div>
                 </div>
@@ -212,31 +215,24 @@
                 </div>
 
                 <h1 class="text-4xl sm:text-5xl font-extrabold font-mono text-white ms-glow">EveryWire</h1>
-                <p class="font-mono text-sm text-[#4ade80]" style="letter-spacing:0.35em">— スマホミニサーバー —</p>
+                <p class="font-mono text-sm text-[#4ade80] ew-subtitle" style="letter-spacing:0.35em" data-i18n="ew.hero.subtitle">— スマホミニサーバー —</p>
 
-                <p class="text-sm sm:text-base font-mono text-slate-400 max-w-2xl leading-relaxed mx-auto">
-                    EveryWire は、自宅サーバー + Cloudflare Tunnel の公開構成を、余った Android スマホ
-                    (Essential Phone PH-1) の中にミニ版として再現したプロジェクト。
-                    Termux + proot Ubuntu の中で「管理デーモン」とサービス群が動き、
-                    専用の管理アプリから Portainer のような感覚で操作できる——司令塔型の小さなサーバー。
-                </p>
+                <p class="text-sm sm:text-base font-mono text-slate-400 max-w-2xl leading-relaxed mx-auto" data-i18n="ew.hero.intro">EveryWire は、自宅サーバー + Cloudflare Tunnel の公開構成を、余った Android スマホ (Essential Phone PH-1) の中にミニ版として再現したプロジェクト。 Termux + proot Ubuntu の中で「管理デーモン」とサービス群が動き、 専用の管理アプリから Portainer のような感覚で操作できる——司令塔型の小さなサーバー。</p>
 
                 <div class="flex flex-wrap items-center justify-center gap-3">
                     <a href="https://mini.architectural-n.net" target="_blank" rel="noopener" class="px-6 py-3 rounded-md bg-[#4ade80] hover:bg-[#22c55e] text-slate-950 font-mono font-bold text-sm transition shadow-[0_10px_36px_-10px_rgba(74,222,128,0.55)]">
                         $ open mini.architectural-n.net
                     </a>
-                    <a href="#architecture" class="px-6 py-3 rounded-md bg-white/5 hover:bg-white/10 border border-[#2b4431] text-slate-100 font-mono font-bold text-sm transition">
-                        仕組みを見る
-                    </a>
+                    <a href="#architecture" class="px-6 py-3 rounded-md bg-white/5 hover:bg-white/10 border border-[#2b4431] text-slate-100 font-mono font-bold text-sm transition" data-i18n="ew.hero.archBtn">仕組みを見る</a>
                 </div>
 
                 <div class="flex flex-wrap justify-center gap-2">
                     <span class="ms-chip"><span class="ms-led"></span>STATUS: RUNNING</span>
                     <span class="ms-chip">BATTERY: 88%</span>
                     <span class="ms-chip">TEMP: 34.0°C</span>
-                    <span class="ms-chip">UPTIME: 再起動から自動復旧</span>
+                    <span class="ms-chip" data-i18n="ew.hero.uptimeChip">UPTIME: 再起動から自動復旧</span>
                 </div>
-                <p class="font-mono text-[11px] text-slate-500">※ ステータスはダッシュボード実測値 (2026-12-08 時点) のスナップショットです</p>
+                <p class="font-mono text-[11px] text-slate-500" data-i18n="ew.hero.snapshotNote">※ ステータスはダッシュボード実測値 (2026-12-08 時点) のスナップショットです</p>
             </div>
 
             <!-- CPU グラフ風モチーフ (装飾) -->
@@ -249,7 +245,7 @@
                     <polyline points="0,62 20,58 40,64 60,40 80,66 100,30 120,60 140,22 160,55 180,68 200,36 220,58 240,18 260,50 280,64 300,28 320,57 340,70 360,33 380,60 400,24 420,52 440,66 460,38 480,59 500,20 520,48 540,63 560,35 580,56 600,44" fill="none" stroke="#4ade80" stroke-width="1.5"/>
                     <line x1="0" y1="79" x2="600" y2="79" stroke="#223526" stroke-width="1"/>
                 </svg>
-                <p class="font-mono text-[11px] text-slate-500 mt-1">Android の制限で /proc/stat が読めないため、CPU 使用率は cpuidle のアイドル時間から算出している (後述)。</p>
+                <p class="font-mono text-[11px] text-slate-500 mt-1" data-i18n="ew.hero.cpuNote">Android の制限で /proc/stat が読めないため、CPU 使用率は cpuidle のアイドル時間から算出している (後述)。</p>
             </div>
         </section>
 
@@ -260,22 +256,9 @@
                 <span>About</span>
             </h2>
             <div class="ms-panel rounded-lg p-6 sm:p-8 space-y-4 font-mono text-sm text-slate-300 leading-relaxed">
-                <p>
-                    本家の自宅サーバーは Ubuntu Server + Docker / Portainer + Cloudflare Tunnel という構成で動いている。
-                    「あの構成を、机の上のスマホ1台で再現できないか」という実験がこのプロジェクト。
-                    舞台は長く使ってきた Essential Phone PH-1 (純正 ROM / Android 10)。
-                </p>
-                <p>
-                    問題は、素の Android では Docker が使えないこと。そこで設計を変えた。
-                    Termux + proot Ubuntu の中に、Python 標準ライブラリだけで書いた「管理デーモン」(localhost API) を常駐させ、
-                    サービスの起動・停止・監視は全部デーモンが引き受ける。操作は Kotlin / Jetpack Compose のネイティブ管理アプリから。
-                    デーモンが司令塔、アプリがコンソール——という「司令塔型」で、Portainer 的な操作感をスマホの中に作った。
-                </p>
-                <p>
-                    公開の作法は本家と同じで、サービスは 127.0.0.1 にだけ bind し、外の世界と繋がるのは cloudflared だけ。
-                    固定 URL は <a class="text-[#4ade80] underline" href="https://mini.architectural-n.net" target="_blank" rel="noopener">mini.architectural-n.net</a> (named tunnel)。
-                    端末を再起動しても、Termux:Boot → デーモン → サービス自動起動の順で無人復旧する (2026-12-08 に実機で確認済み)。
-                </p>
+                <p data-i18n="ew.about.p1">本家の自宅サーバーは Ubuntu Server + Docker / Portainer + Cloudflare Tunnel という構成で動いている。 「あの構成を、机の上のスマホ1台で再現できないか」という実験がこのプロジェクト。 舞台は長く使ってきた Essential Phone PH-1 (純正 ROM / Android 10)。</p>
+                <p data-i18n="ew.about.p2">問題は、素の Android では Docker が使えないこと。そこで設計を変えた。 Termux + proot Ubuntu の中に、Python 標準ライブラリだけで書いた「管理デーモン」(localhost API) を常駐させ、 サービスの起動・停止・監視は全部デーモンが引き受ける。操作は Kotlin / Jetpack Compose のネイティブ管理アプリから。 デーモンが司令塔、アプリがコンソール——という「司令塔型」で、Portainer 的な操作感をスマホの中に作った。</p>
+                <p data-i18n-html="ew.about.p3">公開の作法は本家と同じで、サービスは 127.0.0.1 にだけ bind し、外の世界と繋がるのは cloudflared だけ。 固定 URL は <a class="text-[#4ade80] underline" href="https://mini.architectural-n.net" target="_blank" rel="noopener">mini.architectural-n.net</a> (named tunnel)。 端末を再起動しても、Termux:Boot → デーモン → サービス自動起動の順で無人復旧する (2026-12-08 に実機で確認済み)。</p>
             </div>
         </section>
 
@@ -290,24 +273,24 @@
                     <span class="ms-dot" style="background:#f87171"></span>
                     <span class="ms-dot" style="background:#fbbf24"></span>
                     <span class="ms-dot" style="background:#4ade80"></span>
-                    <span class="ml-2">$ systemctl status — スマホの中のサービス一覧</span>
+                    <span class="ml-2" data-i18n="ew.svc.bar">$ systemctl status — スマホの中のサービス一覧</span>
                 </div>
                 <div class="p-6 font-mono text-[13px] leading-relaxed space-y-4">
                     <div>
-                        <div><span class="ms-ok">●</span> <span class="ms-out font-bold">phone-daemon.service</span> <span class="ms-dim">— 管理デーモン (司令塔)</span></div>
-                        <div class="ms-dim pl-5">Loaded: Termux / Python 標準ライブラリのみ — Active: <span class="ms-ok">active (running)</span> — localhost API でアプリからの命令を受ける</div>
+                        <div><span class="ms-ok">●</span> <span class="ms-out font-bold">phone-daemon.service</span> <span class="ms-dim" data-i18n="ew.svc.daemonTitle">— 管理デーモン (司令塔)</span></div>
+                        <div class="ms-dim pl-5" data-i18n-html="ew.svc.daemonDetail">Loaded: Termux / Python 標準ライブラリのみ — Active: <span class="ms-ok">active (running)</span> — localhost API でアプリからの命令を受ける</div>
                     </div>
                     <div>
-                        <div><span class="ms-ok">●</span> <span class="ms-out font-bold">nginx.service</span> <span class="ms-dim">— 静的サイト + ファイル置き場</span></div>
-                        <div class="ms-dim pl-5">Loaded: proot Ubuntu — Active: <span class="ms-ok">active (running)</span> — 127.0.0.1 にだけ bind</div>
+                        <div><span class="ms-ok">●</span> <span class="ms-out font-bold">nginx.service</span> <span class="ms-dim" data-i18n="ew.svc.nginxTitle">— 静的サイト + ファイル置き場</span></div>
+                        <div class="ms-dim pl-5" data-i18n-html="ew.svc.nginxDetail">Loaded: proot Ubuntu — Active: <span class="ms-ok">active (running)</span> — 127.0.0.1 にだけ bind</div>
                     </div>
                     <div>
                         <div><span class="ms-ok">●</span> <span class="ms-out font-bold">cloudflared.service</span> <span class="ms-dim">— Cloudflare Tunnel</span></div>
-                        <div class="ms-dim pl-5">Loaded: Termux — Active: <span class="ms-ok">active (running)</span> — 外と繋がるのはこのプロセスだけ</div>
+                        <div class="ms-dim pl-5" data-i18n-html="ew.svc.cloudflaredDetail">Loaded: Termux — Active: <span class="ms-ok">active (running)</span> — 外と繋がるのはこのプロセスだけ</div>
                     </div>
                     <div>
-                        <div><span class="ms-ok">●</span> <span class="ms-out font-bold">termux-boot.service</span> <span class="ms-dim">— 再起動時の自動起動</span></div>
-                        <div class="ms-dim pl-5">Loaded: Termux:Boot — Active: <span class="ms-ok">armed</span> — 端末起動 → デーモン → autostart なサービス、の順で復旧</div>
+                        <div><span class="ms-ok">●</span> <span class="ms-out font-bold">termux-boot.service</span> <span class="ms-dim" data-i18n="ew.svc.bootTitle">— 再起動時の自動起動</span></div>
+                        <div class="ms-dim pl-5" data-i18n-html="ew.svc.bootDetail">Loaded: Termux:Boot — Active: <span class="ms-ok">armed</span> — 端末起動 → デーモン → autostart なサービス、の順で復旧</div>
                     </div>
                 </div>
             </div>
@@ -319,52 +302,52 @@
                 <span class="text-[#4ade80]">▸</span>
                 <span>Architecture</span>
             </h2>
-            <p class="text-slate-400 text-sm font-mono">命令は上から下へ、公開は一番下の1本だけ。</p>
+            <p class="text-slate-400 text-sm font-mono" data-i18n="ew.arch.intro">命令は上から下へ、公開は一番下の1本だけ。</p>
 
             <div class="max-w-3xl mx-auto">
                 <div class="ms-panel rounded-lg p-5 text-center">
-                    <div class="font-mono font-bold text-white">管理アプリ (Android / Kotlin・Compose)</div>
-                    <div class="font-mono text-xs text-slate-400 mt-1">Portainer 風コンソール。サービスの操作もグラフもここから</div>
+                    <div class="font-mono font-bold text-white" data-i18n="ew.arch.appTitle">管理アプリ (Android / Kotlin・Compose)</div>
+                    <div class="font-mono text-xs text-slate-400 mt-1" data-i18n="ew.arch.appDesc">Portainer 風コンソール。サービスの操作もグラフもここから</div>
                 </div>
-                <div class="ms-flow-arrow">▼<small>localhost API (Bearer 認証)</small></div>
+                <div class="ms-flow-arrow">▼<small data-i18n="ew.arch.flowAuth">localhost API (Bearer 認証)</small></div>
                 <div class="ms-panel rounded-lg p-5 text-center" style="border-color:#4ade80">
-                    <div class="font-mono font-bold text-[#4ade80]">管理デーモン (Python 標準ライブラリのみ)</div>
-                    <div class="font-mono text-xs text-slate-400 mt-1">司令塔。サービスの起動/停止・死活監視・メトリクス収集・異常通知を一手に引き受ける</div>
+                    <div class="font-mono font-bold text-[#4ade80]" data-i18n="ew.arch.daemonTitle">管理デーモン (Python 標準ライブラリのみ)</div>
+                    <div class="font-mono text-xs text-slate-400 mt-1" data-i18n="ew.arch.daemonDesc">司令塔。サービスの起動/停止・死活監視・メトリクス収集・異常通知を一手に引き受ける</div>
                 </div>
-                <div class="ms-flow-arrow">▼<small>起動 / 停止 / 再起動 / 監視</small></div>
+                <div class="ms-flow-arrow">▼<small data-i18n="ew.arch.flowOps">起動 / 停止 / 再起動 / 監視</small></div>
                 <div class="ms-panel rounded-lg p-5 text-center">
-                    <div class="font-mono font-bold text-white">proot Ubuntu のサービス群</div>
-                    <div class="font-mono text-xs text-slate-400 mt-1">nginx (静的サイト + ファイル置き場) など。全サービス 127.0.0.1 bind</div>
+                    <div class="font-mono font-bold text-white" data-i18n="ew.arch.prootTitle">proot Ubuntu のサービス群</div>
+                    <div class="font-mono text-xs text-slate-400 mt-1" data-i18n="ew.arch.prootDesc">nginx (静的サイト + ファイル置き場) など。全サービス 127.0.0.1 bind</div>
                 </div>
                 <div class="ms-flow-arrow">▼<small>HTTP (localhost)</small></div>
                 <div class="ms-panel rounded-lg p-5 text-center">
                     <div class="font-mono font-bold text-white">cloudflared (Termux)</div>
-                    <div class="font-mono text-xs text-slate-400 mt-1">外と繋がる唯一のプロセス。named tunnel で固定 URL</div>
+                    <div class="font-mono text-xs text-slate-400 mt-1" data-i18n="ew.arch.cloudDesc">外と繋がる唯一のプロセス。named tunnel で固定 URL</div>
                 </div>
                 <div class="ms-flow-arrow">▼<small>Cloudflare Tunnel</small></div>
                 <div class="ms-panel rounded-lg p-5 text-center">
                     <div class="font-mono font-bold text-white">Internet — mini.architectural-n.net</div>
-                    <div class="font-mono text-xs text-slate-400 mt-1">このスマホが配信している公開サイト</div>
+                    <div class="font-mono text-xs text-slate-400 mt-1" data-i18n="ew.arch.internetDesc">このスマホが配信している公開サイト</div>
                 </div>
-                <p class="font-mono text-[11px] text-slate-500 text-center mt-4">+ 再起動時は Termux:Boot がデーモンを自動起動し、autostart 設定のサービスが続いて上がる</p>
+                <p class="font-mono text-[11px] text-slate-500 text-center mt-4" data-i18n="ew.arch.rebootNote">+ 再起動時は Termux:Boot がデーモンを自動起動し、autostart 設定のサービスが続いて上がる</p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">
                 <div class="ms-panel rounded-lg p-6 space-y-2">
                     <h3 class="font-mono font-bold text-white">Termux</h3>
-                    <p class="text-sm font-mono text-slate-400 leading-relaxed">Android 上の土台。cloudflared と起動スクリプトが住む。Termux:Boot / Termux:API のプラグインもここにぶら下がる。</p>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="ew.arch.termuxDesc">Android 上の土台。cloudflared と起動スクリプトが住む。Termux:Boot / Termux:API のプラグインもここにぶら下がる。</p>
                 </div>
                 <div class="ms-panel rounded-lg p-6 space-y-2">
                     <h3 class="font-mono font-bold text-white">proot Ubuntu</h3>
-                    <p class="text-sm font-mono text-slate-400 leading-relaxed">root なしで動く Ubuntu 環境。nginx などのサービス本体は本家の作法そのままにここで動かす。</p>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="ew.arch.prootCardDesc">root なしで動く Ubuntu 環境。nginx などのサービス本体は本家の作法そのままにここで動かす。</p>
                 </div>
                 <div class="ms-panel rounded-lg p-6 space-y-2">
-                    <h3 class="font-mono font-bold text-white">管理デーモン</h3>
-                    <p class="text-sm font-mono text-slate-400 leading-relaxed">Python 標準ライブラリだけで書いた常駐プログラム。localhost API を公開し、サービスの生死とリソースを見張る司令塔。</p>
+                    <h3 class="font-mono font-bold text-white" data-i18n="ew.arch.daemonCardTitle">管理デーモン</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="ew.arch.daemonCardDesc">Python 標準ライブラリだけで書いた常駐プログラム。localhost API を公開し、サービスの生死とリソースを見張る司令塔。</p>
                 </div>
                 <div class="ms-panel rounded-lg p-6 space-y-2">
                     <h3 class="font-mono font-bold text-white">cloudflared</h3>
-                    <p class="text-sm font-mono text-slate-400 leading-relaxed">Cloudflare Tunnel の出口。インバウンドの穴を開けずに、固定 hostname で公開するための唯一の窓口。</p>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="ew.arch.cloudCardDesc">Cloudflare Tunnel の出口。インバウンドの穴を開けずに、固定 hostname で公開するための唯一の窓口。</p>
                 </div>
             </div>
         </section>
@@ -378,33 +361,33 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 <div class="ms-panel rounded-lg p-6 space-y-2">
                     <div class="font-mono text-xs text-[#4ade80]">$ service start / stop / restart</div>
-                    <h3 class="font-mono font-bold text-white">サービスの起動・停止・再起動</h3>
-                    <p class="text-sm font-mono text-slate-400 leading-relaxed">ダッシュボードと詳細画面からワンタップ。状態とヘルスチェック結果もその場で見える。</p>
+                    <h3 class="font-mono font-bold text-white" data-i18n="ew.feat.svcTitle">サービスの起動・停止・再起動</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="ew.feat.svcDesc">ダッシュボードと詳細画面からワンタップ。状態とヘルスチェック結果もその場で見える。</p>
                 </div>
                 <div class="ms-panel rounded-lg p-6 space-y-2">
                     <div class="font-mono text-xs text-[#4ade80]">$ service autostart on|off</div>
-                    <h3 class="font-mono font-bold text-white">autostart の個別切替</h3>
-                    <p class="text-sm font-mono text-slate-400 leading-relaxed">サービスごとに「再起動後に自動で上げるか」をアプリから切替。定義ファイルの該当行だけを安全に書き換える。</p>
+                    <h3 class="font-mono font-bold text-white" data-i18n="ew.feat.autostartTitle">autostart の個別切替</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="ew.feat.autostartDesc">サービスごとに「再起動後に自動で上げるか」をアプリから切替。定義ファイルの該当行だけを安全に書き換える。</p>
                 </div>
                 <div class="ms-panel rounded-lg p-6 space-y-2">
                     <div class="font-mono text-xs text-[#4ade80]">$ tail -f service.log</div>
-                    <h3 class="font-mono font-bold text-white">ログのリアルタイム follow</h3>
-                    <p class="text-sm font-mono text-slate-400 leading-relaxed">増分だけを取得して末尾に継ぎ足す方式。一番下にいる時だけ自動スクロールし、読んでいる途中は引っ張らない。</p>
+                    <h3 class="font-mono font-bold text-white" data-i18n="ew.feat.logTitle">ログのリアルタイム follow</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="ew.feat.logDesc">増分だけを取得して末尾に継ぎ足す方式。一番下にいる時だけ自動スクロールし、読んでいる途中は引っ張らない。</p>
                 </div>
                 <div class="ms-panel rounded-lg p-6 space-y-2">
                     <div class="font-mono text-xs text-[#4ade80]">$ top — last 24h</div>
-                    <h3 class="font-mono font-bold text-white">リソースグラフ</h3>
-                    <p class="text-sm font-mono text-slate-400 leading-relaxed">システムとサービス別の CPU / メモリを折れ線で表示。履歴は24時間保持され、デーモン再起動後も読み戻される。</p>
+                    <h3 class="font-mono font-bold text-white" data-i18n="ew.feat.graphTitle">リソースグラフ</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="ew.feat.graphDesc">システムとサービス別の CPU / メモリを折れ線で表示。履歴は24時間保持され、デーモン再起動後も読み戻される。</p>
                 </div>
                 <div class="ms-panel rounded-lg p-6 space-y-2">
                     <div class="font-mono text-xs text-[#4ade80]">$ notify — on failure</div>
-                    <h3 class="font-mono font-bold text-white">異常の Android 通知</h3>
-                    <p class="text-sm font-mono text-slate-400 leading-relaxed">異常終了・不健全・復旧を検知して通知。イベントは先に永続化され、通知が失敗しても成功するまで再試行するので取りこぼさない。</p>
+                    <h3 class="font-mono font-bold text-white" data-i18n="ew.feat.notifyTitle">異常の Android 通知</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="ew.feat.notifyDesc">異常終了・不健全・復旧を検知して通知。イベントは先に永続化され、通知が失敗しても成功するまで再試行するので取りこぼさない。</p>
                 </div>
                 <div class="ms-panel rounded-lg p-6 space-y-2">
                     <div class="font-mono text-xs text-[#4ade80]">$ tunnel token / update.sh</div>
-                    <h3 class="font-mono font-bold text-white">Tunnel 登録とアップデート</h3>
-                    <p class="text-sm font-mono text-slate-400 leading-relaxed">Cloudflare Tunnel のトークンをアプリの設定画面から登録すると named tunnel に切替。デーモンの更新は update.sh 一発で、既存のサービス定義は保持される。</p>
+                    <h3 class="font-mono font-bold text-white" data-i18n="ew.feat.tunnelTitle">Tunnel 登録とアップデート</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="ew.feat.tunnelDesc">Cloudflare Tunnel のトークンをアプリの設定画面から登録すると named tunnel に切替。デーモンの更新は update.sh 一発で、既存のサービス定義は保持される。</p>
                 </div>
             </div>
         </section>
@@ -418,14 +401,14 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
                 <!-- SCREENSHOT 差し込み位置 1: 管理アプリのダッシュボード (デーモン状態 + CPU/メモリグラフ)。ファイルは /everywire/images/shot-dashboard.webp を想定し、優が VS Code から commit & push する (バイナリは push-files 不可のため)。差し込み時は下の .ms-shot ブロックを <img> に置き換える -->
                 <div class="ms-shot rounded-lg aspect-[9/16] flex items-center justify-center">
-                    <span class="font-mono text-xs text-[#4ade80]/70 tracking-widest">SCREENSHOT // DASHBOARD — 差し込み予定</span>
+                    <span class="font-mono text-xs text-[#4ade80]/70 tracking-widest ew-shot-label" data-i18n="ew.shot.dashboard">SCREENSHOT // DASHBOARD — 差し込み予定</span>
                 </div>
                 <!-- SCREENSHOT 差し込み位置 2: サービス詳細 (autostart トグル + ログ follow)。ファイルは /everywire/images/shot-detail.webp を想定。同上、優が VS Code から push 後に <img> へ置き換える -->
                 <div class="ms-shot rounded-lg aspect-[9/16] flex items-center justify-center">
-                    <span class="font-mono text-xs text-[#4ade80]/70 tracking-widest">SCREENSHOT // SERVICE DETAIL — 差し込み予定</span>
+                    <span class="font-mono text-xs text-[#4ade80]/70 tracking-widest ew-shot-label" data-i18n="ew.shot.detail">SCREENSHOT // SERVICE DETAIL — 差し込み予定</span>
                 </div>
             </div>
-            <p class="text-xs font-mono text-slate-500">実機スクリーンショットは後日差し込み予定。</p>
+            <p class="text-xs font-mono text-slate-500" data-i18n="ew.shot.note">実機スクリーンショットは後日差し込み予定。</p>
         </section>
 
         <!-- ===== 苦労話 (ジャーナル風) ===== -->
@@ -434,43 +417,43 @@
                 <span class="text-[#4ade80]">▸</span>
                 <span>Troubleshooting Log</span>
             </h2>
-            <p class="text-slate-400 text-sm font-mono">動くまでの山場を、ジャーナル風に抜粋。</p>
+            <p class="text-slate-400 text-sm font-mono" data-i18n="ew.log.intro">動くまでの山場を、ジャーナル風に抜粋。</p>
             <div class="ms-panel rounded-lg overflow-hidden">
                 <div class="ms-term-bar">
                     <span class="ms-dot" style="background:#f87171"></span>
                     <span class="ms-dot" style="background:#fbbf24"></span>
                     <span class="ms-dot" style="background:#4ade80"></span>
-                    <span class="ml-2">$ journalctl — EveryWire 構築の記録</span>
+                    <span class="ml-2" data-i18n="ew.log.bar">$ journalctl — EveryWire 構築の記録</span>
                 </div>
                 <div class="p-6 font-mono text-[13px] leading-relaxed space-y-6">
                     <div class="space-y-1.5">
-                        <div class="ms-log-row"><span class="ms-log-tag ms-fail">[FAILED]</span><span class="ms-out">Termux のプラグインが入らない</span></div>
-                        <p class="text-slate-400 pl-5">Termux 本体とプラグイン (Boot / API) の入手元が混ざると署名が揃わず、インストールが弾かれる。純正 Android 10 の PH-1 では Play 版も使えないため、入手元を GitHub 版に統一して解決。</p>
-                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim">入手元を1つに統一 — 署名一致</span></div>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-fail">[FAILED]</span><span class="ms-out" data-i18n="ew.log.pluginTitle">Termux のプラグインが入らない</span></div>
+                        <p class="text-slate-400 pl-5" data-i18n="ew.log.pluginBody">Termux 本体とプラグイン (Boot / API) の入手元が混ざると署名が揃わず、インストールが弾かれる。純正 Android 10 の PH-1 では Play 版も使えないため、入手元を GitHub 版に統一して解決。</p>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim" data-i18n="ew.log.pluginOk">入手元を1つに統一 — 署名一致</span></div>
                     </div>
                     <div class="space-y-1.5">
-                        <div class="ms-log-row"><span class="ms-log-tag ms-fail">[FAILED]</span><span class="ms-out">proot-distro login が PH-1 でクラッシュする</span></div>
-                        <p class="text-slate-400 pl-5">seccomp の加速とカーネル 4.4 の相性で assertion 落ち。環境変数 <span class="ms-out">PROOT_NO_SECCOMP=1</span> を付けるのが PH-1 での必須作法になり、インストーラと起動スクリプトの全 login に組み込んだ。</p>
-                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim">PROOT_NO_SECCOMP=1 — 全スクリプトに適用</span></div>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-fail">[FAILED]</span><span class="ms-out" data-i18n="ew.log.prootTitle">proot-distro login が PH-1 でクラッシュする</span></div>
+                        <p class="text-slate-400 pl-5" data-i18n-html="ew.log.prootBody">seccomp の加速とカーネル 4.4 の相性で assertion 落ち。環境変数 <span class="ms-out">PROOT_NO_SECCOMP=1</span> を付けるのが PH-1 での必須作法になり、インストーラと起動スクリプトの全 login に組み込んだ。</p>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim" data-i18n="ew.log.prootOk">PROOT_NO_SECCOMP=1 — 全スクリプトに適用</span></div>
                     </div>
                     <div class="space-y-1.5">
-                        <div class="ms-log-row"><span class="ms-log-tag ms-fail">[FAILED]</span><span class="ms-out">GitHub 版 cloudflared が DNS を誤認する</span></div>
-                        <p class="text-slate-400 pl-5">公式バイナリは Android 上で DNS を [::1]:53 と誤認して名前解決できない (curl は通るのに)。Termux パッケージ版の cloudflared に切り替えたら一発で通った。</p>
-                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim">pkg 版 cloudflared — trycloudflare 疎通</span></div>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-fail">[FAILED]</span><span class="ms-out" data-i18n="ew.log.dnsTitle">GitHub 版 cloudflared が DNS を誤認する</span></div>
+                        <p class="text-slate-400 pl-5" data-i18n="ew.log.dnsBody">公式バイナリは Android 上で DNS を [::1]:53 と誤認して名前解決できない (curl は通るのに)。Termux パッケージ版の cloudflared に切り替えたら一発で通った。</p>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim" data-i18n="ew.log.dnsOk">pkg 版 cloudflared — trycloudflare 疎通</span></div>
                     </div>
                     <div class="space-y-1.5">
-                        <div class="ms-log-row"><span class="ms-log-tag ms-fail">[FAILED]</span><span class="ms-out">nginx が proot セッション終了と道連れに死ぬ</span></div>
-                        <p class="text-slate-400 pl-5">デーモン化した nginx は、起動した proot セッションが終わると一緒に殺される。nginx を <span class="ms-out">-g 'daemon off;'</span> でフォアグラウンド起動し、そのセッションを保持する方式が必須だった。</p>
-                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim">daemon off + セッション保持 — 再起動テスト合格</span></div>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-fail">[FAILED]</span><span class="ms-out" data-i18n="ew.log.nginxTitle">nginx が proot セッション終了と道連れに死ぬ</span></div>
+                        <p class="text-slate-400 pl-5" data-i18n-html="ew.log.nginxBody">デーモン化した nginx は、起動した proot セッションが終わると一緒に殺される。nginx を <span class="ms-out">-g 'daemon off;'</span> でフォアグラウンド起動し、そのセッションを保持する方式が必須だった。</p>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim" data-i18n="ew.log.nginxOk">daemon off + セッション保持 — 再起動テスト合格</span></div>
                     </div>
                     <div class="space-y-1.5">
-                        <div class="ms-log-row"><span class="ms-log-tag ms-warn">[ WARN ]</span><span class="ms-out">/proc/stat が読めない (Permission denied)</span></div>
-                        <p class="text-slate-400 pl-5">Android の SELinux が Termux からの /proc/stat 読み取りを塞いでいて、システム CPU が取れない。代わりに cpuidle のアイドル時間の増分から使用率を算出する第2経路を用意し、サービス別 CPU も経過時間ベースにフォールバックさせた。</p>
-                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim">cpuidle 経路 — 実機で CPU 表示を確認</span></div>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-warn">[ WARN ]</span><span class="ms-out" data-i18n="ew.log.procTitle">/proc/stat が読めない (Permission denied)</span></div>
+                        <p class="text-slate-400 pl-5" data-i18n="ew.log.procBody">Android の SELinux が Termux からの /proc/stat 読み取りを塞いでいて、システム CPU が取れない。代わりに cpuidle のアイドル時間の増分から使用率を算出する第2経路を用意し、サービス別 CPU も経過時間ベースにフォールバックさせた。</p>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim" data-i18n="ew.log.procOk">cpuidle 経路 — 実機で CPU 表示を確認</span></div>
                     </div>
                     <div class="space-y-1.5">
-                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-out">再起動テスト: 無人復旧を確認 (2026-12-08)</span></div>
-                        <p class="text-slate-400 pl-5">初回は Termux:Boot が発火せず失敗。Boot アプリを一度開く + 電池の最適化を外す仕込みと、boot スクリプトへの実行ログ追加を経て再テストし、~/mini-boot.log に exit=0 が残る形で合格した。</p>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-out" data-i18n="ew.log.rebootTitle">再起動テスト: 無人復旧を確認 (2026-12-08)</span></div>
+                        <p class="text-slate-400 pl-5" data-i18n="ew.log.rebootBody">初回は Termux:Boot が発火せず失敗。Boot アプリを一度開く + 電池の最適化を外す仕込みと、boot スクリプトへの実行ログ追加を経て再テストし、~/mini-boot.log に exit=0 が残る形で合格した。</p>
                     </div>
                 </div>
             </div>
@@ -487,7 +470,7 @@
                     <span class="ms-dot" style="background:#f87171"></span>
                     <span class="ms-dot" style="background:#fbbf24"></span>
                     <span class="ms-dot" style="background:#4ade80"></span>
-                    <span class="ml-2">$ neofetch — このサーバーの実体</span>
+                    <span class="ml-2" data-i18n="ew.spec.bar">$ neofetch — このサーバーの実体</span>
                 </div>
                 <div class="p-6 sm:p-8 flex flex-col sm:flex-row gap-8">
                     <pre class="font-mono text-[#4ade80] text-xs leading-tight flex-none" aria-hidden="true">      ┌─────────┐
@@ -504,10 +487,10 @@
                         <div><span class="text-[#4ade80]">SoC</span><span class="ms-out">: Snapdragon 835 (8 cores)</span></div>
                         <div><span class="text-[#4ade80]">Memory</span><span class="ms-out">: 4 GB</span></div>
                         <div><span class="text-[#4ade80]">Storage</span><span class="ms-out">: 128 GB</span></div>
-                        <div><span class="text-[#4ade80]">OS</span><span class="ms-out">: Android 10 (純正 ROM) + Ubuntu (proot)</span></div>
+                        <div><span class="text-[#4ade80]">OS</span><span class="ms-out" data-i18n="ew.spec.os">: Android 10 (純正 ROM) + Ubuntu (proot)</span></div>
                         <div><span class="text-[#4ade80]">Runtime</span><span class="ms-out">: Termux + proot-distro</span></div>
-                        <div><span class="text-[#4ade80]">Daemon</span><span class="ms-out">: Python (標準ライブラリのみ)</span></div>
-                        <div><span class="text-[#4ade80]">Console</span><span class="ms-out">: Kotlin / Jetpack Compose の管理アプリ</span></div>
+                        <div><span class="text-[#4ade80]">Daemon</span><span class="ms-out" data-i18n="ew.spec.daemon">: Python (標準ライブラリのみ)</span></div>
+                        <div><span class="text-[#4ade80]">Console</span><span class="ms-out" data-i18n="ew.spec.console">: Kotlin / Jetpack Compose の管理アプリ</span></div>
                         <div><span class="text-[#4ade80]">Tunnel</span><span class="ms-out">: Cloudflare Tunnel (named)</span></div>
                         <div><span class="text-[#4ade80]">URL</span><span class="ms-out">: </span><a class="text-[#4ade80] underline" href="https://mini.architectural-n.net" target="_blank" rel="noopener">mini.architectural-n.net</a></div>
                     </div>
@@ -517,9 +500,9 @@
             <div class="ms-panel rounded-lg p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
                 <div class="flex-1 space-y-1.5 font-mono">
                     <div class="text-white font-bold">$ curl -I https://mini.architectural-n.net</div>
-                    <p class="text-sm text-slate-400">この公開サイト自体、上の PH-1 の中で動いている nginx が配信しています。本家のプロジェクト一覧にも「EveryWire」として掲載中。</p>
+                    <p class="text-sm text-slate-400" data-i18n="ew.spec.curlDesc">この公開サイト自体、上の PH-1 の中で動いている nginx が配信しています。本家のプロジェクト一覧にも「EveryWire」として掲載中。</p>
                 </div>
-                <a href="https://mini.architectural-n.net" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-md bg-[#4ade80] hover:bg-[#22c55e] text-slate-950 font-mono font-bold text-xs transition text-center flex-shrink-0">スマホが配信するサイトを開く</a>
+                <a href="https://mini.architectural-n.net" target="_blank" rel="noopener" class="px-5 py-2.5 rounded-md bg-[#4ade80] hover:bg-[#22c55e] text-slate-950 font-mono font-bold text-xs transition text-center flex-shrink-0" data-i18n="ew.spec.curlBtn">スマホが配信するサイトを開く</a>
             </div>
         </section>
 
@@ -539,7 +522,7 @@
 
     <!-- Nginx SSI Include -->
 
-    <script src="/js/i18n.js?v=20261210-1" defer></script>
+    <script src="/js/i18n.js?v=20261210-2" defer></script>
     <script src="/js/theme-water.js?v=20261202-1"></script>
 <script src="/js/telemetry.js?v=20261208-1"></script>
 <script src="/js/radio.js?v=20261210-1"></script>

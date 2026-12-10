@@ -1,6 +1,7 @@
 {
   "sectionTitle": "GADGETS & RIGS // HARDWARE LOG",
   "description": "サーバーインフラ、オーディオ機材、マイコン・電子工作ボード、自作PCパーツ等の仕様・検証ログ一覧",
+  "description_en": "Specs and verification logs for server infrastructure, audio gear, microcontroller and electronics boards, custom PC parts, and more",
   "categories": [
     { "id": "all", "label": "ALL GADGETS", "icon": "fa-solid fa-microchip" },
     { "id": "hardware", "label": "COMPUTING & SERVERS", "icon": "fa-solid fa-server" },
@@ -18,6 +19,7 @@
       "statusColor": "bg-emerald-500/10 border-emerald-500/30 text-emerald-400",
       "image": "/heroImage/devices/optiplex3060.webp",
       "summary": "Ubuntu Server 26.04 LTS が稼働するメインホームサーバー。Dockerスタックや各種セルフホストサービスを運用中。",
+      "summary_en": "The main home server running Ubuntu Server 26.04 LTS, hosting Docker stacks and various self-hosted services.",
       "article": "/articles/gadget/optiplex-3060.md",
       "tags": ["Ubuntu Server", "Docker", "HomeServer"],
       "specs": {
@@ -50,6 +52,7 @@
       "statusColor": "bg-[#fca73f]/10 border-[#fca73f]/30 text-[#fca73f]",
       "image": "/heroImage/devices/rtx1300.webp",
       "summary": "拠点間VPNおよびVLAN/10Gネットワークを制御するコアギガアクセスVPNルーター。",
+      "summary_en": "The core gigabit access VPN router controlling site-to-site VPNs and the VLAN / 10G network.",
       "article": "/articles/gadget/yamaha-rtx1300.md",
       "tags": ["Yamaha", "VPN", "10G Network"],
       "specs": {
@@ -72,6 +75,7 @@
       "statusColor": "bg-sky-500/10 border-sky-500/30 text-sky-400",
       "image": "/heroImage/devices/arduino_mega.webp",
       "summary": "カスタムハードウェア制御およびセンサー・シリアルテレメトリ表示用のプロトタイピングマイコン構成。",
+      "summary_en": "A prototyping microcontroller setup for custom hardware control and sensor / serial telemetry display.",
       "article": "/articles/gadget/arduino-tft-lab.md",
       "tags": ["Arduino", "TFT LCD", "Embedded", "SPI"],
       "specs": {

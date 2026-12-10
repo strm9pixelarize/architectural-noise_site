@@ -86,7 +86,7 @@
                 <span>SYSTEM & NETWORK INFRASTRUCTURE</span>
             </div>
             <h1 class="text-3xl sm:text-4xl font-extrabold font-mono text-slate-900" id="infra-title">Infrastructure & Lab</h1>
-            <p id="infra-desc" class="text-sm font-mono text-slate-600 max-w-3xl leading-relaxed">
+            <p id="infra-desc" class="text-sm font-mono text-slate-600 max-w-3xl leading-relaxed" data-i18n="infra.desc">
                 自作ホームサーバー、ネットワーク構成、Dockerスタック、セルフホストサービスの運用・検証ログ
             </p>
         </div>
@@ -142,8 +142,8 @@
                 <span class="text-[#fca73f]">✦</span>
                 <span>Executing stacks</span>
             </h2>
-            <p class="text-slate-500 text-sm mt-1">サーバーで実行しているスタック一覧</p>
-            <p class="text-slate-500 text-sm mt-1">各カテゴリを押すと絞り込みがされます</p>
+            <p class="text-slate-500 text-sm mt-1" data-i18n="infra.stacksDesc">サーバーで実行しているスタック一覧</p>
+            <p class="text-slate-500 text-sm mt-1" data-i18n="infra.filterHint">各カテゴリを押すと絞り込みがされます</p>
         </div>
 
         <!-- Category Filter Buttons -->
@@ -164,7 +164,7 @@
                         <span class="text-[#fca73f]">✦</span>
                         <span>Infrastructure Logs</span>
                     </h2>
-                    <p class="text-slate-500 text-sm mt-1">インフラ構築・運用の検証ログ一覧</p>
+                    <p class="text-slate-500 text-sm mt-1" data-i18n="infra.logsDesc">インフラ構築・運用の検証ログ一覧</p>
                 </div>
 
                 <div id="log-filters" class="flex flex-wrap gap-2"></div>
@@ -216,7 +216,7 @@
     <!-- Nginx SSI Include -->
     <script type="application/json" id="data-infra"><!--# include file="config.json" --></script>
 
-    <script src="/js/i18n.js?v=20261210-1" defer></script>
+    <script src="/js/i18n.js?v=20261210-2" defer></script>
     <script src="/js/theme-water.js?v=20261202-1"></script>
 <script src="/js/telemetry.js?v=20261208-2"></script>
 <script src="/js/radio.js?v=20261210-1"></script>
@@ -229,7 +229,7 @@
     <script>
         initLogArticles('/infrastructure/articles/list.json', '// INFRASTRUCTURE_LOG_READER');
     </script>
-    <script src="/js/catalog.js?v=20261202-2"></script>
+    <script src="/js/catalog.js?v=20261210-1"></script>
     <script>
         Catalog.init({
             dataId: 'data-infra',
