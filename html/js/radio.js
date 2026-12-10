@@ -71,7 +71,7 @@ async function updateNowPlaying() {
             const song = data.now_playing.song;
             
             document.getElementById('radio-title').innerText = song.title || 'Unknown Title';
-            document.getElementById('radio-artist').innerText = song.artist || 'ねるるラジオ';
+            document.getElementById('radio-artist').innerText = song.artist || (typeof anTr === 'function' ? anTr('radio.defaultArtist') : 'ねるるラジオ');
 
             if (song.art) {
                 document.getElementById('radio-art').src = song.art;

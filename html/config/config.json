@@ -22,6 +22,10 @@
   "about": {
     "title": "#Architectural*Noise. について",
     "subtitle": "このワークベンチそのものについて",
+    "title_en": "About #Architectural*Noise.",
+    "subtitle_en": "About this workbench itself",
+    "tags_en": ["Home Server", "Docker / Portainer", "Web Radio", "Gadgets", "Motorcycles", "Custom OS"],
+    "paragraphs_en": ["#Architectural*Noise. is the personal site of Neruru (Yu) — a workbench for experiments and records, running on a home server.", "Everything here is built and operated by one person: home-server infrastructure logs, gadgets and smartphones, motorcycles, and a web radio station. The side menu even publishes live telemetry from the server itself.", "This is not a showcase of finished products. It is a place where things are kept mid-process — built, tested, and fixed in the open."],
     "tagline": "Personal Workbench / Self-Hosted / Always Open",
     "icon": "favicon-v2c-asterisk5-fixed.png",
     "iconBlue": "favicon-v2c-blue.png",
@@ -91,6 +95,7 @@
         "Tailscale"
       ],
       "description": "Portainerを活用したセルフホストインフラストラクチャ。Tailscale Subnet RouterとCloudflare Accessを連携しセキュリティを確保。",
+      "description_en": "Self-hosted infrastructure built around Portainer, secured with a Tailscale subnet router and Cloudflare Access.",
       "specs": {
         "Hardware": "Custom Home Server Node",
         "OS": "Ubuntu Server 24.04 LTS",
@@ -114,7 +119,9 @@
         "Ubuntu",
         "CasaOS"
       ],
-      "description": "コマンドをちまちま打つ必要はない。最初のひと手間で「楽に」、「楽しく」、「安全に」自宅サーバーを構築するための手帳。"
+      "description": "コマンドをちまちま打つ必要はない。最初のひと手間で「楽に」、「楽しく」、「安全に」自宅サーバーを構築するための手帳。",
+      "title_en": "Home Server: First Build & Verification Notebook",
+      "description_en": "No need to type commands one by one. A notebook for building a home server the easy, fun, and safe way — with the right first moves."
     },
     {
       "id": "smartphone",
@@ -132,6 +139,8 @@
         "Shizuku"
       ],
       "description": "スマートフォンを中心としたカスタムOS/AOSP検証、Fastbootによる論理パーティション管理、デュアルスクリーン最適化の手帳。",
+      "title_en": "Smartphone Customization & Verification Notebook",
+      "description_en": "A notebook on custom OS / AOSP verification, logical partition management with Fastboot, and dual-screen optimization.",
       "page": "./smartphone/",
       "schematic": "+---------------------------------------+\n| Fastboot Interface                    |\n|   -> delete-logical-partition         |\n|   -> resize-logical-partition         |\n+---------------------------------------+"
     },
@@ -152,6 +161,8 @@
         "Smartwatch"
       ],
       "description": "サーバーやガジェット、ネットワーク機器など、ねるるが所有しているハードウェアの手帳。",
+      "title_en": "The Gadgets Neruru Owns",
+      "description_en": "A notebook of the hardware Neruru owns — servers, gadgets, and network gear.",
       "page": "./gadget/",
       "schematic": "+---------------------------------------+\n| Fastboot Interface                    |\n|   -> delete-logical-partition         |\n|   -> resize-logical-partition         |\n+---------------------------------------+"
     },
@@ -170,6 +181,8 @@
         "GIXXER SF 250"
       ],
       "description": "過去から未来へ、今までのバイクとこれからのバイクについてのページです。",
+      "title_en": "Motorcycle Maintenance & Touring Notebook",
+      "description_en": "From past to future: a page about the bikes I've owned and the ones still to come.",
       "page": "./motorcycle/",
       "schematic": ""
     },
@@ -187,6 +200,8 @@
         "ReDesign"
       ],
       "description": "過去から未来へ、今までのバイクとこれからのバイクについてのページです。",
+      "title_en": "Home Room Design & Renovation Notebook",
+      "description_en": "Designing and building my own room at home — layout, furniture, and the work itself.",
       "page": "./room_design/",
       "schematic": ""
     },
@@ -206,6 +221,8 @@
         "AzuraCast"
       ],
       "description": "AI作曲サービスSUNOで楽曲を制作するプロジェクト「After#Light」の記録。1stアルバム『スタートボタン』全12曲とシングル『再起動の朝』を公式サイトでフリー公開し、個人ラジオ「ねるるの日常」でもオンエアしている。",
+      "title_en": "Music Creation Notebook",
+      "description_en": "Records of After#Light, a music project made with the AI composition service SUNO. The first album 'Start Button' (12 tracks) and the single 'Saikidou no Asa' are free on the official site and on air on the personal radio station Neruru's Daily Life.",
       "page": "https://after-light.architectural-n.net/",
       "schematic": "+---------------------------------------+\n| SUNO (Compose / Lyrics)               |\n|   -> After#Light: Asahi / Akari       |\n|     -> Official Site / AzuraCast      |\n+---------------------------------------+"
     },
@@ -226,6 +243,8 @@
         "Docker"
       ],
       "description": "64×32のHUB75パネル4枚（128×64）を、自宅サーバーから制御できるようにした計画。ColorlightのプロトコルはIPではなくL2生フレームでルーターを越えられないため、受信カードの隣にRaspberry Pi（FPP）を「翻訳係」として常駐させ、サーバー側のDockerコンテナが描画したWebページをDDPで送り込んでいる。",
+      "title_en": "LED Signage Revival Project",
+      "description_en": "Four 64x32 HUB75 panels (128x64) made controllable from the home server. Colorlight's protocol is raw L2 frames, not IP, so it cannot cross a router — a Raspberry Pi running FPP sits next to the receiver card as a 'translator', and a Docker container on the server renders a web page and streams it in over DDP.",
       "specs": {
         "Panel": "HUB75 64x32 x4 (128x64)",
         "Receiver": "Colorlight 5A-75B",
@@ -246,6 +265,8 @@
       "image": "./castation/images/logo-card.webp",
       "tags": ["Android", "Kotlin", "AzuraCast", "Subsonic"],
       "description": "聴く、見る、届ける。ラジオと音楽プレイヤーの融合。ラジオ再生・リクエスト・DJ生配信と、フォルダ型／Subsonicの音楽ライブラリを1つに統合。最新版 v0.5.0_internal-debug を検証用に配布中。",
+      "description_en": "Listen, watch, deliver — a radio and music player in one. Radio playback, song requests and live DJ streaming, unified with folder-based and Subsonic music libraries. v0.5.0_internal-debug is currently distributed for testing.",
+      "schematic_en": "#Castation* (Kotlin / Compose / Media3)\n├─ Radio : AzuraCast playback / requests / live DJ\n├─ Library : folder-based / Subsonic\n└─ Player : fullscreen 4-page / EQ / dark theme",
       "page": "./castation/",
       "schematic": "#Castation* (Kotlin / Compose / Media3)\n├─ Radio : AzuraCast 再生 / リクエスト / DJ生配信\n├─ Library : フォルダ型 / Subsonic\n└─ Player : 全画面4ページ / EQ / ダークテーマ"
     },
@@ -260,6 +281,9 @@
       "image": "./heroImage/phone-server.webp",
       "tags": ["Android", "Termux", "Ubuntu", "Cloudflare Tunnel"],
       "description": "余った Essential Phone PH-1 をミニサーバー「EveryWire」に。Termux + proot Ubuntu の上で nginx を動かし、静的サイトとファイル置き場を Cloudflare Tunnel で公開する計画。Phase 0 として、再起動しても Termux:Boot が全自動で復帰するところまで到達。",
+      "subtitle_en": "Smartphone mini-server on Essential Phone PH-1 (Termux + proot Ubuntu)",
+      "description_en": "Turning a spare Essential Phone PH-1 into a mini-server called EveryWire: nginx on Termux + proot Ubuntu, serving a static site and a file drop over Cloudflare Tunnel. Phase 0 reached fully automatic recovery after reboot via Termux:Boot.",
+      "schematic_en": "Essential Phone PH-1 (stock Android 10)\n├─ Termux : cloudflared / boot scripts (auto-start on Boot)\n└─ proot Ubuntu : nginx (static site + file drop)\n     └─ Published via Cloudflare Tunnel",
       "page": "./everywire/",
       "schematic": "Essential Phone PH-1 (純正 Android 10)\n├─ Termux : cloudflared / 起動スクリプト (Boot で自動起動)\n└─ proot Ubuntu : nginx (静的サイト + ファイル置き場)\n     └─ Cloudflare Tunnel で外部公開"
     }

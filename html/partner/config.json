@@ -1,6 +1,7 @@
 {
   "sectionTitle": "PARTNERS & COLLABORATORS",
   "description": "システム設計・UI検証・コンテンツ制作で協働・サポートしてくれているメンバー",
+  "description_en": "The people who collaborate on and support system design, UI verification, and content production",
   "partners": [
     {
       "id": "jikantoki",
@@ -8,6 +9,8 @@
       "role": "Programmer, Web Engineer",
       "avatar": "/heroImage/partner_icons/jikantoki.webp",
       "bio": "プログラムなら何でもやる現役エンジニア。各サービスについての話し合いをよくする。",
+      "name_en": "Tokienoki",
+      "bio_en": "A working engineer who can program anything. We often talk about each of the services.",
       "status": "COLLABORATOR",
       "tags": [
         "Programmer",
@@ -38,6 +41,8 @@
       "role": "Generating ideas, Encounter, Communicator",
       "avatar": "/heroImage/partner_icons/saisabo.webp",
       "bio": "関東圏に詳しくて、三度の飯よりエンカが好き",
+      "name_en": "Cyber Saboten",
+      "bio_en": "Knows the Kanto region inside out and loves meeting up in person more than three meals a day.",
       "status": "COLLABORATOR",
       "tags": [
         "Encounter",
@@ -57,6 +62,8 @@
       "role": "Network Engineer, Electrician",
       "avatar": "/heroImage/partner_icons/Makimak369.webp",
       "bio": "なかなかできないことを実現させて頂いている恩人",
+      "name_en": "Makimaki",
+      "bio_en": "A benefactor who makes the seemingly impossible happen.",
       "status": "COLLABORATOR",
       "tags": [
         "Engineer",

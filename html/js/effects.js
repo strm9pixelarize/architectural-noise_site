@@ -132,7 +132,9 @@
         document.querySelectorAll('.fx-toggle').forEach(btn => {
             btn.setAttribute('aria-pressed', enabled ? 'true' : 'false');
             btn.style.opacity = enabled ? '1' : '0.45';
-            btn.title = enabled ? 'エフェクト: ON（クリックでOFF）' : 'エフェクト: OFF（クリックでON）';
+            btn.title = typeof anTr === 'function'
+                ? anTr(enabled ? 'fx.titleOn' : 'fx.titleOff')
+                : (enabled ? 'エフェクト: ON（クリックでOFF）' : 'エフェクト: OFF（クリックでON）');
         });
     }
 
@@ -156,6 +158,7 @@
                 setEnabled(!enabled);
             });
         });
+        document.addEventListener('an-langchange', reflectButtons);
         window.addEventListener('pointermove', onMove, { passive: true });
         window.addEventListener('pointerdown', onClick, { passive: true });
         setEnabled(initialState(), false);

@@ -5,6 +5,7 @@
       "id": "misskey",
       "label": "Misskey",
       "description": "ねるる鯖のみすきー",
+      "description_en": "Neruru's own Misskey",
       "icon": "/icons/misskey.svg",
       "url": "https://misskey.architectural-n.net",
       "target": "_blank"
@@ -13,6 +14,7 @@
       "id": "mastodon",
       "label": "Mastodon",
       "description": "ねるる鯖のますとどん",
+      "description_en": "Neruru's own Mastodon",
       "icon": "/icons/mastodon.svg",
       "url": "https://mastodon.architectural-n.net",
       "target": "_blank"
@@ -21,6 +23,7 @@
       "id": "pixelfed",
       "label": "Pixelfed",
       "description": "ねるる鯖のぴくせるふぇっど",
+      "description_en": "Neruru's own Pixelfed",
       "icon": "/icons/pixelfed.svg",
       "url": "https://pixelfed.architectural-n.net",
       "target": "_blank"
@@ -29,6 +32,7 @@
       "id": "Mattermost",
       "label": "Mattermost",
       "description": "ねるる鯖のまったーもすと",
+      "description_en": "Neruru's own Mattermost",
       "icon": "/icons/mattermost.svg",
       "url": "https://mattermost.architectural-n.net",
       "target": "_blank"
@@ -37,6 +41,7 @@
       "id": "bookstack",
       "label": "BookStack",
       "description": "ねるる鯖のぶっくすたっく",
+      "description_en": "Neruru's own BookStack",
       "icon": "/icons/bookstack.svg",
       "url": "https://wiki.architectural-n.net",
       "target": "_blank"
@@ -45,6 +50,7 @@
       "id": "nextcloud",
       "label": "NextCloud",
       "description": "ねるる鯖のねくすとくらうど",
+      "description_en": "Neruru's own Nextcloud",
       "icon": "/icons/nextcloud.svg",
       "url": "https://cloud.architectural-n.net",
       "target": "_blank"
@@ -53,6 +59,7 @@
       "id": "owncast",
       "label": "OwnCast",
       "description": "ねるる鯖のすとりーみんぐさーびす",
+      "description_en": "Neruru's streaming service",
       "icon": "/icons/owncast-dark.svg",
       "url": "https://stream.architectural-n.net",
       "target": "_blank"
@@ -61,6 +68,7 @@
       "id": "azuracast",
       "label": "AzuraCast",
       "description": "ねるる鯖のらじおすてーしょん",
+      "description_en": "Neruru's radio station",
       "icon": "/icons/azuracast.svg",
       "url": "https://cast.architectural-n.net/",
       "target": "_blank"

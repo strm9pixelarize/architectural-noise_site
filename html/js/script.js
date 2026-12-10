@@ -66,11 +66,13 @@ setTimeout(hideLoadingScreen, LOADING_MAX_MS);
 function renderProfileSummary() {
     if (!configProfile) return;
 
-    if (configProfile.name) document.getElementById('profile-name').innerText = configProfile.name;
-    if (configProfile.handle) document.getElementById('profile-handle').innerText = `@${configProfile.handle}`;
-    if (configProfile.title) document.getElementById('profile-title').innerText = configProfile.title;
-    if (configProfile.bio) document.getElementById('profile-bio').innerText = configProfile.bio;
-    if (configProfile.avatar) document.getElementById('profile-avatar').src = configProfile.avatar;
+    const setText = (id, text) => { const el = document.getElementById(id); if (el && text) el.innerText = text; };
+    setText('profile-name', anLoc(configProfile, 'name'));
+    if (configProfile.handle) setText('profile-handle', `@${configProfile.handle}`);
+    setText('profile-title', anLoc(configProfile, 'title'));
+    setText('profile-bio', anLoc(configProfile, 'bio'));
+    const avatarEl = document.getElementById('profile-avatar');
+    if (avatarEl && configProfile.avatar) avatarEl.src = configProfile.avatar;
 
     const skillsContainer = document.getElementById('profile-skills-preview');
     if (skillsContainer && configProfile.skills) {
@@ -90,13 +92,13 @@ function renderPartnersSummary() {
 
     grid.innerHTML = displayItems.map(p => `
         <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-6 backdrop-blur-md flex items-start gap-4 shadow-lg">
-            <img src="${p.avatar || './heroImage/profile.jpg'}" alt="${p.name}" loading="lazy" class="w-14 h-14 rounded-xl object-cover border border-[#fca73f]/50 flex-shrink-0">
+            <img src="${p.avatar || './heroImage/profile.jpg'}" alt="${anLoc(p, 'name')}" loading="lazy" class="w-14 h-14 rounded-xl object-cover border border-[#fca73f]/50 flex-shrink-0">
             <div class="space-y-1.5 min-w-0 flex-grow">
                 <div class="flex items-center justify-between gap-2">
-                    <h3 class="text-base font-bold text-white font-mono truncate">${p.name}</h3>
-                    <span class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-[#fca73f]/20 text-[#fca73f] border border-[#fca73f]/30">${p.role}</span>
+                    <h3 class="text-base font-bold text-white font-mono truncate">${anLoc(p, 'name')}</h3>
+                    <span class="px-2 py-0.5 rounded text-[9px] font-mono font-bold bg-[#fca73f]/20 text-[#fca73f] border border-[#fca73f]/30">${anLoc(p, 'role')}</span>
                 </div>
-                <p class="text-slate-400 text-xs line-clamp-2 leading-relaxed">${p.bio}</p>
+                <p class="text-slate-400 text-xs line-clamp-2 leading-relaxed">${anLoc(p, 'bio')}</p>
             </div>
         </div>
     `).join('');
@@ -145,17 +147,19 @@ window.addEventListener('DOMContentLoaded', () => {
 function renderHeader() {
     if (!configHeader) return;
 
-    document.getElementById('header-title').innerText = configHeader.title;
-    document.getElementById('header-status').innerText = configHeader.statusText;
-    document.getElementById('header-operator').innerText = configHeader.operator;
-    document.getElementById('header-shortcut').innerText = configHeader.searchShortcut || '⌘K';
+    const setText = (id, text) => { const el = document.getElementById(id); if (el && text) el.innerText = text; };
+    setText('header-title', anLoc(configHeader, 'title'));
+    setText('header-status', anLoc(configHeader, 'statusText'));
+    setText('header-operator', anLoc(configHeader, 'operator'));
+    setText('header-shortcut', configHeader.searchShortcut || '⌘K');
 
     const navContainer = document.getElementById('header-nav');
+    if (!navContainer || !Array.isArray(configHeader.navLinks)) return;
     navContainer.innerHTML = configHeader.navLinks.map(link => {
         if (link.href === '#telemetry') {
-            return `<a href="#telemetry" onclick="toggleSideMenu(); return false;" class="px-3 py-1.5 rounded-md hover:text-white hover:bg-white/10 transition">${link.label}</a>`;
+            return `<a href="#telemetry" onclick="toggleSideMenu(); return false;" class="px-3 py-1.5 rounded-md hover:text-white hover:bg-white/10 transition">${anLoc(link, 'label')}</a>`;
         }
-        return `<a href="${link.href}" class="px-3 py-1.5 rounded-md hover:text-white hover:bg-white/10 transition">${link.label}</a>`;
+        return `<a href="${link.href}" class="px-3 py-1.5 rounded-md hover:text-white hover:bg-white/10 transition">${anLoc(link, 'label')}</a>`;
     }).join('');
 }
 
@@ -279,7 +283,7 @@ function renderSidemenuList() {
 
     let html = '';
     if (configSidemenuList.sectionTitle) {
-        html += `<h3 class="text-xs font-bold text-slate-400 font-mono tracking-wider uppercase border-t border-slate-200 pt-4 pb-1">${configSidemenuList.sectionTitle}</h3>`;
+        html += `<h3 class="text-xs font-bold text-slate-400 font-mono tracking-wider uppercase border-t border-slate-200 pt-4 pb-1">${anLoc(configSidemenuList, 'sectionTitle')}</h3>`;
     }
 
     if (Array.isArray(configSidemenuList.items)) {
@@ -296,8 +300,8 @@ function renderSidemenuList() {
                                 ${renderIcon(item.icon)}
                             </div>
                             <div>
-                                <span class="text-xs font-bold text-slate-800 block font-mono">${item.label}</span>
-                                ${item.description ? `<span class="text-[10px] text-slate-500 block">${item.description}</span>` : ''}
+                                <span class="text-xs font-bold text-slate-800 block font-mono">${anLoc(item, 'label')}</span>
+                                ${anLoc(item, 'description') ? `<span class="text-[10px] text-slate-500 block">${anLoc(item, 'description')}</span>` : ''}
                             </div>
                         </div>
                         <span class="text-xs text-slate-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform ${rotateClass}">
@@ -315,15 +319,17 @@ function renderSidemenuList() {
 // フッターの描画
 function renderFooter() {
     if (!configFooter) return;
-    document.getElementById('footer-copyright').innerText = configFooter.copyright;
-    document.getElementById('footer-tech').innerText = configFooter.techStack || '';
-    document.getElementById('footer-node-tag').innerText = configFooter.statusNode || 'Node: Active';
+    const setText = (id, text) => { const el = document.getElementById(id); if (el) el.innerText = text || ''; };
+    setText('footer-copyright', anLoc(configFooter, 'copyright'));
+    setText('footer-tech', anLoc(configFooter, 'techStack'));
+    setText('footer-node-tag', anLoc(configFooter, 'statusNode') || 'Node: Active');
 
     const linksContainer = document.getElementById('footer-links');
+    if (!linksContainer || !Array.isArray(configFooter.socialLinks)) return;
     linksContainer.innerHTML = configFooter.socialLinks.map(link => 
         `<a href="${link.url}" target="_blank" rel="noopener noreferrer" class="hover:text-slate-900 transition flex items-center gap-1.5">
             ${renderIcon(link.icon)}
-            <span>${link.label}</span>
+            <span>${anLoc(link, 'label')}</span>
         </a>`
     ).join('');
 }
@@ -343,9 +349,9 @@ function renderAbout() {
     const about = configMain && configMain.about;
     if (!about) return;
     const titleEl = document.getElementById('about-title');
-    if (titleEl && about.title) titleEl.textContent = about.title;
+    if (titleEl && about.title) titleEl.textContent = anLoc(about, 'title');
     const subEl = document.getElementById('about-subtitle');
-    if (subEl && about.subtitle) subEl.textContent = about.subtitle;
+    if (subEl && about.subtitle) subEl.textContent = anLoc(about, 'subtitle');
     const iconEl = document.getElementById('about-icon');
     if (iconEl && about.icon) {
         iconEl.dataset.logoDefault = about.icon;
@@ -353,17 +359,17 @@ function renderAbout() {
         applySiteTheme(getSiteTheme());
     }
     const taglineEl = document.getElementById('about-tagline');
-    if (taglineEl && about.tagline) taglineEl.textContent = about.tagline;
+    if (taglineEl && about.tagline) taglineEl.textContent = anLoc(about, 'tagline');
     const tagsEl = document.getElementById('about-tags');
-    if (tagsEl && Array.isArray(about.tags)) {
-        tagsEl.innerHTML = about.tags.map(t =>
+    if (tagsEl && Array.isArray(anLoc(about, 'tags'))) {
+        tagsEl.innerHTML = anLoc(about, 'tags').map(t =>
             `<span class="px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700/60 text-[10px] font-mono">#${t}</span>`
         ).join('');
     }
     const bodyEl = document.getElementById('about-paragraphs');
-    if (bodyEl && Array.isArray(about.paragraphs)) {
+    if (bodyEl && Array.isArray(anLoc(about, 'paragraphs'))) {
         bodyEl.innerHTML = '';
-        about.paragraphs.forEach(text => {
+        anLoc(about, 'paragraphs').forEach(text => {
             const p = document.createElement('p');
             p.textContent = text;
             bodyEl.appendChild(p);
@@ -431,7 +437,7 @@ function renderCategories(categories) {
     categories.forEach(cat => {
         const btn = document.createElement('button');
         btn.className = `px-3.5 py-1.5 rounded-xl text-xs font-mono font-medium transition flex items-center gap-2 whitespace-nowrap ${cat.id === activeCategory ? 'bg-slate-900 text-[#fca73f] shadow-md font-bold' : 'bg-white border border-slate-200 text-slate-700 hover:bg-slate-100'}`;
-        btn.innerHTML = `${renderIcon(cat.icon)}<span>${cat.label}</span>`;
+        btn.innerHTML = `${renderIcon(cat.icon)}<span>${anLoc(cat, 'label')}</span>`;
         btn.onclick = () => {
             activeCategory = cat.id;
             renderCategories(categories);
@@ -443,7 +449,7 @@ function renderCategories(categories) {
 
 function renderProjects() {
     const grid = document.getElementById('projects-grid');
-    if (!grid) return;
+    if (!grid || !configMain) return;
     grid.innerHTML = '';
 
     const filtered = activeCategory === 'all' 
@@ -457,7 +463,7 @@ function renderProjects() {
 
         card.innerHTML = `
             <div class="h-44 bg-slate-200 relative overflow-hidden">
-                <img src="${p.image}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="${p.title}">
+                <img src="${p.image}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" alt="${anLoc(p, 'title')}">
                 <div class="absolute top-3 right-3 px-2 py-0.5 rounded bg-slate-950/70 backdrop-blur-md text-white text-[10px] font-mono border border-white/20">
                     ${p.status}
                 </div>
@@ -467,8 +473,8 @@ function renderProjects() {
                     <span>${p.category.toUpperCase()}</span>
                     <span>${p.date}</span>
                 </div>
-                <h3 class="text-base font-bold text-slate-900 group-hover:text-[#fca73f] transition">${p.title}</h3>
-                <p class="text-slate-500 text-xs line-clamp-2">${p.description}</p>
+                <h3 class="text-base font-bold text-slate-900 group-hover:text-[#fca73f] transition">${anLoc(p, 'title')}</h3>
+                <p class="text-slate-500 text-xs line-clamp-2">${anLoc(p, 'description')}</p>
                 <div class="flex flex-wrap gap-1.5 pt-2">
                     ${p.tags.map(t => `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[10px] font-mono border border-slate-200">${t}</span>`).join('')}
                 </div>
@@ -479,9 +485,15 @@ function renderProjects() {
 }
 
 // DevTools風スライドパネル表示
+let currentInspectorId = null;
+let inspectorOpen = false;
+
 async function openInspector(id) {
+    if (!configMain) return;
     const p = configMain.projects.find(item => item.id === id);
     if (!p) return;
+    currentInspectorId = id;
+    inspectorOpen = true;
 
     let latestArticleHtml = '';
 
@@ -556,9 +568,9 @@ async function openInspector(id) {
                 <span class="text-xs font-mono text-[#fca73f] font-bold">${p.category.toUpperCase()} // ${p.date}</span>
                 <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-100 text-slate-700 border border-slate-200">${p.status}</span>
             </div>
-            <h2 class="text-2xl font-bold text-slate-900">${p.title}</h2>
-            ${p.subtitle ? `<p class="text-xs font-mono text-slate-500 -mt-2">${p.subtitle}</p>` : ''}
-            <p class="text-slate-600 text-sm leading-relaxed">${p.description}</p>
+            <h2 class="text-2xl font-bold text-slate-900">${anLoc(p, 'title')}</h2>
+            ${anLoc(p, 'subtitle') ? `<p class="text-xs font-mono text-slate-500 -mt-2">${anLoc(p, 'subtitle')}</p>` : ''}
+            <p class="text-slate-600 text-sm leading-relaxed">${anLoc(p, 'description')}</p>
 
             ${latestArticleHtml}
 
@@ -569,14 +581,14 @@ async function openInspector(id) {
                 </div>
             ` : ''}
 
-            ${p.schematic ? `<pre class="bg-slate-950 text-emerald-400 p-4 rounded-xl font-mono text-xs overflow-x-auto">${p.schematic}</pre>` : ''}
+            ${anLoc(p, 'schematic') ? `<pre class="bg-slate-950 text-emerald-400 p-4 rounded-xl font-mono text-xs overflow-x-auto">${anLoc(p, 'schematic')}</pre>` : ''}
 
             ${(p.links && p.links.length > 0) ? `
                 <div class="space-y-2">
                     <span class="text-xs font-mono text-slate-400 block">// LINKS</span>
                     ${p.links.map(l => `
                         <a href="${l.url}" target="_blank" rel="noopener" class="flex items-center justify-between gap-2 w-full py-2.5 px-4 rounded-xl border border-slate-200 hover:border-[#fca73f] text-slate-700 hover:text-[#fca73f] font-mono text-xs font-bold transition group">
-                            <span>${l.label}</span>
+                            <span>${anLoc(l, 'label')}</span>
                             <span class="text-slate-400 group-hover:text-[#fca73f] group-hover:translate-x-0.5 transition">→</span>
                         </a>
                     `).join('')}
@@ -586,7 +598,7 @@ async function openInspector(id) {
             ${p.page ? `
                 <div class="pt-2 border-t border-slate-100">
                     <a href="${p.page}" class="inline-flex items-center justify-center gap-2 w-full py-3 px-4 rounded-xl bg-[#fca73f] hover:bg-[#e09230] text-slate-950 font-mono text-xs font-bold transition shadow-lg shadow-[#fca73f]/20 group">
-                        <span>別ページに行きます</span>
+                        <span>${anTr('inspector.openPage')}</span>
                         <span class="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform flex items-center justify-center">
                             ${renderIcon('up-right-inbox')}
                         </span>
@@ -610,6 +622,7 @@ async function openInspector(id) {
 }
 
 function closeInspector() {
+    inspectorOpen = false;
     const overlay = document.getElementById('inspector-overlay');
     const panel = document.getElementById('inspector-modal');
 
@@ -654,14 +667,15 @@ function filterCommandProjects(q) {
             toggleCommandPalette();
         };
         item.innerHTML = isReset || active
-            ? `<span>テーマをリセットする</span><span class="text-sky-500 text-[10px]">THEME</span>`
-            : `<span>??? テーマを変更する</span><span class="text-sky-500 text-[10px]">THEME</span>`;
+            ? `<span>${anTr('palette.themeReset')}</span><span class="text-sky-500 text-[10px]">THEME</span>`
+            : `<span>${anTr('palette.themeChange')}</span><span class="text-sky-500 text-[10px]">THEME</span>`;
         results.appendChild(item);
         if (isSecret || isReset) return;
     }
 
     const filtered = configMain.projects.filter(p =>
-        p.title.toLowerCase().includes(q.toLowerCase()) || 
+        p.title.toLowerCase().includes(q.toLowerCase()) ||
+        (p.title_en || '').toLowerCase().includes(q.toLowerCase()) ||
         p.tags.some(t => t.toLowerCase().includes(q.toLowerCase()))
     );
 
@@ -672,7 +686,7 @@ function filterCommandProjects(q) {
             toggleCommandPalette();
             openInspector(p.id);
         };
-        item.innerHTML = `<span>${p.title}</span><span class="text-slate-400 text-[10px]">${p.category}</span>`;
+        item.innerHTML = `<span>${anLoc(p, 'title')}</span><span class="text-slate-400 text-[10px]">${p.category}</span>`;
         results.appendChild(item);
     });
 }
@@ -730,5 +744,26 @@ window.addEventListener('keydown', (e) => {
         if (menu && !menu.classList.contains('translate-x-full')) {
             toggleSideMenu();
         }
+    }
+});
+// 言語切替 (i18n.js) 時の再描画。存在する config / 要素の分だけ描き直す
+document.addEventListener('an-langchange', () => {
+    if (configHeader) renderHeader();
+    if (configFooter) renderFooter();
+    if (configSidemenuList) renderSidemenuList();
+    if (configMain) {
+        renderAbout();
+        renderCategories(configMain.categories);
+        renderProjects();
+    }
+    if (configProfile) renderProfileSummary();
+    if (configPartners) renderPartnersSummary();
+    if (inspectorOpen && currentInspectorId) {
+        openInspector(currentInspectorId);
+    }
+    const cmdPalette = document.getElementById('command-palette');
+    const cmdInput = document.getElementById('command-input');
+    if (cmdPalette && cmdInput && !cmdPalette.classList.contains('hidden')) {
+        filterCommandProjects(cmdInput.value);
     }
 });

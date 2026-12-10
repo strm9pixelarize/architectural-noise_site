@@ -30,7 +30,7 @@
             <img id="radio-art" src="/heroImage/tokyo_station.webp" alt="Artwork" loading="lazy" decoding="async" class="w-8 h-8 rounded-lg object-cover border border-slate-900/20 shadow-sm flex-shrink-0">
             <div class="min-w-0">
                 <div id="radio-title" class="text-xs font-bold text-slate-900 font-mono truncate">ON AIR // Loading...</div>
-                <div id="radio-artist" class="text-[10px] text-slate-800/80 font-mono truncate">ねるるラジオ</div>
+                <div id="radio-artist" class="text-[10px] text-slate-800/80 font-mono truncate" data-i18n="radio.defaultArtist">ねるるラジオ</div>
             </div>
         </div>
 
@@ -73,10 +73,11 @@
             <nav id="header-nav" class="hidden md:flex items-center gap-1 text-sm font-medium text-slate-200"></nav>
 
             <div class="flex items-center gap-3">
-                <button type="button" class="fx-toggle hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs text-slate-200 hover:bg-white/20 hover:text-white transition font-mono" aria-pressed="true" title="エフェクト ON/OFF">
+                <button type="button" class="fx-toggle hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs text-slate-200 hover:bg-white/20 hover:text-white transition font-mono" aria-pressed="true" title="エフェクト ON/OFF" data-i18n-title="fx.title">
                     <span>✦</span>
                     <span>FX</span>
                 </button>
+                <button type="button" id="lang-toggle" class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs text-slate-200 hover:bg-white/20 hover:text-white transition font-mono" aria-label="Language / 言語">EN</button>
 
                 <button onclick="toggleCommandPalette()" aria-label="Search" class="command-search-btn flex items-center gap-2 px-3 py-1.5 rounded-lg bg-white/10 border border-white/15 text-xs text-slate-200 hover:bg-white/20 hover:text-white transition font-mono">
                     <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
@@ -121,7 +122,7 @@
                 .tele-target-active { background: #1e293b; color: #ffffff; border-color: #1e293b; }
                 .tele-target-active:hover { color: #fca73f; border-color: #1e293b; }
             </style>
-            <div class="tele-target-switch" role="group" aria-label="表示するサーバー">
+            <div class="tele-target-switch" role="group" aria-label="表示するサーバー" data-i18n-aria="telemetry.targetLabel">
                 <button type="button" data-tele-target="main" class="tele-target-btn tele-target-active">MAIN SERVER</button>
                 <button type="button" data-tele-target="sub" class="tele-target-btn">SUB SERVER</button>
             </div>
@@ -267,7 +268,7 @@
                     <span id="typing-text" class="text-[#fca73f] font-mono border-b-4 border-[#fca73f] pb-1"># systems.</span>
                 </h1>
                 
-                <p class="text-slate-300 text-base sm:text-lg leading-relaxed font-normal max-w-xl">
+                <p class="text-slate-300 text-base sm:text-lg leading-relaxed font-normal max-w-xl" data-i18n="hero.tagline">
                     空間もインフラも全部やる。一般人がやらないことをたくさん。ここが出発点だ。
                 </p>
 
@@ -337,7 +338,7 @@
                         <span class="text-[#fca73f]">✦</span>
                         <span>Operator & Profile</span>
                     </h2>
-                    <p class="text-slate-500 text-sm mt-1">このワークベンチの設計・構築・運用を手掛けるオペレーターの概要</p>
+                    <p class="text-slate-500 text-sm mt-1" data-i18n="profile.intro">このワークベンチの設計・構築・運用を手掛けるオペレーターの概要</p>
                 </div>
             </div>
 
@@ -364,7 +365,7 @@
                             </div>
 
                             <a href="./profile/" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-[#fca73f] hover:bg-[#e09230] text-slate-950 font-mono text-xs font-bold transition shadow-lg shadow-[#fca73f]/20 flex-shrink-0">
-                                <span>詳細なプロフィール</span>
+                                <span data-i18n="profile.detail">詳細なプロフィール</span>
                                 <span class="w-4 h-4 flex items-center justify-center">
                                     <svg class="w-4 h-4 fill-current"><use href="/icons/sprites.svg#up-right-inbox"></use></svg>
                                 </span>
@@ -387,7 +388,7 @@
                         <span class="text-[#fca73f]">✦</span>
                         <span>Domains & Projects</span>
                     </h2>
-                    <p class="text-slate-500 text-sm mt-1">設定ファイル群（JSON）から動的に読み込まれたプロジェクト</p>
+                    <p class="text-slate-500 text-sm mt-1" data-i18n="projects.intro">設定ファイル群（JSON）から動的に読み込まれたプロジェクト</p>
                 </div>
                 <div id="category-filters" class="flex flex-wrap gap-2"></div>
             </div>
@@ -403,7 +404,7 @@
                         <span class="text-[#fca73f]">✦</span>
                         <span>Partners & Collaborators</span>
                     </h2>
-                    <p class="text-slate-500 text-sm mt-1">ワークベンチの構築やアイデア検証に協力してくれているメンバー</p>
+                    <p class="text-slate-500 text-sm mt-1" data-i18n="partners.intro">ワークベンチの構築やアイデア検証に協力してくれているメンバー</p>
                 </div>
                 <a href="./partner/" class="inline-flex items-center gap-1.5 text-xs font-mono font-bold text-[#fca73f] hover:text-[#e09230] transition">
                     <span>VIEW ALL PARTNERS</span>
@@ -462,13 +463,14 @@
     <script type="application/json" id="data-profile"><!--# include file="profile/config.json" --></script>
     <script type="application/json" id="data-partners"><!--# include file="partner/config.json" --></script>
 
+    <script src="js/i18n.js?v=20261210-1" defer></script>
     <script src="js/theme-water.js?v=20261202-1" defer></script>
     <script src="js/telemetry.js?v=20261208-1" defer></script>
-    <script src="js/radio.js?v=20261202-1" defer></script>
-    <script src="js/script.js?v=20261205-1" defer></script>
+    <script src="js/radio.js?v=20261210-1" defer></script>
+    <script src="js/script.js?v=20261210-1" defer></script>
 
     <!-- エフェクト用 JS -->
-    <script src="js/effects.js?v=20261116-1"></script>
+    <script src="js/effects.js?v=20261210-1"></script>
 
     <!-- Command Palette -->
     <div id="command-palette" class="fixed inset-0 z-[70] hidden"
@@ -477,15 +479,15 @@
         <div data-command-panel class="relative max-w-lg mx-auto mt-[15vh] bg-[#f7f4eb] rounded-2xl border border-slate-300 shadow-2xl overflow-hidden font-mono">
             <div class="flex items-center gap-2 px-4 border-b border-slate-300/80">
                 <span class="text-[#fca73f] font-bold">&gt;</span>
-                <input id="command-input" type="text" placeholder="プロジェクトを検索..."
+                <input id="command-input" type="text" placeholder="プロジェクトを検索..." data-i18n-placeholder="palette.placeholder"
                     oninput="filterCommandProjects(this.value)"
                     class="w-full py-3.5 bg-transparent outline-none text-sm text-slate-800 placeholder:text-slate-400">
                 <span class="text-[10px] text-slate-400 border border-slate-300 rounded px-1.5 py-0.5">ESC</span>
             </div>
             <div id="command-results" class="max-h-80 overflow-y-auto p-2 text-sm text-slate-700"></div>
             <div class="px-4 py-2 border-t border-slate-300/80 text-[10px] text-slate-400 flex justify-between">
-                <span>click: 開く</span>
-                <span>Ctrl / ⌘ + K: 開閉</span>
+                <span data-i18n="palette.clickOpen">click: 開く</span>
+                <span data-i18n="palette.toggleHint">Ctrl / ⌘ + K: 開閉</span>
             </div>
         </div>
     </div>

@@ -31,7 +31,7 @@
             <img id="radio-art" src="/heroImage/tokyo_station.webp" alt="Artwork" loading="lazy" decoding="async" class="w-8 h-8 rounded-lg object-cover border border-slate-900/20 shadow-sm flex-shrink-0">
             <div class="min-w-0">
                 <div id="radio-title" class="text-xs font-bold text-slate-900 font-mono truncate">ON AIR // Loading...</div>
-                <div id="radio-artist" class="text-[10px] text-slate-800/80 font-mono truncate">ねるるラジオ</div>
+                <div id="radio-artist" class="text-[10px] text-slate-800/80 font-mono truncate" data-i18n="radio.defaultArtist">ねるるラジオ</div>
             </div>
         </div>
 
@@ -60,9 +60,12 @@
                 <i class="fa-solid fa-handshake"></i>
                 <span>PARTNERS // WORKBENCH</span>
             </a>
-            <a href="/" class="text-xs font-mono text-slate-300 hover:text-[#fca73f] transition flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
+            <div class="flex items-center gap-2">
+                <button type="button" id="lang-toggle" class="text-xs font-mono text-slate-300 hover:text-[#fca73f] transition flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10" aria-label="Language / 言語">EN</button>
+                <a href="/" class="text-xs font-mono text-slate-300 hover:text-[#fca73f] transition flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-white/5 border border-white/10">
                 <svg class="w-3.5 h-3.5 fill-current"><use href="/icons/sprites.svg#home"></use></svg> MAIN SITE
             </a>
+            </div>
         </div>
     </header>
 
@@ -101,16 +104,17 @@
     <!-- Nginx SSI Include -->
     <script type="application/json" id="data-partners"><!--# include file="config.json" --></script>
 
+    <script src="/js/i18n.js?v=20261210-1" defer></script>
     <script src="/js/theme-water.js?v=20261202-1"></script>
 <script src="/js/telemetry.js?v=20261208-2"></script>
-<script src="/js/radio.js?v=20261202-1"></script>
-<script src="/js/script.js?v=20261205-1"></script>
+<script src="/js/radio.js?v=20261210-1"></script>
+<script src="/js/script.js?v=20261210-1"></script>
 
     <!-- エフェクト用 JS -->
-    <script src="/js/effects.js?v=20261116-1"></script>
+    <script src="/js/effects.js?v=20261210-1"></script>
     
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
+        function renderPartnersDetail() {
             try {
                 const el = document.getElementById('data-partners');
                 if (!el) return;
@@ -119,7 +123,7 @@
 
                 if (data.description) {
                     const descEl = document.getElementById('partner-section-desc');
-                    if (descEl) descEl.innerText = data.description;
+                    if (descEl) descEl.innerText = anLoc(data, 'description');
                 }
 
                 const grid = document.getElementById('partner-cards-grid');
@@ -129,21 +133,21 @@
                             <div class="space-y-4">
                                 <!-- ヘッダー部分（アバター + 名前 + ロール） -->
                                 <div class="flex items-start gap-4">
-                                    <img src="${p.avatar || '/heroImage/profile.webp'}" alt="${p.name}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#fca73f]/60 shadow-lg flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
+                                    <img src="${p.avatar || '/heroImage/profile.webp'}" alt="${anLoc(p, 'name')}" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border-2 border-[#fca73f]/60 shadow-lg flex-shrink-0 group-hover:scale-105 transition-transform duration-300">
                                     <div class="space-y-1 min-w-0 flex-grow">
                                         <div class="flex items-center justify-between gap-2">
-                                            <h2 class="text-xl font-bold font-mono text-white truncate">${p.name}</h2>
+                                            <h2 class="text-xl font-bold font-mono text-white truncate">${anLoc(p, 'name')}</h2>
                                             <span class="px-2 py-0.5 rounded-full bg-[#fca73f]/20 border border-[#fca73f]/40 text-[#fca73f] text-[9px] font-mono font-bold uppercase flex-shrink-0">
                                                 ${p.status || 'COLLABORATOR'}
                                             </span>
                                         </div>
-                                        <p class="text-xs font-mono text-[#fca73f] font-semibold">${p.role}</p>
+                                        <p class="text-xs font-mono text-[#fca73f] font-semibold">${anLoc(p, 'role')}</p>
                                     </div>
                                 </div>
 
                                 <!-- 説明文 -->
                                 <p class="text-slate-300 text-sm leading-relaxed font-sans border-t border-slate-800/80 pt-3">
-                                    ${p.bio}
+                                    ${anLoc(p, 'bio')}
                                 </p>
                             </div>
 
@@ -173,7 +177,10 @@
             } catch (e) {
                 console.error('[Partner Detail Parse Error]', e);
             }
-        });
+        }
+
+        document.addEventListener('DOMContentLoaded', renderPartnersDetail);
+        document.addEventListener('an-langchange', renderPartnersDetail);
     </script>
 </body>
 </html>
