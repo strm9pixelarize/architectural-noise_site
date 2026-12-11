@@ -7,6 +7,8 @@
     var DICT = {
         ja: {
             "radio.defaultArtist": "ねるるラジオ",
+            "radio.play": "ラジオを再生",
+            "radio.stop": "ラジオを停止",
             "fx.title": "エフェクト ON/OFF",
             "fx.titleOn": "エフェクト: ON（クリックでOFF）",
             "fx.titleOff": "エフェクト: OFF（クリックでON）",
@@ -198,6 +200,8 @@
         },
         en: {
             "radio.defaultArtist": "Neruru Radio",
+            "radio.play": "Play Radio",
+            "radio.stop": "Stop Radio",
             "fx.title": "Effects ON/OFF",
             "fx.titleOn": "Effects: ON (click to turn OFF)",
             "fx.titleOff": "Effects: OFF (click to turn ON)",

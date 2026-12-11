@@ -259,6 +259,9 @@
     var domReady = document.readyState !== 'loading';
     origDocAdd.call(document, 'DOMContentLoaded', function () { domReady = true; });
     var navToken = 0;
+    // 現在表示中のページ (hash を除く)。同一ページ内のアンカー移動と
+    // ページ遷移を popstate で見分けるために使う
+    var currentPageKey = location.pathname + location.search;
     function navigate(url, push, restoreScroll) {
         var token = ++navToken;
         // 離れるページのスクロール位置を現在の history state に保存
@@ -279,6 +282,8 @@
             deps.forEach(function (src) { chain = chain.then(function () { return loadScript(src); }); });
             return chain.then(function () {
                 if (token !== navToken) return;
+                var dest = new URL(url, location.href);
+                currentPageKey = dest.pathname + dest.search;
                 if (push) history.pushState({ anPjax: 1, scroll: 0 }, '', url);
                 return swapAndInit(doc, url).then(function () {
                     if (token !== navToken) return;
@@ -309,7 +314,12 @@
         try { u = new URL(a.href, location.href); } catch (err) { return; }
         if (!isPageUrl(u)) return;
         if (u.pathname === location.pathname && u.search === location.search) {
-            if (u.hash) return; // 同ページ内アンカーはブラウザに任せる
+            if (u.hash) {
+                // 戻るボタンでこの位置へ帰れるよう、現在位置を今の history entry に保存する。
+                // スクロール自体はブラウザのアンカー移動に任せる
+                history.replaceState({ anPjax: 1, scroll: window.scrollY }, '', location.href);
+                return;
+            }
             e.preventDefault();
             window.scrollTo({ top: 0, behavior: 'smooth' });
             return;
@@ -319,6 +329,19 @@
     });
 
     origWinAdd.call(window, 'popstate', function (e) {
+        // 同一ページ内のアンカー移動でも popstate は発火する (state は null)。
+        // その場合はページ差し替えをせず、アンカー先へスクロールするだけにする
+        if (location.pathname + location.search === currentPageKey) {
+            if (location.hash) {
+                var target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+                if (target) target.scrollIntoView();
+            } else if (e.state && typeof e.state.scroll === 'number') {
+                window.scrollTo(0, e.state.scroll);
+            } else {
+                window.scrollTo(0, 0);
+            }
+            return;
+        }
         var scroll = e.state && typeof e.state.scroll === 'number' ? e.state.scroll : 0;
         navigate(location.href, false, scroll);
     });

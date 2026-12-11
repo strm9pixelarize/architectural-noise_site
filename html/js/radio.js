@@ -1,29 +1,42 @@
 const RADIO_API_URL = 'https://cast.architectural-n.net/api/nowplaying/nerurus_room_rest';
 let isRadioPlaying = false;
 
+// 再生状態に合わせてアイコンと aria-label を同期する
+function updateRadioPlayButton() {
+    const playBtn = document.getElementById('radio-play-btn');
+    const playIcon = document.getElementById('radio-play-icon');
+
+    if (playIcon) {
+        playIcon.innerHTML = renderIcon(
+            isRadioPlaying ? 'radio-stop' : 'radio-play',
+            'w-5 h-5 fill-[#fca73f]'
+        );
+    }
+    if (playBtn) {
+        const key = isRadioPlaying ? 'radio.stop' : 'radio.play';
+        playBtn.setAttribute(
+            'aria-label',
+            typeof anTr === 'function' ? anTr(key) : (isRadioPlaying ? 'Stop Radio' : 'Play Radio')
+        );
+    }
+}
+
 // ラジオ再生 / 停止切り替え
 function toggleRadioPlay() {
     const audio = document.getElementById('radio-audio');
-    const playIcon = document.getElementById('radio-play-icon');
 
     if (!audio) return;
 
     if (isRadioPlaying) {
         audio.pause();
-        if (playIcon) {
-            // sprites.svg#play を参照
-            playIcon.innerHTML = renderIcon('radio-play', 'w-5 h-5 fill-[#fca73f]');
-        }
         isRadioPlaying = false;
+        updateRadioPlayButton();
         stopRadioPolling();
     } else {
         audio.load();
         audio.play().then(() => {
-            if (playIcon) {
-                // sprites.svg#pause を参照
-                playIcon.innerHTML = renderIcon('radio-stop', 'w-5 h-5 fill-[#fca73f]');
-            }
             isRadioPlaying = true;
+            updateRadioPlayButton();
             startRadioPolling();
         }).catch(err => {
             console.error('[Radio Playback Error]', err);
@@ -115,11 +128,13 @@ function stopRadioPolling() {
 document.addEventListener('DOMContentLoaded', () => {
     updateNowPlaying();
 
-    const playIcon = document.getElementById('radio-play-icon');
     const volumeIcon = document.getElementById('radio-volume-icon');
     const volumeInput = document.getElementById('radio-volume');
 
-    if (playIcon) playIcon.innerHTML = renderIcon('radio-play', 'w-5 h-5 fill-[#fca73f]');
+    updateRadioPlayButton();
     if (volumeIcon && volumeInput) changeRadioVolume(volumeInput.value);
 });
 
+
+// 言語切替時も現在の再生状態に合ったラベルへ更新する
+document.addEventListener('an-langchange', updateRadioPlayButton);
