@@ -70,9 +70,13 @@
         .ms-flow-arrow { color: #4ade80; font-family: "JetBrains Mono", monospace; text-align: center; font-size: 13px; line-height: 1.2; }
         .ms-flow-arrow small { display: block; color: #8fae97; font-size: 10px; }
         .ms-shot {
-            border: 1.5px dashed rgba(74, 222, 128, 0.4);
+            border: 1.5px solid rgba(74, 222, 128, 0.35);
             background: rgba(74, 222, 128, 0.04);
+            overflow: hidden;
+            margin: 0;
         }
+        .ms-shot img { display: block; width: 100%; height: auto; }
+        .ew-shot-caption { text-align: center; padding: 0.75rem; }
         .ms-log-row { display: flex; gap: 0.75rem; align-items: baseline; }
         .ms-log-tag { flex: none; width: 5.2rem; text-align: center; }
         .ms-table { width: 100%; border-collapse: collapse; font-family: "JetBrains Mono", monospace; font-size: 13px; }
@@ -393,23 +397,24 @@
             </div>
         </section>
 
-        <!-- ===== スクリーンショット (枠) ===== -->
+        <!-- ===== スクリーンショット (実機) ===== -->
         <section class="py-10 space-y-4">
             <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
                 <span class="text-[#4ade80]">▸</span>
                 <span>Screenshots</span>
             </h2>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <!-- SCREENSHOT 差し込み位置 1: 管理アプリのダッシュボード (デーモン状態 + CPU/メモリグラフ)。ファイルは /everywire/images/shot-dashboard.webp を想定し、優が VS Code から commit & push する (バイナリは push-files 不可のため)。差し込み時は下の .ms-shot ブロックを <img> に置き換える -->
-                <div class="ms-shot rounded-lg aspect-[9/16] flex items-center justify-center">
-                    <span class="font-mono text-xs text-[#4ade80]/70 tracking-widest ew-shot-label" data-i18n="ew.shot.dashboard">SCREENSHOT // DASHBOARD — 差し込み予定</span>
-                </div>
-                <!-- SCREENSHOT 差し込み位置 2: サービス詳細 (autostart トグル + ログ follow)。ファイルは /everywire/images/shot-detail.webp を想定。同上、優が VS Code から push 後に <img> へ置き換える -->
-                <div class="ms-shot rounded-lg aspect-[9/16] flex items-center justify-center">
-                    <span class="font-mono text-xs text-[#4ade80]/70 tracking-widest ew-shot-label" data-i18n="ew.shot.detail">SCREENSHOT // SERVICE DETAIL — 差し込み予定</span>
-                </div>
+                <!-- SCREENSHOT 1: 管理アプリのダッシュボード (実機撮影 2026-12-13) -->
+                <figure class="ms-shot rounded-lg">
+                    <img src="images/shot-dashboard.webp" alt="EveryWire 管理アプリのダッシュボード。デーモン接続状態、CPU/メモリのリソースグラフ、稼働中のサービス一覧が表示されている" width="720" height="1401" loading="lazy" decoding="async">
+                    <figcaption class="font-mono text-xs text-[#4ade80]/70 tracking-widest ew-shot-label ew-shot-caption" data-i18n="ew.shot.dashboard">SCREENSHOT // DASHBOARD — デーモン状態とリソースグラフ</figcaption>
+                </figure>
+                <!-- SCREENSHOT 2: サービス詳細 (実機撮影 2026-12-13) -->
+                <figure class="ms-shot rounded-lg">
+                    <img src="images/shot-detail.webp" alt="EveryWire 管理アプリのサービス詳細画面。mini-site の稼働状態、自動起動トグル、リソースグラフ、ログの自動追従トグルが表示されている" width="720" height="1401" loading="lazy" decoding="async">
+                    <figcaption class="font-mono text-xs text-[#4ade80]/70 tracking-widest ew-shot-label ew-shot-caption" data-i18n="ew.shot.detail">SCREENSHOT // SERVICE DETAIL — autostart 切替とログ follow</figcaption>
+                </figure>
             </div>
-            <p class="text-xs font-mono text-slate-500" data-i18n="ew.shot.note">実機スクリーンショットは後日差し込み予定。</p>
         </section>
 
         <!-- ===== 苦労話 (ジャーナル風) ===== -->
@@ -523,7 +528,7 @@
 
     <!-- Nginx SSI Include -->
 
-    <script src="/js/i18n.js?v=20261211-2" defer></script>
+    <script src="/js/i18n.js?v=20261213-1" defer></script>
     <script src="/js/theme-water.js?v=20261202-1"></script>
 <script src="/js/telemetry.js?v=20261211-1"></script>
 <script src="/js/radio.js?v=20261211-2"></script>
