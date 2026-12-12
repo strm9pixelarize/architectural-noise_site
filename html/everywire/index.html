@@ -76,7 +76,26 @@
             margin: 0;
         }
         .ms-shot img { display: block; width: 100%; height: auto; }
-        .ew-shot-caption { text-align: center; padding: 0.75rem; }
+        .ew-shot-caption { text-align: center; padding: 0.75rem; line-height: 1.6; }
+        /* Screenshots: スマホ幅のフレーム2枚を中央に横並び (Castation のマーキーとは別意匠) */
+        .ew-shots { display: flex; gap: 1.5rem; justify-content: center; align-items: flex-start; }
+        .ew-shots .ms-shot { flex: 0 1 320px; width: 100%; max-width: 320px; }
+        @media (max-width: 639px) {
+            /* 狭い画面では2枚縮小だと文字が読めないため、1枚ずつ送れる横スクロールにする */
+            .ew-shots {
+                justify-content: flex-start;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                -webkit-overflow-scrolling: touch;
+                padding-bottom: 0.75rem;
+                scrollbar-width: thin;
+                scrollbar-color: rgba(74, 222, 128, 0.45) transparent;
+            }
+            .ew-shots .ms-shot { flex: 0 0 min(78vw, 320px); scroll-snap-align: center; }
+            .ew-shots::-webkit-scrollbar { height: 6px; }
+            .ew-shots::-webkit-scrollbar-thumb { background: rgba(74, 222, 128, 0.45); border-radius: 3px; }
+            .ew-shots::-webkit-scrollbar-track { background: transparent; }
+        }
         .ms-log-row { display: flex; gap: 0.75rem; align-items: baseline; }
         .ms-log-tag { flex: none; width: 5.2rem; text-align: center; }
         .ms-table { width: 100%; border-collapse: collapse; font-family: "JetBrains Mono", monospace; font-size: 13px; }
@@ -403,7 +422,7 @@
                 <span class="text-[#4ade80]">▸</span>
                 <span>Screenshots</span>
             </h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="ew-shots">
                 <!-- SCREENSHOT 1: 管理アプリのダッシュボード (実機撮影 2026-12-13) -->
                 <figure class="ms-shot rounded-lg">
                     <img src="images/shot-dashboard.webp" alt="EveryWire 管理アプリのダッシュボード。デーモン接続状態、CPU/メモリのリソースグラフ、稼働中のサービス一覧が表示されている" width="720" height="1401" loading="lazy" decoding="async">
