@@ -225,6 +225,7 @@
                     <div class="ms-dim">----------------------------------------</div>
                     <div><span class="ms-out">daemon      </span> <span class="ms-ok">● running</span> <span class="ms-dim" data-i18n="ew.hero.daemonNote">(管理デーモン / localhost API)</span></div>
                     <div><span class="ms-out">nginx       </span> <span class="ms-ok">● running</span> <span class="ms-dim" data-i18n="ew.hero.nginxNote">(静的サイト + ファイル置き場)</span></div>
+                    <div><span class="ms-out">misskey     </span> <span class="ms-ok">● running</span> <span class="ms-dim" data-i18n="ew.hero.misskeyNote">(Misskey 2026.12.0 / mini-misskey)</span></div>
                     <div><span class="ms-out">cloudflared </span> <span class="ms-ok">● running</span> <span class="ms-dim">(named tunnel)</span></div>
                     <div><span class="ms-out">boot        </span> <span class="ms-ok">● armed  </span> <span class="ms-dim" data-i18n="ew.hero.bootNote">(Termux:Boot → 全自動で復旧)</span></div>
                     <div class="ms-dim">----------------------------------------</div>
@@ -307,6 +308,10 @@
                     <div>
                         <div><span class="ms-ok">●</span> <span class="ms-out font-bold">nginx.service</span> <span class="ms-dim" data-i18n="ew.svc.nginxTitle">— 静的サイト + ファイル置き場</span></div>
                         <div class="ms-dim pl-5" data-i18n-html="ew.svc.nginxDetail">Loaded: proot Ubuntu — Active: <span class="ms-ok">active (running)</span> — 127.0.0.1 にだけ bind</div>
+                    </div>
+                    <div>
+                        <div><span class="ms-ok">●</span> <span class="ms-out font-bold">misskey.service</span> <span class="ms-dim" data-i18n="ew.svc.misskeyTitle">— Misskey 2026.12.0 (分散SNS)</span></div>
+                        <div class="ms-dim pl-5" data-i18n-html="ew.svc.misskeyDetail">Loaded: 公式 arm64 イメージ rootfs を proot 実行 + PostgreSQL / Redis は Termux ネイティブ — Active: <span class="ms-ok">active (running)</span> — <a class="text-[#4ade80] underline" href="https://mini-misskey.architectural-n.net" target="_blank" rel="noopener">mini-misskey.architectural-n.net</a> で公開中</div>
                     </div>
                     <div>
                         <div><span class="ms-ok">●</span> <span class="ms-out font-bold">cloudflared.service</span> <span class="ms-dim">— Cloudflare Tunnel</span></div>
@@ -413,6 +418,21 @@
                     <h3 class="font-mono font-bold text-white" data-i18n="ew.feat.tunnelTitle">Tunnel 登録とアップデート</h3>
                     <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="ew.feat.tunnelDesc">Cloudflare Tunnel のトークンをアプリの設定画面から登録すると named tunnel に切替。デーモンの更新は update.sh 一発で、既存のサービス定義は保持される。</p>
                 </div>
+                <div class="ms-panel rounded-lg p-6 space-y-2">
+                    <div class="font-mono text-xs text-[#4ade80]">$ backup export / restore</div>
+                    <h3 class="font-mono font-bold text-white" data-i18n="ew.feat.backupTitle">バックアップ / リストア</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="ew.feat.backupDesc">サービス定義とサイト内容を tar.gz で書き出し、アプリから復元できる。失敗時は自動で元に戻すロールバック付き (Phase 3)。</p>
+                </div>
+                <div class="ms-panel rounded-lg p-6 space-y-2">
+                    <div class="font-mono text-xs text-[#4ade80]">$ service add — wizard / yaml</div>
+                    <h3 class="font-mono font-bold text-white" data-i18n="ew.feat.wizardTitle">サービス追加ウィザード</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="ew.feat.wizardDesc">テンプレート初期値＋全項目編集可のフォーム、または定義 YAML の貼り付けでサービスを追加。既存定義の表示とコピーにも対応 (Phase 3)。</p>
+                </div>
+                <div class="ms-panel rounded-lg p-6 space-y-2">
+                    <div class="font-mono text-xs text-[#4ade80]">$ bash scripts/misskey-install.sh</div>
+                    <h3 class="font-mono font-bold text-white" data-i18n="ew.feat.misskeyTitle">Misskey 簡単インストール</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="ew.feat.misskeyDesc">ホスト名を入力するだけで、DB 構築からイメージ展開、サービス3件の登録と起動まで一括で進む。スマホで分散SNSサーバーが建つ。</p>
+                </div>
             </div>
         </section>
 
@@ -479,6 +499,41 @@
                     <div class="space-y-1.5">
                         <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-out" data-i18n="ew.log.rebootTitle">再起動テスト: 無人復旧を確認 (2026-12-08)</span></div>
                         <p class="text-slate-400 pl-5" data-i18n="ew.log.rebootBody">初回は Termux:Boot が発火せず失敗。Boot アプリを一度開く + 電池の最適化を外す仕込みと、boot スクリプトへの実行ログ追加を経て再テストし、~/mini-boot.log に exit=0 が残る形で合格した。</p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="ms-log-row"><span class="ms-log-tag ms-fail">[FAILED]</span><span class="ms-out" data-i18n="ew.log.ldTitle">Misskey が execve ENOENT で起動しない</span></div>
+                        <p class="text-slate-400 pl-5" data-i18n-html="ew.log.ldBody">公式イメージの rootfs は揃っているのに、proot がゲストのバイナリを実行できない。犯人は Termux の termux-exec が仕込む <span class="ms-out">LD_PRELOAD</span> で、proot 実行前に外すのが必須作法になった。</p>
+                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-dim" data-i18n="ew.log.ldOk">unset LD_PRELOAD — マイグレーション完走</span></div>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="ms-log-row"><span class="ms-log-tag ms-ok">[  OK  ]</span><span class="ms-out" data-i18n="ew.log.misskeyTitle">Misskey 2026.12.0 公開 (2026-12-14)</span></div>
+                        <p class="text-slate-400 pl-5" data-i18n-html="ew.log.misskeyBody">公式 arm64 イメージの rootfs を抽出して proot 実行し、PostgreSQL / Redis は Termux ネイティブに置く構成で、RAM 4GB の PH-1 上に分散SNSサーバーが建った。公開先は <a class="text-[#4ade80] underline" href="https://mini-misskey.architectural-n.net" target="_blank" rel="noopener">mini-misskey.architectural-n.net</a>。構築手順は簡単インストールスクリプトにまとめた。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Phase 3 と次の挑戦 ===== -->
+        <section class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+                <span class="text-[#4ade80]">▸</span>
+                <span>Phase 3 / What&apos;s Next</span>
+            </h2>
+            <div class="ms-panel rounded-lg overflow-hidden">
+                <div class="ms-term-bar">
+                    <span class="ms-dot" style="background:#f87171"></span>
+                    <span class="ms-dot" style="background:#fbbf24"></span>
+                    <span class="ms-dot" style="background:#4ade80"></span>
+                    <span class="ml-2" data-i18n="ew.next.bar">$ roadmap — Phase 3 の進捗と次の挑戦</span>
+                </div>
+                <div class="p-6 font-mono text-[13px] leading-relaxed space-y-4">
+                    <div>
+                        <div><span class="ms-ok">●</span> <span class="ms-out font-bold">Phase 3</span> <span class="ms-dim" data-i18n="ew.next.phase3Title">— 拡張フェーズ、進行中</span></div>
+                        <div class="ms-dim pl-5" data-i18n="ew.next.phase3Body">バックアップ / リストアとサービス追加ウィザード (YAML 貼り付け対応) が完了。残るは複数端末対応で、2台目のスマホサーバーを同じアプリから切り替えて操作できるようにする。</div>
+                    </div>
+                    <div>
+                        <div><span class="ms-dim">○</span> <span class="ms-out font-bold">AzuraCast on EveryWire</span> <span class="ms-dim" data-i18n="ew.next.azuraTitle">— 次の挑戦 (準備中)</span></div>
+                        <div class="ms-dim pl-5" data-i18n="ew.next.azuraBody">Misskey が建ったなら、次はラジオ局そのものをスマホに。AzuraCast を EveryWire 上で動かす実験を準備中。まだ稼働はしていない。</div>
                     </div>
                 </div>
             </div>
@@ -547,7 +602,7 @@
 
     <!-- Nginx SSI Include -->
 
-    <script src="/js/i18n.js?v=20261213-1" defer></script>
+    <script src="/js/i18n.js?v=20261214-1" defer></script>
     <script src="/js/theme-water.js?v=20261202-1"></script>
 <script src="/js/telemetry.js?v=20261211-1"></script>
 <script src="/js/radio.js?v=20261211-2"></script>
