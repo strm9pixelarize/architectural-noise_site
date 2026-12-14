@@ -158,6 +158,23 @@
             background: #000;
         }
         .cast-movie { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+        .cast-movie-logo { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+        /* 全画面イントロ: 終わったら左上→右下へスライドして消える */
+        .cast-intro {
+            position: fixed; inset: 0; z-index: 9999; background: #000;
+            transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+            will-change: transform;
+        }
+        .cast-intro video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+        .cast-intro.is-leaving { transform: translate(100vw, 100vh); }
+        .cast-intro-skip {
+            position: absolute; top: 1rem; right: 1rem;
+            width: 2.5rem; height: 2.5rem; border-radius: 9999px;
+            background: rgba(2, 6, 23, 0.72); border: 1px solid rgba(252, 167, 63, 0.55);
+            color: #fca73f; font-size: 1.1rem; line-height: 1; cursor: pointer;
+            backdrop-filter: blur(6px);
+        }
+        body.cast-intro-lock { overflow: hidden; }
         .cast-movie-sound {
             position: absolute; left: 0.75rem; bottom: 0.75rem;
             display: inline-flex; align-items: center; gap: 0.45rem;
@@ -255,10 +272,10 @@
             </div>
 
             <div class="cast-movie-frame relative max-w-4xl mx-auto rounded-3xl overflow-hidden">
-                <video id="cast-movie" class="cast-movie" src="/castation/images/brand-movie.mp4" poster="/castation/images/brand-poster.webp" autoplay muted loop playsinline preload="metadata" data-i18n-aria="cast.movie.aria" aria-label="#Castation* ブランドムービー"></video>
+                <img id="cast-movie-logo" class="cast-movie-logo" src="/castation/images/brand-poster.webp" alt="#Castation*">
                 <button type="button" id="cast-movie-sound" class="cast-movie-sound">
                     <svg class="w-3.5 h-3.5 fill-current"><use href="/icons/sprites.svg#volume-high"></use></svg>
-                    <span id="cast-movie-sound-label">音声付きで再生</span>
+                    <span data-i18n="cast.movie.soundOn">音声付きで再生</span>
                 </button>
             </div>
 
@@ -674,58 +691,65 @@
     <!-- エフェクト用 JS -->
     <script src="/js/effects.js?v=20261211-1"></script>
 
-    <!-- ブランドムービー制御 (音声切替とラジオとの排他) -->
+    <!-- ブランドムービー: 全画面イントロ (終わったら左上→右下へスライドして消える) -->
+    <div id="cast-intro" class="cast-intro" hidden>
+        <video id="cast-movie" src="/castation/images/brand-movie.mp4" poster="/castation/images/brand-poster.webp" muted playsinline preload="auto" data-i18n-aria="cast.movie.aria" aria-label="#Castation* ブランドムービー"></video>
+        <button type="button" id="cast-intro-skip" class="cast-intro-skip" aria-label="Skip">&times;</button>
+    </div>
     <script>
     (function () {
+        var intro = document.getElementById('cast-intro');
         var video = document.getElementById('cast-movie');
+        var skip = document.getElementById('cast-intro-skip');
         var btn = document.getElementById('cast-movie-sound');
-        var label = document.getElementById('cast-movie-sound-label');
-        if (!video || !btn || !label) return;
-        video.muted = true; // 属性だけでなくプロパティも確実にミュート初期化 (自動再生ポリシー対策)
-        function tr(key, fallback) {
-            return typeof window.anTr === 'function' ? window.anTr(key) : fallback;
+        if (!intro || !video || !btn) return;
+        var leaving = false;
+        function leave() {
+            if (leaving) return;
+            leaving = true;
+            try { sessionStorage.setItem('cast-intro-seen', '1'); } catch (e) {}
+            intro.classList.add('is-leaving');
+            setTimeout(function () {
+                intro.hidden = true;
+                intro.classList.remove('is-leaving');
+                document.body.classList.remove('cast-intro-lock');
+                video.pause();
+                leaving = false;
+            }, 950);
         }
-        function renderLabel() {
-            label.textContent = video.muted
-                ? tr('cast.movie.soundOn', '音声付きで再生')
-                : tr('cast.movie.soundOff', 'ミュートに戻す');
+        function playIntro(withSound) {
+            intro.hidden = false;
+            document.body.classList.add('cast-intro-lock');
+            video.muted = !withSound;
+            video.controls = false;
+            video.currentTime = 0;
+            var p = video.play();
+            if (p && p.catch) p.catch(function () { leave(); });
         }
-        // 動きを減らす設定では自動再生せずポスター表示のまま
-        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            video.removeAttribute('autoplay');
-            video.pause();
-        }
-        btn.addEventListener('click', function () {
-            if (video.muted) {
-                // ラジオ再生中なら止めてから音声付き再生 (二重再生防止)
-                if (typeof isRadioPlaying !== 'undefined' && isRadioPlaying &&
-                    typeof window.toggleRadioPlay === 'function') {
-                    window.toggleRadioPlay();
-                }
-                video.muted = false;
-                video.controls = true;
-                video.currentTime = 0;
-                var p = video.play();
-                if (p && p.catch) p.catch(function () { /* 再生不可時は静かに */ });
-            } else {
-                video.muted = true;
-                video.controls = false;
-            }
-            renderLabel();
+        video.addEventListener('ended', leave);
+        if (skip) skip.addEventListener('click', leave);
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !intro.hidden) leave();
         });
-        // ムービー音声再生中にラジオを始めたらムービーをミュートに戻す
-        document.addEventListener('click', function (e) {
-            if (video.muted) return;
-            var el = e.target && e.target.closest ? e.target.closest('[onclick]') : null;
-            if (el && (el.getAttribute('onclick') || '').indexOf('toggleRadioPlay') !== -1) {
-                video.muted = true;
-                video.controls = false;
-                renderLabel();
+        // ヒーローのボタン: 音声付きで全画面再生 (ラジオ再生中なら止める)
+        btn.addEventListener('click', function () {
+            if (typeof isRadioPlaying !== 'undefined' && isRadioPlaying &&
+                typeof window.toggleRadioPlay === 'function') {
+                window.toggleRadioPlay();
             }
+            playIntro(true);
+        });
+        // ムービー音声再生中にラジオを始めたらムービーを閉じる
+        document.addEventListener('click', function (e) {
+            if (intro.hidden || video.muted) return;
+            var el = e.target && e.target.closest ? e.target.closest('[onclick]') : null;
+            if (el && (el.getAttribute('onclick') || '').indexOf('toggleRadioPlay') !== -1) leave();
         }, true);
-        document.addEventListener('an-langchange', renderLabel);
-        document.addEventListener('DOMContentLoaded', renderLabel);
-        renderLabel();
+        // 初回表示だけ無音で自動再生 (セッション内1回、動きを減らす設定では出さない)
+        var seen = false;
+        try { seen = sessionStorage.getItem('cast-intro-seen') === '1'; } catch (e) {}
+        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!seen && !reduce) playIntro(false);
     })();
     </script>
 
