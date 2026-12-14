@@ -167,7 +167,7 @@
         .cast-intro video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
         .cast-intro.is-fading {
             opacity: 0; transform: scale(1.08); pointer-events: none;
-            transition: opacity 3s ease, transform 3s ease;
+            transition: opacity 4.5s ease, transform 4.5s ease;
         }
         .cast-intro.is-leaving {
             opacity: 0; transform: scale(1.04); pointer-events: none;
@@ -697,7 +697,7 @@
     <!-- エフェクト用 JS -->
     <script src="/js/effects.js?v=20261211-1"></script>
 
-    <!-- ブランドムービー: 全画面イントロ (終わる3秒前から手前にフェードアウト) -->
+    <!-- ブランドムービー: 全画面イントロ (終わる4.5秒前から手前にフェードアウト) -->
     <div id="cast-intro" class="cast-intro" hidden>
         <video id="cast-movie" src="/castation/images/brand-movie.mp4" poster="/castation/images/brand-poster.webp" muted playsinline preload="auto" data-i18n-aria="cast.movie.aria" aria-label="#Castation* ブランドムービー"></video>
         <button type="button" id="cast-intro-skip" class="cast-intro-skip" aria-label="Skip">&times;</button>
@@ -726,14 +726,14 @@
             intro.classList.add('is-leaving');
             finish(550);
         }
-        // 終わる3秒前から手前に寄りながらゆっくりフェードアウト
+        // 終わる4.5秒前から手前に寄りながらゆっくりフェードアウト
         video.addEventListener('timeupdate', function () {
             if (leaving || intro.hidden || !video.duration) return;
-            if (video.duration - video.currentTime <= 3) {
+            if (video.duration - video.currentTime <= 4.5) {
                 leaving = true;
                 try { sessionStorage.setItem('cast-intro-seen', '1'); } catch (e) {}
                 intro.classList.add('is-fading');
-                finish(3050);
+                finish(4550);
             }
         });
         function playIntro(withSound) {
