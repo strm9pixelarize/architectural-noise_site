@@ -1,8 +1,1052 @@
 {
- "generated_at": "2026-12-05 11:57 JST",
+ "generated_at": "2026-12-15 00:50 JST",
  "repo": "strm9pixelarize/castation",
- "total": 270,
+ "total": 444,
  "commits": [
+  {
+   "sha": "b0ce655",
+   "date": "2026-12-14",
+   "time": "23:48",
+   "message": "#Castation* 1.0.0-release"
+  },
+  {
+   "sha": "1f70b2f",
+   "date": "2026-12-14",
+   "time": "23:09",
+   "message": "Device music by folder: folder cards with path and count, folder detail queues whole folder, cross-folder search"
+  },
+  {
+   "sha": "ba7d543",
+   "date": "2026-12-14",
+   "time": "22:55",
+   "message": "Delta review fixes: swipe travel follows rotation, compressor off-fade + peak-power wording, compression restore guard"
+  },
+  {
+   "sha": "d670490",
+   "date": "2026-12-14",
+   "time": "22:38",
+   "message": "Add dynamic range checks to release checklist"
+  },
+  {
+   "sha": "e4298b4",
+   "date": "2026-12-14",
+   "time": "22:37",
+   "message": "Document playback compressor for Muse"
+  },
+  {
+   "sha": "ae26b49",
+   "date": "2026-12-14",
+   "time": "22:37",
+   "message": "Expose live compression controls in Easy and Expert modes"
+  },
+  {
+   "sha": "043f17d",
+   "date": "2026-12-14",
+   "time": "22:37",
+   "message": "Check compressor range, stereo balance, silence and bypass"
+  },
+  {
+   "sha": "5c3fe4d",
+   "date": "2026-12-14",
+   "time": "22:37",
+   "message": "Localize playback compressor settings"
+  },
+  {
+   "sha": "d2b9991",
+   "date": "2026-12-14",
+   "time": "22:37",
+   "message": "Link playback compressor before the peak limiter for both PCM paths"
+  },
+  {
+   "sha": "45ce2ae",
+   "date": "2026-12-14",
+   "time": "22:37",
+   "message": "Restore compression before playback starts"
+  },
+  {
+   "sha": "e6c8594",
+   "date": "2026-12-14",
+   "time": "22:37",
+   "message": "Persist independent playback compression level"
+  },
+  {
+   "sha": "7cd659c",
+   "date": "2026-12-14",
+   "time": "22:36",
+   "message": "Add linked RMS dynamics processor with smooth bypass"
+  },
+  {
+   "sha": "db817ff",
+   "date": "2026-12-14",
+   "time": "22:28",
+   "message": "Add overlay overscroll regression checks"
+  },
+  {
+   "sha": "31dd148",
+   "date": "2026-12-14",
+   "time": "22:28",
+   "message": "Document player gesture ownership for Muse"
+  },
+  {
+   "sha": "b758a99",
+   "date": "2026-12-14",
+   "time": "22:28",
+   "message": "Scope swipe-to-collapse to player pages so EQ and speed overscroll cannot dismiss the player"
+  },
+  {
+   "sha": "a44aa9e",
+   "date": "2026-12-14",
+   "time": "21:46",
+   "message": "Extend the landscape tab rail color through its outer safe inset without moving controls"
+  },
+  {
+   "sha": "eded94e",
+   "date": "2026-12-14",
+   "time": "21:42",
+   "message": "Check rail alignment on both camera orientations"
+  },
+  {
+   "sha": "76fba40",
+   "date": "2026-12-14",
+   "time": "21:41",
+   "message": "Document per-edge landscape spacing for Muse"
+  },
+  {
+   "sha": "990df51",
+   "date": "2026-12-14",
+   "time": "21:41",
+   "message": "Align mini and fullscreen players with physical left and right insets"
+  },
+  {
+   "sha": "c615794",
+   "date": "2026-12-14",
+   "time": "21:41",
+   "message": "Apply cutout and navigation insets only to the occupied side of the landscape row"
+  },
+  {
+   "sha": "7e5d24b",
+   "date": "2026-12-14",
+   "time": "21:32",
+   "message": "Declare applyEnrichedBatch before its local caller in FolderSourceDetail"
+  },
+  {
+   "sha": "7174f67",
+   "date": "2026-12-14",
+   "time": "21:20",
+   "message": "Restore landscape rotation regression checks"
+  },
+  {
+   "sha": "5beaa0a",
+   "date": "2026-12-14",
+   "time": "21:20",
+   "message": "Record review integration fix for Muse"
+  },
+  {
+   "sha": "c5adf8c",
+   "date": "2026-12-14",
+   "time": "21:19",
+   "message": "Apply only vertical cutout insets inside AmbientDrift"
+  },
+  {
+   "sha": "cebbc2e",
+   "date": "2026-12-14",
+   "time": "21:19",
+   "message": "Restore shared landscape inset calculation while keeping lifecycle updates"
+  },
+  {
+   "sha": "7e6a894",
+   "date": "2026-12-14",
+   "time": "21:14",
+   "message": "Review fixes 2/2 (high+medium): recomposition scoping (broadcast deck, EQ overlay, Ambient, app root), background polling gates, favorites/history caps, release doc + signing warning"
+  },
+  {
+   "sha": "cd2806e",
+   "date": "2026-12-14",
+   "time": "21:13",
+   "message": "Review fixes 1/2 (high+medium): AppStrings fill split, Cast HLS contentType + loadQueue failure, EQ passthrough/flat fast path, polling refcount + lifecycle gating, download hardening"
+  },
+  {
+   "sha": "99a30ac",
+   "date": "2026-12-14",
+   "time": "20:59",
+   "message": "Add landscape rotation regression checks"
+  },
+  {
+   "sha": "9258db4",
+   "date": "2026-12-14",
+   "time": "20:59",
+   "message": "Record landscape inset ownership for Muse"
+  },
+  {
+   "sha": "0c1165e",
+   "date": "2026-12-14",
+   "time": "20:58",
+   "message": "Avoid applying the camera inset twice inside the fullscreen player"
+  },
+  {
+   "sha": "d711bef",
+   "date": "2026-12-14",
+   "time": "20:58",
+   "message": "Anchor the mini and expanded player to the same frame as the main rail"
+  },
+  {
+   "sha": "cafd570",
+   "date": "2026-12-14",
+   "time": "20:58",
+   "message": "Place landscape tabs and main rail in one rotation-stable safe area"
+  },
+  {
+   "sha": "b818ee1",
+   "date": "2026-12-14",
+   "time": "20:46",
+   "message": "Add device regression checks for Ambient and back navigation"
+  },
+  {
+   "sha": "dfb31a3",
+   "date": "2026-12-14",
+   "time": "20:46",
+   "message": "Document Ambient and predictive back behavior for Muse"
+  },
+  {
+   "sha": "a6c5ea6",
+   "date": "2026-12-14",
+   "time": "20:46",
+   "message": "Keep live stations visible when both song fields are missing"
+  },
+  {
+   "sha": "dfde32a",
+   "date": "2026-12-14",
+   "time": "20:46",
+   "message": "Avoid reverse scale during predictive overlay dismissal"
+  },
+  {
+   "sha": "fd0bc46",
+   "date": "2026-12-14",
+   "time": "20:45",
+   "message": "Avoid reverse scale during predictive overlay dismissal"
+  },
+  {
+   "sha": "aa7b6de",
+   "date": "2026-12-14",
+   "time": "20:45",
+   "message": "Avoid reverse scale during predictive overlay dismissal"
+  },
+  {
+   "sha": "2dbfba2",
+   "date": "2026-12-14",
+   "time": "20:45",
+   "message": "Polish Ambient with scoped immersive bars, soft artwork, clock drift and centered spectrum"
+  },
+  {
+   "sha": "b390ac2",
+   "date": "2026-12-14",
+   "time": "20:45",
+   "message": "Keep predictive preview stable through overlay exit fades"
+  },
+  {
+   "sha": "5cc45b7",
+   "date": "2026-12-14",
+   "time": "20:45",
+   "message": "Use clean radio metadata in FullscreenPlayer"
+  },
+  {
+   "sha": "c8113b5",
+   "date": "2026-12-14",
+   "time": "20:44",
+   "message": "Use clean radio metadata in ExploreScreen"
+  },
+  {
+   "sha": "047cc86",
+   "date": "2026-12-14",
+   "time": "20:44",
+   "message": "Use clean radio metadata in RadioScreen"
+  },
+  {
+   "sha": "40002c1",
+   "date": "2026-12-14",
+   "time": "20:44",
+   "message": "Use clean radio metadata in RadioDetail"
+  },
+  {
+   "sha": "355cd91",
+   "date": "2026-12-14",
+   "time": "20:44",
+   "message": "Use clean radio metadata in PlaybackService"
+  },
+  {
+   "sha": "dee5edd",
+   "date": "2026-12-14",
+   "time": "20:44",
+   "message": "Format only populated AzuraCast song fields"
+  },
+  {
+   "sha": "6ae2162",
+   "date": "2026-12-14",
+   "time": "20:31",
+   "message": "Expand release notes and device checklist for all seven additions"
+  },
+  {
+   "sha": "ecf9078",
+   "date": "2026-12-14",
+   "time": "20:31",
+   "message": "Hand off seven listening features, persistence and test boundaries to Muse"
+  },
+  {
+   "sha": "863fdc7",
+   "date": "2026-12-14",
+   "time": "20:31",
+   "message": "Show active mix and tone strength in a scrolling player label"
+  },
+  {
+   "sha": "7d20eeb",
+   "date": "2026-12-14",
+   "time": "20:30",
+   "message": "Expose current sound, share, spectrum and Ambient mode in the player header"
+  },
+  {
+   "sha": "e3bf700",
+   "date": "2026-12-14",
+   "time": "20:30",
+   "message": "Add tap-to-exit Ambient mode with artwork, local clock and live spectrum"
+  },
+  {
+   "sha": "22daff7",
+   "date": "2026-12-14",
+   "time": "20:29",
+   "message": "Exercise FFT frequency ordering, silence and buffer integrity"
+  },
+  {
+   "sha": "123c0f1",
+   "date": "2026-12-14",
+   "time": "20:29",
+   "message": "Analyze final PCM without changing the audio buffer or requesting a microphone"
+  },
+  {
+   "sha": "316b2b3",
+   "date": "2026-12-14",
+   "time": "20:29",
+   "message": "Measure 24 bands of local PCM on demand with a windowed FFT"
+  },
+  {
+   "sha": "b63b5e8",
+   "date": "2026-12-14",
+   "time": "20:28",
+   "message": "Offer the same sleep timer on radio and library tracks with fade feedback"
+  },
+  {
+   "sha": "cfc2814",
+   "date": "2026-12-14",
+   "time": "20:28",
+   "message": "Place listening history on the Library home screen"
+  },
+  {
+   "sha": "dce22b8",
+   "date": "2026-12-14",
+   "time": "20:28",
+   "message": "Add history controls, local time display, sound status and title-only Android sharing"
+  },
+  {
+   "sha": "a86ef6e",
+   "date": "2026-12-14",
+   "time": "20:27",
+   "message": "Fade the local player for 15 seconds, restore volume and count active listening"
+  },
+  {
+   "sha": "6eed6cd",
+   "date": "2026-12-14",
+   "time": "20:27",
+   "message": "Track actual local listening time and the last 100 titles with opt-out and clear"
+  },
+  {
+   "sha": "fb481c2",
+   "date": "2026-12-14",
+   "time": "20:27",
+   "message": "Provide explicit receiver pause at sleep deadline"
+  },
+  {
+   "sha": "eba88ae",
+   "date": "2026-12-14",
+   "time": "20:26",
+   "message": "Shuffle named sounds without immediate repeats and keep a one-step restore"
+  },
+  {
+   "sha": "1158db8",
+   "date": "2026-12-14",
+   "time": "20:26",
+   "message": "Localize listening history, shuffle, sharing, sleep fade and ambient controls"
+  },
+  {
+   "sha": "35e0e31",
+   "date": "2026-12-14",
+   "time": "20:23",
+   "message": "Record 1.0.0 candidate status and starter sound choices for Muse"
+  },
+  {
+   "sha": "9ae3d6f",
+   "date": "2026-12-14",
+   "time": "20:23",
+   "message": "Add 1.0.0 release notes and signed APK checklist"
+  },
+  {
+   "sha": "d5b8461",
+   "date": "2026-12-14",
+   "time": "20:23",
+   "message": "Keep a repeatable 96-case JVM check for the radio effects"
+  },
+  {
+   "sha": "d3dea29",
+   "date": "2026-12-14",
+   "time": "20:22",
+   "message": "Offer three optional starter sounds inspired by Vocal × AM radio"
+  },
+  {
+   "sha": "1b86976",
+   "date": "2026-12-14",
+   "time": "20:22",
+   "message": "Name three starter sounds in Japanese and English"
+  },
+  {
+   "sha": "496503f",
+   "date": "2026-12-14",
+   "time": "20:22",
+   "message": "Remove stale internal version fallback from About"
+  },
+  {
+   "sha": "03ba4df",
+   "date": "2026-12-14",
+   "time": "20:21",
+   "message": "Prepare 1.0.0-release (7), distinguish debug builds and allow unsigned release checks"
+  },
+  {
+   "sha": "8f0aeff",
+   "date": "2026-12-14",
+   "time": "19:51",
+   "message": "Document My sounds behavior, import schema and device checks for Muse"
+  },
+  {
+   "sha": "f84d01c",
+   "date": "2026-12-14",
+   "time": "19:50",
+   "message": "Expose My sounds in both listening modes and reset stale auditions on recall"
+  },
+  {
+   "sha": "08383e6",
+   "date": "2026-12-14",
+   "time": "19:50",
+   "message": "Add named sound shortcuts, confirmed replacement and JSON import/export"
+  },
+  {
+   "sha": "a8127f4",
+   "date": "2026-12-14",
+   "time": "19:49",
+   "message": "Localize My sounds, file actions and overwrite confirmations"
+  },
+  {
+   "sha": "0e1e2bc",
+   "date": "2026-12-14",
+   "time": "19:49",
+   "message": "Add versioned, range-checked JSON for named sound profiles"
+  },
+  {
+   "sha": "08845b4",
+   "date": "2026-12-14",
+   "time": "19:49",
+   "message": "Recall EQ, listening mode, preamp and radio color together"
+  },
+  {
+   "sha": "1e1c072",
+   "date": "2026-12-14",
+   "time": "19:48",
+   "message": "Add a whole listening settings snapshot and atomic preference restore"
+  },
+  {
+   "sha": "0bc86b4",
+   "date": "2026-12-14",
+   "time": "19:33",
+   "message": "Record radio sound design, DSP checks and remaining Android device tests"
+  },
+  {
+   "sha": "cac18c4",
+   "date": "2026-12-14",
+   "time": "19:33",
+   "message": "Add a theme-aware radio tuning sheet with reversible sound previews in both EQ modes"
+  },
+  {
+   "sha": "7eca173",
+   "date": "2026-12-14",
+   "time": "19:33",
+   "message": "Describe each sound in plain Japanese and English"
+  },
+  {
+   "sha": "7a5219e",
+   "date": "2026-12-14",
+   "time": "19:32",
+   "message": "Support reversible previews and explicit saves for radio sound"
+  },
+  {
+   "sha": "cc2160c",
+   "date": "2026-12-14",
+   "time": "19:32",
+   "message": "Process listening effects for PCM16 and float, including when EQ is disabled"
+  },
+  {
+   "sha": "f352163",
+   "date": "2026-12-14",
+   "time": "19:32",
+   "message": "Store radio color separately from manual EQ and listening tones"
+  },
+  {
+   "sha": "3a1f505",
+   "date": "2026-12-14",
+   "time": "19:31",
+   "message": "Add seven smoothly blended, allocation-free local radio and tape effects"
+  },
+  {
+   "sha": "f67c277",
+   "date": "2026-12-14",
+   "time": "19:24",
+   "message": "Document manual preamp behavior, limits and listening checks"
+  },
+  {
+   "sha": "9dacf9a",
+   "date": "2026-12-14",
+   "time": "19:24",
+   "message": "Expose a labeled preamp slider and unity reset above expert presets"
+  },
+  {
+   "sha": "f2fbdec",
+   "date": "2026-12-14",
+   "time": "19:24",
+   "message": "Label preamp and peak protection in Japanese and English"
+  },
+  {
+   "sha": "edb3687",
+   "date": "2026-12-14",
+   "time": "19:24",
+   "message": "Apply preamp only for manual EQ and preserve it across preset changes"
+  },
+  {
+   "sha": "c0a4286",
+   "date": "2026-12-14",
+   "time": "19:24",
+   "message": "Persist a separate manual preamp with a unity default"
+  },
+  {
+   "sha": "71c909a",
+   "date": "2026-12-14",
+   "time": "19:24",
+   "message": "Ramp pre-EQ gain and limit boosted peaks across channels in both PCM formats"
+  },
+  {
+   "sha": "e7eae40",
+   "date": "2026-12-14",
+   "time": "19:00",
+   "message": "Document listening modes, preview and persistence behavior for Muse"
+  },
+  {
+   "sha": "54adc4c",
+   "date": "2026-12-14",
+   "time": "19:00",
+   "message": "Expose listening controls on live radio in portrait and landscape"
+  },
+  {
+   "sha": "fef1df8",
+   "date": "2026-12-14",
+   "time": "19:00",
+   "message": "Offer easy tone auditions, original comparison and a remembered Expert mode"
+  },
+  {
+   "sha": "ce27e1f",
+   "date": "2026-12-14",
+   "time": "18:59",
+   "message": "Describe listening choices in everyday Japanese and English"
+  },
+  {
+   "sha": "21ba206",
+   "date": "2026-12-14",
+   "time": "18:58",
+   "message": "Preview listening tones without persisting edits and restore the saved mode on exit"
+  },
+  {
+   "sha": "355527d",
+   "date": "2026-12-14",
+   "time": "18:58",
+   "message": "Keep simple listening tones separate from existing manual EQ bands"
+  },
+  {
+   "sha": "540e238",
+   "date": "2026-12-14",
+   "time": "16:38",
+   "message": "Document Cast sheet scope, native fallback and receiver checks"
+  },
+  {
+   "sha": "8f2251a",
+   "date": "2026-12-14",
+   "time": "16:38",
+   "message": "Present Cast routes in a draggable sheet and retain the native connected controller"
+  },
+  {
+   "sha": "b46083c",
+   "date": "2026-12-14",
+   "time": "16:37",
+   "message": "Localize Cast chooser, discovery and fallback controls"
+  },
+  {
+   "sha": "7101ce7",
+   "date": "2026-12-14",
+   "time": "16:09",
+   "message": "Document predictive back scope, retained radio pages and device checks"
+  },
+  {
+   "sha": "80b5846",
+   "date": "2026-12-14",
+   "time": "16:08",
+   "message": "Keep radio destinations mounted and finish predictive back from the released position"
+  },
+  {
+   "sha": "04feb67",
+   "date": "2026-12-14",
+   "time": "16:08",
+   "message": "Preview leaving the connection editor without dismissing the deck"
+  },
+  {
+   "sha": "c9c40aa",
+   "date": "2026-12-14",
+   "time": "16:08",
+   "message": "Follow the system back gesture in SubsonicDetail"
+  },
+  {
+   "sha": "34ee28c",
+   "date": "2026-12-14",
+   "time": "16:08",
+   "message": "Follow the system back gesture in FolderDetail"
+  },
+  {
+   "sha": "51e0e74",
+   "date": "2026-12-14",
+   "time": "16:08",
+   "message": "Follow the system back gesture in PlayerNowPlaying"
+  },
+  {
+   "sha": "ec141c4",
+   "date": "2026-12-14",
+   "time": "16:07",
+   "message": "Follow the system back gesture in PlaybackEqOverlay"
+  },
+  {
+   "sha": "a3d6223",
+   "date": "2026-12-14",
+   "time": "16:07",
+   "message": "Follow the system back gesture in BroadcastPickers"
+  },
+  {
+   "sha": "8ebc16a",
+   "date": "2026-12-14",
+   "time": "16:07",
+   "message": "Follow the system back gesture in BroadcastSettings"
+  },
+  {
+   "sha": "0c03414",
+   "date": "2026-12-14",
+   "time": "16:07",
+   "message": "Follow the system back gesture in DevOptions"
+  },
+  {
+   "sha": "5267092",
+   "date": "2026-12-14",
+   "time": "16:07",
+   "message": "Follow the system back gesture in AboutScreen"
+  },
+  {
+   "sha": "fee2c2b",
+   "date": "2026-12-14",
+   "time": "16:07",
+   "message": "Keep FullscreenPlayer overlays composed through the back exit fade"
+  },
+  {
+   "sha": "42d8683",
+   "date": "2026-12-14",
+   "time": "16:07",
+   "message": "Keep CastationApp overlays composed through the back exit fade"
+  },
+  {
+   "sha": "55d0ae0",
+   "date": "2026-12-14",
+   "time": "16:06",
+   "message": "Keep full player visible throughout predictive back and settle once on release"
+  },
+  {
+   "sha": "9adc9d0",
+   "date": "2026-12-14",
+   "time": "16:06",
+   "message": "Share edge-aware predictive back preview and restore on cancellation"
+  },
+  {
+   "sha": "ac35a89",
+   "date": "2026-12-14",
+   "time": "15:59",
+   "message": "Document landscape alignment and overflow checks for Muse"
+  },
+  {
+   "sha": "7e269a4",
+   "date": "2026-12-14",
+   "time": "15:59",
+   "message": "Center landscape Now Playing controls vertically against the artwork"
+  },
+  {
+   "sha": "5af37e8",
+   "date": "2026-12-14",
+   "time": "15:53",
+   "message": "Note developer options transition in handoff"
+  },
+  {
+   "sha": "1b8ef8f",
+   "date": "2026-12-14",
+   "time": "15:53",
+   "message": "Use the shared detail motion for developer options"
+  },
+  {
+   "sha": "87efcf2",
+   "date": "2026-12-14",
+   "time": "15:53",
+   "message": "Record motion rules, scope and back navigation checks for Muse"
+  },
+  {
+   "sha": "bac890d",
+   "date": "2026-12-14",
+   "time": "15:53",
+   "message": "Align folder, Subsonic and source form transitions with radio navigation"
+  },
+  {
+   "sha": "fecb250",
+   "date": "2026-12-14",
+   "time": "15:53",
+   "message": "Animate broadcast settings, connection form, track and app pickers in both directions"
+  },
+  {
+   "sha": "76d0166",
+   "date": "2026-12-14",
+   "time": "15:52",
+   "message": "Share the station detail slide and fade with other full-screen routes"
+  },
+  {
+   "sha": "189e1d4",
+   "date": "2026-12-14",
+   "time": "15:36",
+   "message": "Document track menu icon behavior for Muse"
+  },
+  {
+   "sha": "019bf46",
+   "date": "2026-12-14",
+   "time": "15:36",
+   "message": "Add leading Material icons to six broadcast actions and reflect favorite state"
+  },
+  {
+   "sha": "6b07d58",
+   "date": "2026-12-14",
+   "time": "15:18",
+   "message": "Note radio sheet behavior and keyboard checks for Muse"
+  },
+  {
+   "sha": "d7cdcc1",
+   "date": "2026-12-14",
+   "time": "15:18",
+   "message": "Use bottom sheets for broadcast history and favorites while keeping confirmations centered"
+  },
+  {
+   "sha": "fbe1133",
+   "date": "2026-12-14",
+   "time": "15:18",
+   "message": "Show track actions and artist details in a draggable sheet with cover art"
+  },
+  {
+   "sha": "f3043f5",
+   "date": "2026-12-14",
+   "time": "15:17",
+   "message": "Slide station setup up from the bottom and let short keyboard windows scroll"
+  },
+  {
+   "sha": "11ad2df",
+   "date": "2026-12-14",
+   "time": "15:08",
+   "message": "Document six radio history actions, storage scope and device checks for Muse"
+  },
+  {
+   "sha": "e0347e4",
+   "date": "2026-12-14",
+   "time": "15:07",
+   "message": "Open track actions from recent songs, full history and station favorites"
+  },
+  {
+   "sha": "c0f678a",
+   "date": "2026-12-14",
+   "time": "15:07",
+   "message": "Add six station track actions with explicit request confirmation and local favorites"
+  },
+  {
+   "sha": "904afd3",
+   "date": "2026-12-14",
+   "time": "15:06",
+   "message": "Localize station favorites, track actions and confirmation states"
+  },
+  {
+   "sha": "03ab3c9",
+   "date": "2026-12-14",
+   "time": "14:23",
+   "message": "Record first build feedback and station history checks for Muse"
+  },
+  {
+   "sha": "d789d1f",
+   "date": "2026-12-14",
+   "time": "14:23",
+   "message": "Show the last three broadcasts and a scrollable station history in both layouts"
+  },
+  {
+   "sha": "cc8d178",
+   "date": "2026-12-14",
+   "time": "14:23",
+   "message": "Localize the station history card and list controls"
+  },
+  {
+   "sha": "9b12fb8",
+   "date": "2026-12-14",
+   "time": "14:23",
+   "message": "Read song_history from existing Now Playing requests"
+  },
+  {
+   "sha": "484e86d",
+   "date": "2026-12-14",
+   "time": "14:23",
+   "message": "Model recent broadcasts separately from the listener’s playback queue"
+  },
+  {
+   "sha": "75f1aac",
+   "date": "2026-12-14",
+   "time": "14:01",
+   "message": "Refresh feature list, SDK level and wrapper setup"
+  },
+  {
+   "sha": "e96cf37",
+   "date": "2026-12-14",
+   "time": "14:01",
+   "message": "Document playback changes, remaining risks and device checks for Muse"
+  },
+  {
+   "sha": "083b85c",
+   "date": "2026-12-14",
+   "time": "14:00",
+   "message": "Avoid ambiguous Subsonic artist jumps"
+  },
+  {
+   "sha": "9ea183e",
+   "date": "2026-12-14",
+   "time": "14:00",
+   "message": "Keep local playback active during Cast transfer"
+  },
+  {
+   "sha": "3ad89ed",
+   "date": "2026-12-14",
+   "time": "13:59",
+   "message": "Wait for receiver queue acceptance before pausing local playback"
+  },
+  {
+   "sha": "cca2445",
+   "date": "2026-12-14",
+   "time": "13:59",
+   "message": "Fix queue identity, replay and stale session connections"
+  },
+  {
+   "sha": "74bc2e1",
+   "date": "2026-12-14",
+   "time": "12:46",
+   "message": "Bump to 0.9.0_internal-debug (versionCode 6): Radio Browser explore, preview, schedule/links, English complete"
+  },
+  {
+   "sha": "656174b",
+   "date": "2026-12-14",
+   "time": "12:29",
+   "message": "Fetch streams via OkHttp (HTTP/2): NHK CDN still 403s HttpURLConnection even with a browser UA"
+  },
+  {
+   "sha": "26f95c5",
+   "date": "2026-12-14",
+   "time": "12:26",
+   "message": "Browser-like user agent for stream fetching (NHK CDN 403s the ExoPlayer UA)"
+  },
+  {
+   "sha": "0d92c43",
+   "date": "2026-12-14",
+   "time": "12:22",
+   "message": "Walk playback error cause chain for the HTTP status code (HLS wraps it)"
+  },
+  {
+   "sha": "32a9ff3",
+   "date": "2026-12-14",
+   "time": "12:14",
+   "message": "Include HTTP status code in playback error detail"
+  },
+  {
+   "sha": "62953e6",
+   "date": "2026-12-14",
+   "time": "11:51",
+   "message": "Force HLS mime type for .m3u8 streams; show error code detail in the failure dialog"
+  },
+  {
+   "sha": "b0245e6",
+   "date": "2026-12-14",
+   "time": "02:24",
+   "message": "Show a dialog when a stream fails to play (dead Radio Browser entries fail silently otherwise)"
+  },
+  {
+   "sha": "ff4d180",
+   "date": "2026-12-14",
+   "time": "02:08",
+   "message": "Detail: hoist program-content/links state so empty sections leave no double gap"
+  },
+  {
+   "sha": "d2ef751",
+   "date": "2026-12-14",
+   "time": "02:06",
+   "message": "Schedule: ねるるの日常 takes Mon-Thu + Sat 21:00 from 2026-12-14 (graduated from planned)"
+  },
+  {
+   "sha": "464933d",
+   "date": "2026-12-13",
+   "time": "04:29",
+   "message": "Fix version catalog alias: media3-exoplayer-hls collides with media3-exoplayer accessor (leaf+group), rename to media3-hls"
+  },
+  {
+   "sha": "e48e52e",
+   "date": "2026-12-13",
+   "time": "04:18",
+   "message": "Explore via Radio Browser: search + popular + Japan lists, play in place with click counting, add as plain-stream station (detail autoplay, homepage link, HLS support; widget/Auto exclude plain streams for now)"
+  },
+  {
+   "sha": "e63b342",
+   "date": "2026-12-13",
+   "time": "01:12",
+   "message": "Station detail sections in cards (now playing / mode / next program / program content / weekly schedule / links) so blocks read as separate sections"
+  },
+  {
+   "sha": "6b8efcc",
+   "date": "2026-12-13",
+   "time": "01:03",
+   "message": "Weekly schedule + links on the cast station detail (day-pattern tabs, ON AIR tag, planned programs, links.json collection with _en fields; cast 健全版 only per 優)"
+  },
+  {
+   "sha": "f4a3e29",
+   "date": "2026-12-11",
+   "time": "17:21",
+   "message": "Request preview: first 30 seconds via on-demand download (clipped playback, last-2s fade, remaining-seconds label + progress in the row, exclusive with radio, no auto-resume); schedule/links strings prepared"
+  },
+  {
+   "sha": "d69cae1",
+   "date": "2026-12-10",
+   "time": "23:06",
+   "message": "Fix VerifyError on launch: split AppStrings construction into 60-entry fill functions (360-entry constructor call exceeded ART verifier limits in <clinit>)"
+  },
+  {
+   "sha": "b8ef2c3",
+   "date": "2026-12-10",
+   "time": "22:53",
+   "message": "i18n final: broadcast deck/settings/pickers, broadcast service + connection test errors, widget + config, data-layer errors, Android Auto labels; language change refreshes widgets, cold-process language load"
+  },
+  {
+   "sha": "f84ff13",
+   "date": "2026-12-10",
+   "time": "22:42",
+   "message": "i18n batch 2+3: add-station dialog, explore, library home/editor, folder detail, Subsonic detail/rows, player pages/now-playing/fullscreen/mini, playback EQ overlay, developer options"
+  },
+  {
+   "sha": "78b2416",
+   "date": "2026-12-10",
+   "time": "22:30",
+   "message": "i18n batch 1: AppStrings dictionary (system/ja/en), language picker in About, convert tabs + About + radio list/detail; fix Sunday 21:00 schedule title"
+  },
+  {
+   "sha": "b73ad2b",
+   "date": "2026-12-06",
+   "time": "11:10",
+   "message": "Add-station dialog: top-anchored custom dialog so the IME no longer shakes it per keystroke"
+  },
+  {
+   "sha": "9832a36",
+   "date": "2026-12-06",
+   "time": "10:00",
+   "message": "Station grid: landscape fixed at 4 columns, pinch setting drives portrait only"
+  },
+  {
+   "sha": "743f126",
+   "date": "2026-12-06",
+   "time": "09:50",
+   "message": "Station detail: mode switch leads the content blocks, landing top-left in landscape"
+  },
+  {
+   "sha": "7b33975",
+   "date": "2026-12-06",
+   "time": "09:46",
+   "message": "Fix RadioDetail: remove leftover tail of the old cast-sections block"
+  },
+  {
+   "sha": "c1c0a23",
+   "date": "2026-12-06",
+   "time": "09:44",
+   "message": "Landscape two-column for the remaining screens: folder detail rows, station detail blocks, source editor fields, queue page"
+  },
+  {
+   "sha": "c6b5795",
+   "date": "2026-12-06",
+   "time": "09:34",
+   "message": "Landscape: pack two-column layouts (About, broadcast settings/deck, library sources) into independent columns, no dead space under short cards"
+  },
+  {
+   "sha": "cac1ca1",
+   "date": "2026-12-06",
+   "time": "03:48",
+   "message": "Header logo on Radio/Explore tabs via shared HeaderLogo (About uses it too)"
+  },
+  {
+   "sha": "aa3b410",
+   "date": "2026-12-06",
+   "time": "03:45",
+   "message": "About: drop the #Castation* text under the header logo (logo carries the 7-tap)"
+  },
+  {
+   "sha": "3be2425",
+   "date": "2026-12-06",
+   "time": "03:33",
+   "message": "About画面にヘッダーロゴを追加（テーマ連動で白/黒切替、7タップ判定はロゴにも付与）"
+  },
+  {
+   "sha": "fc86e95",
+   "date": "2026-12-06",
+   "time": "03:32",
+   "message": "logo added"
+  },
+  {
+   "sha": "ee128de",
+   "date": "2026-12-05",
+   "time": "18:34",
+   "message": "Remove AppIcons.kt: local icon bundles no longer needed after extended revert"
+  },
+  {
+   "sha": "a2137e8",
+   "date": "2026-12-05",
+   "time": "18:34",
+   "message": "Revert icons to extended: core holds only 49 icons; with R8 on, extended's unused icons are stripped anyway"
+  },
+  {
+   "sha": "88d0bfa",
+   "date": "2026-12-05",
+   "time": "17:45",
+   "message": "Fix core-icons build: Visibility/VisibilityOff are extended-only, bundle them locally"
+  },
+  {
+   "sha": "b1f453f",
+   "date": "2026-12-05",
+   "time": "17:43",
+   "message": "Fix core-icons build: OpenInNew is extended-only, bundle it locally as OpenInNewIcon"
+  },
   {
    "sha": "fbe3df5",
    "date": "2026-12-05",

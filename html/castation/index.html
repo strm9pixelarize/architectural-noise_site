@@ -27,10 +27,17 @@
         .cast-bg {
             background-color: #020617 !important;
             background-image:
-                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(252, 167, 63, 0.16), transparent),
+                radial-gradient(ellipse 80% 50% at 50% -10%, rgba(252, 167, 63, 0.2), transparent),
+                radial-gradient(1px 1px at 12% 22%, rgba(255, 233, 189, 0.55), transparent),
+                radial-gradient(1px 1px at 78% 14%, rgba(255, 255, 255, 0.45), transparent),
+                radial-gradient(1.5px 1.5px at 34% 8%, rgba(252, 167, 63, 0.6), transparent),
+                radial-gradient(1px 1px at 58% 30%, rgba(255, 255, 255, 0.35), transparent),
+                radial-gradient(1px 1px at 90% 42%, rgba(255, 233, 189, 0.4), transparent),
+                radial-gradient(1.5px 1.5px at 6% 55%, rgba(255, 255, 255, 0.3), transparent),
+                radial-gradient(1px 1px at 44% 64%, rgba(252, 167, 63, 0.35), transparent),
                 linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
                 linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px) !important;
-            background-size: 100% 100%, 32px 32px, 32px 32px;
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 32px 32px, 32px 32px;
         }
         .cast-glow { text-shadow: 0 0 32px rgba(252, 167, 63, 0.45), 0 0 90px rgba(252, 167, 63, 0.22); }
         .cast-card {
@@ -144,6 +151,46 @@
             border: 1.5px dashed rgba(252, 167, 63, 0.4);
             background: rgba(252, 167, 63, 0.05);
         }
+        /* 1.0.0 改修: ブランドムービー + キャッチフレーズ静的表示 + 機能カード */
+        .cast-movie-frame {
+            border: 1px solid rgba(252, 167, 63, 0.45);
+            box-shadow: 0 0 60px -12px rgba(252, 167, 63, 0.45), 0 24px 60px -24px rgba(0, 0, 0, 0.9);
+            background: #000;
+        }
+        .cast-movie { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
+        .cast-movie-sound {
+            position: absolute; left: 0.75rem; bottom: 0.75rem;
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            padding: 0.5rem 0.9rem; border-radius: 9999px;
+            background: rgba(2, 6, 23, 0.72); border: 1px solid rgba(252, 167, 63, 0.55);
+            color: #fca73f; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
+            backdrop-filter: blur(6px); cursor: pointer; transition: background 0.2s, color 0.2s;
+        }
+        .cast-movie-sound:hover { background: rgba(252, 167, 63, 0.9); color: #020617; }
+        .cast-catch { font-size: min(3.2rem, 7.5vw); line-height: 1.25; }
+        .cast-catch .cast-catch-sub { display: block; font-size: min(2rem, 5.2vw); margin-top: 0.35em; white-space: nowrap; }
+        html[lang="en"] .cast-catch .cast-catch-sub { font-size: min(1.7rem, 4.4vw); }
+        .cast-hover { transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s; }
+        .cast-hover:hover {
+            border-color: rgba(252, 167, 63, 0.65);
+            transform: translateY(-2px);
+            box-shadow: 0 14px 36px -18px rgba(252, 167, 63, 0.5);
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .cast-hover { transition: none; }
+            .cast-hover:hover { transform: none; }
+        }
+        /* セクション見出しの金の光線 (ムービーの光線モチーフ) */
+        .cast-sec-title::after {
+            content: ""; flex: 1 1 auto; height: 1px; margin-left: 0.75rem;
+            background: linear-gradient(to right, rgba(252, 167, 63, 0.75), rgba(252, 167, 63, 0.05));
+            box-shadow: 0 0 8px rgba(252, 167, 63, 0.55);
+        }
+        .cast-feat-icon {
+            display: inline-flex; align-items: center; justify-content: center;
+            width: 2.25rem; height: 2.25rem; border-radius: 0.75rem; flex: none;
+            background: rgba(252, 167, 63, 0.1); border: 1px solid rgba(252, 167, 63, 0.35); color: #fca73f;
+        }
     </style>
     <script src="/js/router.js?v=20261211-2"></script>
 </head>
@@ -204,22 +251,20 @@
         <section class="py-16 sm:py-24 space-y-10 text-center">
             <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#fca73f]/10 border border-[#fca73f]/40 text-[#fca73f] text-xs font-mono font-bold">
                 <span class="w-2 h-2 rounded-full bg-red-500 animate-pulse"></span>
-                <span>SELF-MADE ANDROID APP // ON AIR</span>
+                <span>SELF-MADE ANDROID APP // v1.0.0 // ON AIR</span>
             </div>
 
-            <img src="/castation/images/logo-header.webp" alt="#Castation* ロゴ" data-i18n-alt="cast.logoAlt" class="cast-logo" width="1200" height="383">
+            <div class="cast-movie-frame relative max-w-4xl mx-auto rounded-3xl overflow-hidden">
+                <video id="cast-movie" class="cast-movie" src="/castation/images/brand-movie.mp4" poster="/castation/images/brand-poster.webp" autoplay muted loop playsinline preload="metadata" data-i18n-aria="cast.movie.aria" aria-label="#Castation* ブランドムービー"></video>
+                <button type="button" id="cast-movie-sound" class="cast-movie-sound">
+                    <svg class="w-3.5 h-3.5 fill-current"><use href="/icons/sprites.svg#volume-high"></use></svg>
+                    <span id="cast-movie-sound-label">音声付きで再生</span>
+                </button>
+            </div>
 
-            <h1 class="cast-stage font-extrabold font-mono leading-[1.05] text-white">
-                <span class="cast-sizer" aria-hidden="true" data-i18n="cast.hero.sizer">届ける。</span>
-                <span class="cast-act a1" data-i18n-html="cast.hero.act1">聴<span class="text-[#fca73f]">く</span></span>
-                <span class="cast-act a2" data-i18n-html="cast.hero.act2">見<span class="text-[#fca73f]">る</span></span>
-                <span class="cast-act a3 cast-glow" data-i18n-html="cast.hero.act3">届<span class="text-[#fca73f]">ける</span></span>
-                <span class="cast-act a4" data-i18n-html="cast.hero.act4">ラジオ<span class="text-[#fca73f]">と</span>音楽プレイヤー<span class="text-[#fca73f]">の</span>融合</span>
-                <!--
-                  画像アクトの追加方法: 下の span を有効化すると、文字と同じ場所・同じフェードで画像を出せます。
-                  <span class="cast-act a5"><img class="cast-act-media" src="/castation/images/xxx.png" alt=""></span>
-                  a5 用の animation-delay と全体の周期 (25.5s) は、画像を入れるタイミングで合わせて調整します。
-                -->
+            <h1 class="cast-catch font-extrabold font-mono text-white">
+                <span data-i18n-html="cast.hero.act1">聴<span class="text-[#fca73f]">く</span></span><span class="text-slate-500">、</span><span data-i18n-html="cast.hero.act2">見<span class="text-[#fca73f]">る</span></span><span class="text-slate-500">、</span><span class="cast-glow" data-i18n-html="cast.hero.act3">届<span class="text-[#fca73f]">ける</span></span><span class="text-slate-500">。</span>
+                <span class="cast-catch-sub" data-i18n-html="cast.hero.act4">ラジオ<span class="text-[#fca73f]">と</span>音楽プレイヤー<span class="text-[#fca73f]">の</span>融合</span>
             </h1>
 
             <p class="text-sm sm:text-base font-mono text-slate-400 max-w-2xl leading-relaxed mx-auto" data-i18n="cast.hero.desc">#Castation* は、インターネットラジオと音楽プレイヤーを1つに融合した自作Androidアプリ。 AzuraCast のステーションを聴き、ライブラリの曲を再生し、リクエストを送り、ときには自分が DJ として生配信する。 「聴く側」と「届ける側」を、ひとつのアプリで行き来する。</p>
@@ -240,6 +285,9 @@
                 <span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/60">Media3</span>
                 <span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/60">AzuraCast</span>
                 <span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/60">Subsonic</span>
+                <span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/60">Radio Browser</span>
+                <span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/60">Android Auto</span>
+                <span class="px-2.5 py-1 rounded-lg border border-slate-700 bg-slate-900/60">Chromecast</span>
             </div>
         </section>
 
@@ -275,7 +323,7 @@
 
         <!-- ===== 3つの柱 ===== -->
         <section class="py-8 grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div class="cast-card rounded-3xl p-7 space-y-4">
+            <div class="cast-card cast-hover rounded-3xl p-7 space-y-4">
                 <div class="cast-pillar-head text-4xl font-extrabold font-mono text-white" data-i18n-html="cast.pillar.listen.head">聴<span class="text-[#fca73f]">く</span></div>
                 <ul class="space-y-2.5 text-sm font-mono text-slate-300 leading-relaxed">
                     <li data-i18n="cast.pillar.listen.item1">・AzuraCast ステーション再生（複数局を登録可）</li>
@@ -285,7 +333,7 @@
                     <li data-i18n="cast.pillar.listen.item5">・再生用イコライザー（端末標準 audiofx）</li>
                 </ul>
             </div>
-            <div class="cast-card rounded-3xl p-7 space-y-4">
+            <div class="cast-card cast-hover rounded-3xl p-7 space-y-4">
                 <div class="cast-pillar-head text-4xl font-extrabold font-mono text-white" data-i18n-html="cast.pillar.watch.head">見<span class="text-[#fca73f]">る</span></div>
                 <ul class="space-y-2.5 text-sm font-mono text-slate-300 leading-relaxed">
                     <li data-i18n="cast.pillar.watch.item1">・全画面プレイヤー（再生中／アーティスト／歌詞／次の曲）</li>
@@ -296,7 +344,7 @@
                     <li data-i18n="cast.pillar.watch.item6">・暖色系ダークテーマに対応</li>
                 </ul>
             </div>
-            <div class="cast-card rounded-3xl p-7 space-y-4">
+            <div class="cast-card cast-hover rounded-3xl p-7 space-y-4">
                 <div class="cast-pillar-head text-4xl font-extrabold font-mono text-white" data-i18n-html="cast.pillar.deliver.head">届<span class="text-[#fca73f]">ける</span></div>
                 <ul class="space-y-2.5 text-sm font-mono text-slate-300 leading-relaxed">
                     <li data-i18n="cast.pillar.deliver.item1">・聴いている局へそのまま曲リクエスト</li>
@@ -309,48 +357,137 @@
         </section>
 
 
+        <!-- ===== 機能カタログ ===== -->
+        <section class="py-10 space-y-4">
+            <h2 class="cast-sec-title text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+                <span class="text-[#fca73f]">✦</span>
+                <span data-i18n="cast.features.title">Features</span>
+            </h2>
+            <p class="text-slate-400 text-sm" data-i18n="cast.features.intro">1.0.0 時点の機能カタログ。ラジオも音楽も音作りも、だいたい全部入り。</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="cast-card cast-hover rounded-3xl p-6 space-y-3">
+                <div class="flex items-center gap-3">
+                    <span class="cast-feat-icon"><svg class="w-4 h-4 fill-current"><use href="/icons/sprites.svg#house-signal"></use></svg></span>
+                    <h3 class="font-mono font-bold text-white" data-i18n="cast.features.radio.title">ラジオ</h3>
+                </div>
+                <ul class="space-y-2 text-sm font-mono text-slate-300 leading-relaxed">
+                    <li data-i18n="cast.features.radio.item1">・AzuraCast 局を URL で追加・複数登録</li>
+                    <li data-i18n="cast.features.radio.item2">・ねるるの日常 通常⇄ALL DAY ワンタップ切替</li>
+                    <li data-i18n="cast.features.radio.item3">・曲リクエスト送信（受付済み表示つき）</li>
+                    <li data-i18n="cast.features.radio.item4">・試聴30秒でリクエスト前に確認</li>
+                    <li data-i18n="cast.features.radio.item5">・週間編成表とリンク集</li>
+                    <li data-i18n="cast.features.radio.item6">・歌詞の同期ハイライト表示</li>
+                    <li data-i18n="cast.features.radio.item7">・放送履歴の確認</li>
+                </ul>
+            </div>
+            <div class="cast-card cast-hover rounded-3xl p-6 space-y-3">
+                <div class="flex items-center gap-3">
+                    <span class="cast-feat-icon"><svg class="w-4 h-4 fill-current"><use href="/icons/sprites.svg#globe"></use></svg></span>
+                    <h3 class="font-mono font-bold text-white" data-i18n="cast.features.explore.title">探索</h3>
+                </div>
+                <ul class="space-y-2 text-sm font-mono text-slate-300 leading-relaxed">
+                    <li data-i18n="cast.features.explore.item1">・Radio Browser 連携（世界の局を検索）</li>
+                    <li data-i18n="cast.features.explore.item2">・厳選／人気／日本の切替＋局名検索</li>
+                    <li data-i18n="cast.features.explore.item3">・タップで即再生、そのまま追加保存</li>
+                    <li data-i18n="cast.features.explore.item4">・HLS ストリーム対応</li>
+                </ul>
+            </div>
+            <div class="cast-card cast-hover rounded-3xl p-6 space-y-3">
+                <div class="flex items-center gap-3">
+                    <span class="cast-feat-icon"><svg class="w-4 h-4 fill-current"><use href="/icons/sprites.svg#music"></use></svg></span>
+                    <h3 class="font-mono font-bold text-white" data-i18n="cast.features.player.title">音楽プレイヤー</h3>
+                </div>
+                <ul class="space-y-2 text-sm font-mono text-slate-300 leading-relaxed">
+                    <li data-i18n="cast.features.player.item1">・ローカルフォルダ一覧（パス表示つき）</li>
+                    <li data-i18n="cast.features.player.item2">・フォルダ内キュー再生・全フォルダ横断検索</li>
+                    <li data-i18n="cast.features.player.item3">・Subsonic（Navidrome）対応、自宅URLへ自動フォールバック</li>
+                    <li data-i18n="cast.features.player.item4">・プレイリスト作成・お気に入り</li>
+                    <li data-i18n="cast.features.player.item5">・再生履歴とおまかせ再生</li>
+                </ul>
+            </div>
+            <div class="cast-card cast-hover rounded-3xl p-6 space-y-3">
+                <div class="flex items-center gap-3">
+                    <span class="cast-feat-icon"><svg class="w-4 h-4 fill-current"><use href="/icons/sprites.svg#volume-high"></use></svg></span>
+                    <h3 class="font-mono font-bold text-white" data-i18n="cast.features.sound.title">音作り</h3>
+                </div>
+                <ul class="space-y-2 text-sm font-mono text-slate-300 leading-relaxed">
+                    <li data-i18n="cast.features.sound.item1">・自前10バンドEQ（かんたん／エキスパート、周波数・Q可変）</li>
+                    <li data-i18n="cast.features.sound.item2">・プリアンプ＋コンプレッサー（弱／標準／強）</li>
+                    <li data-i18n="cast.features.sound.item3">・Radio Sound：AM／FM／カセット等7種の質感</li>
+                    <li data-i18n="cast.features.sound.item4">・マイサウンド（音作り設定のJSON入出力）</li>
+                </ul>
+            </div>
+            <div class="cast-card cast-hover rounded-3xl p-6 space-y-3">
+                <div class="flex items-center gap-3">
+                    <span class="cast-feat-icon"><svg class="w-4 h-4 fill-current"><use href="/icons/sprites.svg#headphones"></use></svg></span>
+                    <h3 class="font-mono font-bold text-white" data-i18n="cast.features.listening.title">リスニング体験</h3>
+                </div>
+                <ul class="space-y-2 text-sm font-mono text-slate-300 leading-relaxed">
+                    <li data-i18n="cast.features.listening.item1">・Ambient（時計＋スペクトラム表示）</li>
+                    <li data-i18n="cast.features.listening.item2">・スリープフェード</li>
+                    <li data-i18n="cast.features.listening.item3">・全画面プレイヤー4ページ（再生中／アーティスト／歌詞／次の曲・リクエスト）</li>
+                    <li data-i18n="cast.features.listening.item4">・ミニプレイヤーシート</li>
+                </ul>
+            </div>
+            <div class="cast-card cast-hover rounded-3xl p-6 space-y-3">
+                <div class="flex items-center gap-3">
+                    <span class="cast-feat-icon"><svg class="w-4 h-4 fill-current"><use href="/icons/sprites.svg#android"></use></svg></span>
+                    <h3 class="font-mono font-bold text-white" data-i18n="cast.features.integration.title">連携・その他</h3>
+                </div>
+                <ul class="space-y-2 text-sm font-mono text-slate-300 leading-relaxed">
+                    <li data-i18n="cast.features.integration.item1">・Android Auto／Chromecast 対応</li>
+                    <li data-i18n="cast.features.integration.item2">・ウィジェット＋メディア通知／QSパネル</li>
+                    <li data-i18n="cast.features.integration.item3">・Material You＋暖色ダークテーマ</li>
+                    <li data-i18n="cast.features.integration.item4">・横画面レールUI</li>
+                    <li data-i18n="cast.features.integration.item5">・日本語／English 切替</li>
+                    <li data-i18n="cast.features.integration.item6">・About 7回タップで開発者オプション</li>
+                </ul>
+            </div>
+            </div>
+        </section>
+
         <!-- ===== 対応ソース ===== -->
         <section class="py-10 space-y-4">
-            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+            <h2 class="cast-sec-title text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
                 <span class="text-[#fca73f]">✦</span>
                 <span data-i18n="cast.sources.title">Sources</span>
             </h2>
             <p class="text-slate-400 text-sm" data-i18n="cast.sources.intro">ライブラリに足せる音楽の入口。After#Light 以外の棚も、自分で増やしていける。</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                <div class="cast-card rounded-3xl p-6 space-y-2">
+                <div class="cast-card cast-hover rounded-3xl p-6 space-y-2">
                     <div class="flex items-center justify-between gap-2">
-                        <h3 class="font-mono font-bold text-white" data-i18n="cast.sources.folder.title">フォルダ型ソース</h3>
+                        <h3 class="font-mono font-bold text-white" data-i18n="cast.sources.local.title">ローカルフォルダ</h3>
                         <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30" data-i18n="cast.sources.supported">対応</span>
                     </div>
-                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="cast.sources.folder.desc">nginx の autoindex (JSON) を開くたびに読み直すフォルダ式。ID3 タグで曲情報を補完し、フォルダ内をそのままキュー再生。</p>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="cast.sources.local.desc">端末内の音楽フォルダをそのまま棚にする。相対パス表示つきの一覧、フォルダ内キュー再生、全フォルダ横断検索に対応。</p>
                 </div>
-                <div class="cast-card rounded-3xl p-6 space-y-2">
+                <div class="cast-card cast-hover rounded-3xl p-6 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <h3 class="font-mono font-bold text-white">Subsonic</h3>
                         <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30" data-i18n="cast.sources.supported">対応</span>
                     </div>
                     <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="cast.sources.subsonic.desc">Navidrome / 本家 Subsonic 互換サーバーに接続。アーティスト→アルバム→曲と潜れて、カバーアートと歌詞にも対応。</p>
                 </div>
-                <div class="cast-card rounded-3xl p-6 space-y-2">
+                <div class="cast-card cast-hover rounded-3xl p-6 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <h3 class="font-mono font-bold text-white" data-i18n="cast.sources.json.title">JSON カタログ</h3>
                         <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-400/15 text-slate-300 border border-slate-400/30" data-i18n="cast.sources.planned">予定</span>
                     </div>
                     <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="cast.sources.json.desc">After#Light の release.json をそのまま棚にする。歌詞付きの公式カタログとして読む想定。</p>
                 </div>
-                <div class="cast-card rounded-3xl p-6 space-y-2">
+                <div class="cast-card cast-hover rounded-3xl p-6 space-y-2">
                     <div class="flex items-center justify-between gap-2">
                         <h3 class="font-mono font-bold text-white" data-i18n="cast.sources.ondemand.title">AzuraCast オンデマンド</h3>
-                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-slate-400/15 text-slate-300 border border-slate-400/30" data-i18n="cast.sources.planned">予定</span>
+                        <span class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-400/15 text-emerald-300 border border-emerald-400/30" data-i18n="cast.sources.supported">対応</span>
                     </div>
-                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="cast.sources.ondemand.desc">聴いている局のオンデマンド配信をライブラリとして取り込む。ラジオの棚と地続きになる。</p>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="cast.sources.ondemand.desc">聴いている局のリクエスト候補を頭30秒だけ試聴できる。リクエスト前の確認用に、オンデマンド配信をそのまま使う。</p>
                 </div>
             </div>
         </section>
 
         <!-- ===== スクリーンショット (枠) ===== -->
         <section class="py-10 space-y-4">
-            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+            <h2 class="cast-sec-title text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
                 <span class="text-[#fca73f]">✦</span>
                 <span data-i18n="cast.shots.title">Screenshots</span>
             </h2>
@@ -394,19 +531,19 @@
                 </div>
                 </div>
             </div>
-            <p class="text-xs font-mono text-slate-500" data-i18n="cast.shots.caption">実際のアプリ画面（v0.5.0_internal-debug）。</p>
+            <p class="text-xs font-mono text-slate-500" data-i18n="cast.shots.caption">実際のアプリ画面（v0.5.0 時点。1.0.0 の画面は撮り直し予定）。</p>
         </section>
 
 
         <!-- ===== ダウンロード ===== -->
         <section class="py-10 space-y-4">
-            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+            <h2 class="cast-sec-title text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
                 <span class="text-[#fca73f]">✦</span>
                 <span data-i18n="cast.download.title">Download</span>
             </h2>
             <div class="cast-card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5">
                 <div class="flex-1 space-y-1.5">
-                    <div class="font-mono font-bold text-white text-lg">#Castation* <span class="text-[#fca73f]">v0.5.0_internal-debug</span></div>
+                    <div class="font-mono font-bold text-white text-lg">#Castation* <span class="text-[#fca73f]">v1.0.0-release</span></div>
                     <p class="text-sm font-mono text-slate-400" data-i18n="cast.download.buildInfo">2026-12-05 ビルド確認 // 署名済み APK // Android 8.0 (API 26) 以降 // アプリサイズ約11MB</p>
                     <p class="text-xs font-mono text-slate-500" data-i18n="cast.download.desc">名前だけ internal-debug で、中身はいつもの本番鍵で署名した release ビルド（そのまま上書きインストール可）。検証用に身内向け配布中で、公開ダウンロードは準備中。</p>
                 </div>
@@ -416,11 +553,29 @@
 
         <!-- ===== 更新履歴 ===== -->
         <section class="py-10 space-y-4">
-            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+            <h2 class="cast-sec-title text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
                 <span class="text-[#fca73f]">✦</span>
                 <span data-i18n="cast.changelog.title">Changelog</span>
             </h2>
             <div class="border-l-2 border-slate-800 ml-1 space-y-6">
+                <div class="pl-5 relative">
+                    <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#fca73f]"></span>
+                    <div class="font-mono text-[11px] text-[#fca73f] font-bold">2026-12-14</div>
+                    <h3 class="font-mono font-bold text-white mt-0.5" data-i18n="cast.changelog.12.title">v1.0.0-release 到達</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="cast.changelog.12.body">再生まわりを堅牢化し、放送履歴、かんたん／エキスパートEQ、コンプレッサー、Radio Sound、マイサウンド、Ambient＋スペクトラムを追加。ローカル音楽はフォルダ一覧・フォルダ内再生・横断検索まで揃い、身内配布を経て 1.0.0 として確定。</p>
+                </div>
+                <div class="pl-5 relative">
+                    <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#fca73f]"></span>
+                    <div class="font-mono text-[11px] text-[#fca73f] font-bold">2026-12-13</div>
+                    <h3 class="font-mono font-bold text-white mt-0.5" data-i18n="cast.changelog.11.title">Radio Browser 探索と v1 完成</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="cast.changelog.11.body">世界の局を探せる探索タブ（厳選／人気／日本／検索）を追加。cast サイトの試聴30秒・週間編成表・リンク集も移植し、v1 の機能が揃った。</p>
+                </div>
+                <div class="pl-5 relative">
+                    <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#fca73f]"></span>
+                    <div class="font-mono text-[11px] text-[#fca73f] font-bold">2026-12-10</div>
+                    <h3 class="font-mono font-bold text-white mt-0.5" data-i18n="cast.changelog.10.title">全画面の英語化</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="cast.changelog.10.body">全画面を日英対応。初期言語はシステム言語で、About からいつでも切替できる。</p>
+                </div>
                 <div class="pl-5 relative">
                     <span class="absolute -left-[5px] top-1.5 w-2 h-2 rounded-full bg-[#fca73f]"></span>
                     <div class="font-mono text-[11px] text-[#fca73f] font-bold">2026-12-05</div>
@@ -482,7 +637,7 @@
         <section id="log-section" class="contents">
         <div class="py-10 space-y-4">
             <div class="border-b border-slate-800 pb-4">
-                <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
+                <h2 class="cast-sec-title text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono">
                     <span class="text-[#fca73f]">✦</span>
                     <span data-i18n="cast.devlog.title">Dev Logs</span>
                 </h2>
@@ -511,13 +666,68 @@
 
     <!-- Nginx SSI Include -->
 
-    <script src="/js/i18n.js?v=20261211-2" defer></script>
+    <script src="/js/i18n.js?v=20261215-1" defer></script>
     <script src="/js/theme-water.js?v=20261202-1"></script>
 <script src="/js/telemetry.js?v=20261211-1"></script>
 <script src="/js/radio.js?v=20261211-2"></script>
 <script src="/js/script.js?v=20261211-1"></script>
     <!-- エフェクト用 JS -->
     <script src="/js/effects.js?v=20261211-1"></script>
+
+    <!-- ブランドムービー制御 (音声切替とラジオとの排他) -->
+    <script>
+    (function () {
+        var video = document.getElementById('cast-movie');
+        var btn = document.getElementById('cast-movie-sound');
+        var label = document.getElementById('cast-movie-sound-label');
+        if (!video || !btn || !label) return;
+        video.muted = true; // 属性だけでなくプロパティも確実にミュート初期化 (自動再生ポリシー対策)
+        function tr(key, fallback) {
+            return typeof window.anTr === 'function' ? window.anTr(key) : fallback;
+        }
+        function renderLabel() {
+            label.textContent = video.muted
+                ? tr('cast.movie.soundOn', '音声付きで再生')
+                : tr('cast.movie.soundOff', 'ミュートに戻す');
+        }
+        // 動きを減らす設定では自動再生せずポスター表示のまま
+        if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            video.removeAttribute('autoplay');
+            video.pause();
+        }
+        btn.addEventListener('click', function () {
+            if (video.muted) {
+                // ラジオ再生中なら止めてから音声付き再生 (二重再生防止)
+                if (typeof isRadioPlaying !== 'undefined' && isRadioPlaying &&
+                    typeof window.toggleRadioPlay === 'function') {
+                    window.toggleRadioPlay();
+                }
+                video.muted = false;
+                video.controls = true;
+                video.currentTime = 0;
+                var p = video.play();
+                if (p && p.catch) p.catch(function () { /* 再生不可時は静かに */ });
+            } else {
+                video.muted = true;
+                video.controls = false;
+            }
+            renderLabel();
+        });
+        // ムービー音声再生中にラジオを始めたらムービーをミュートに戻す
+        document.addEventListener('click', function (e) {
+            if (video.muted) return;
+            var el = e.target && e.target.closest ? e.target.closest('[onclick]') : null;
+            if (el && (el.getAttribute('onclick') || '').indexOf('toggleRadioPlay') !== -1) {
+                video.muted = true;
+                video.controls = false;
+                renderLabel();
+            }
+        }, true);
+        document.addEventListener('an-langchange', renderLabel);
+        document.addEventListener('DOMContentLoaded', renderLabel);
+        renderLabel();
+    })();
+    </script>
 
     <!-- NOW ON AIR カード (このページ専用) -->
     <script>
