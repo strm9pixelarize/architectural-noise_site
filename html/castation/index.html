@@ -159,14 +159,20 @@
         }
         .cast-movie { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
         .cast-movie-logo { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
-        /* 全画面イントロ: 終わったら左上→右下へスライドして消える */
+        /* 全画面イントロ: 終わる3秒前から手前に寄りながらフェードアウト */
         .cast-intro {
             position: fixed; inset: 0; z-index: 9999; background: #000;
-            transition: transform 0.9s cubic-bezier(0.7, 0, 0.2, 1);
-            will-change: transform;
+            will-change: transform, opacity;
         }
         .cast-intro video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
-        .cast-intro.is-leaving { transform: translate(100vw, 100vh); }
+        .cast-intro.is-fading {
+            opacity: 0; transform: scale(1.08); pointer-events: none;
+            transition: opacity 3s ease, transform 3s ease;
+        }
+        .cast-intro.is-leaving {
+            opacity: 0; transform: scale(1.04); pointer-events: none;
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
         .cast-intro-skip {
             position: absolute; top: 1rem; right: 1rem;
             width: 2.5rem; height: 2.5rem; border-radius: 9999px;
@@ -691,7 +697,7 @@
     <!-- エフェクト用 JS -->
     <script src="/js/effects.js?v=20261211-1"></script>
 
-    <!-- ブランドムービー: 全画面イントロ (終わったら左上→右下へスライドして消える) -->
+    <!-- ブランドムービー: 全画面イントロ (終わる3秒前から手前にフェードアウト) -->
     <div id="cast-intro" class="cast-intro" hidden>
         <video id="cast-movie" src="/castation/images/brand-movie.mp4" poster="/castation/images/brand-poster.webp" muted playsinline preload="auto" data-i18n-aria="cast.movie.aria" aria-label="#Castation* ブランドムービー"></video>
         <button type="button" id="cast-intro-skip" class="cast-intro-skip" aria-label="Skip">&times;</button>
@@ -704,20 +710,35 @@
         var btn = document.getElementById('cast-movie-sound');
         if (!intro || !video || !btn) return;
         var leaving = false;
+        function finish(ms) {
+            setTimeout(function () {
+                intro.hidden = true;
+                intro.classList.remove('is-leaving', 'is-fading');
+                document.body.classList.remove('cast-intro-lock');
+                video.pause();
+                leaving = false;
+            }, ms);
+        }
         function leave() {
             if (leaving) return;
             leaving = true;
             try { sessionStorage.setItem('cast-intro-seen', '1'); } catch (e) {}
             intro.classList.add('is-leaving');
-            setTimeout(function () {
-                intro.hidden = true;
-                intro.classList.remove('is-leaving');
-                document.body.classList.remove('cast-intro-lock');
-                video.pause();
-                leaving = false;
-            }, 950);
+            finish(550);
         }
+        // 終わる3秒前から手前に寄りながらゆっくりフェードアウト
+        video.addEventListener('timeupdate', function () {
+            if (leaving || intro.hidden || !video.duration) return;
+            if (video.duration - video.currentTime <= 3) {
+                leaving = true;
+                try { sessionStorage.setItem('cast-intro-seen', '1'); } catch (e) {}
+                intro.classList.add('is-fading');
+                finish(3050);
+            }
+        });
         function playIntro(withSound) {
+            leaving = false;
+            intro.classList.remove('is-leaving', 'is-fading');
             intro.hidden = false;
             document.body.classList.add('cast-intro-lock');
             video.muted = !withSound;
