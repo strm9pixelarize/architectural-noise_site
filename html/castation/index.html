@@ -181,6 +181,14 @@
             backdrop-filter: blur(6px);
         }
         body.cast-intro-lock { overflow: hidden; }
+        /* Dev Logs: 日付グループ内は頭7行ほど見せてスクロール */
+        .cast-devlog-body {
+            max-height: 14.5rem; overflow-y: auto;
+            scrollbar-width: thin; scrollbar-color: rgba(252, 167, 63, 0.45) transparent;
+        }
+        .cast-devlog-body::-webkit-scrollbar { width: 6px; }
+        .cast-devlog-body::-webkit-scrollbar-thumb { background: rgba(252, 167, 63, 0.45); border-radius: 9999px; }
+        .cast-devlog-body::-webkit-scrollbar-track { background: transparent; }
         .cast-movie-sound {
             position: absolute; left: 0.75rem; bottom: 0.75rem;
             display: inline-flex; align-items: center; gap: 0.45rem;
@@ -884,7 +892,7 @@
                 head.appendChild(dateSpan); head.appendChild(countSpan); head.appendChild(chev);
 
                 var body = document.createElement('div');
-                body.className = 'space-y-1.5 px-4 pb-4';
+                body.className = 'cast-devlog-body space-y-1.5 px-4 pb-4';
                 if (!isOpen) body.style.display = 'none';
                 dayCommits.forEach(function (c) {
                     var row = document.createElement('div');
