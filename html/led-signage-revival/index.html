@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-i18n="led.meta.title">LED Signage Revival Project — LEDサイネージ復活計画 // #Architectural*Noise</title>
+    <meta name="description" content="LED Signage Revival Project — 64×32 HUB75パネル4枚（128×64）とColorlight 5A-75Bを、自宅サーバーからDDP→FPP経由で制御するサイネージ復活計画。Chromium撤去の鬼軽量化まで。">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+
+    <link rel="stylesheet" href="/css/style.css?v=20261202-1">
+    <link rel="stylesheet" href="/css/tailwind.css?v=20261116-2">
+<link rel="icon" href="/favicon.ico" data-favicon-blue="/favicon-blue.ico" class="site-favicon">
+
+    <!-- LED Signage Revival 専用スタイル (ドットマトリクス / アンバー基調) -->
+    <style>
+        .led-bg {
+            background-color: #0a0703 !important;
+            background-image:
+                radial-gradient(ellipse 70% 45% at 50% -10%, rgba(243, 136, 0, 0.12), transparent),
+                radial-gradient(circle, rgba(243, 136, 0, 0.13) 1px, transparent 1.6px) !important;
+            background-size: 100% 100%, 14px 14px;
+        }
+        .led-panel {
+            background: rgba(16, 11, 5, 0.9);
+            border: 1px solid #3a2a12;
+            box-shadow: 0 0 0 1px rgba(0,0,0,0.4), 0 18px 40px -18px rgba(0,0,0,0.85);
+        }
+        .led-amber { color: #f38800; }
+        .led-amber-dim { color: #b08a54; }
+        .led-out { color: #e8dcc8; }
+        .led-glow { text-shadow: 0 0 26px rgba(243,136,0,0.45), 0 0 70px rgba(243,136,0,0.2); }
+        .led-dot {
+            width: 8px; height: 8px; border-radius: 9999px; flex: none;
+            background: #f38800; box-shadow: 0 0 8px rgba(243,136,0,0.95);
+            animation: led-blink 2.2s ease-in-out infinite;
+        }
+        @keyframes led-blink { 0%,100% { opacity: 1; } 50% { opacity: 0.45; } }
+        @media (prefers-reduced-motion: reduce) {
+            .led-dot, .led-marquee span { animation: none !important; }
+        }
+        .led-chip {
+            display: inline-flex; align-items: center; gap: 0.45rem;
+            padding: 0.3rem 0.65rem; border: 1px solid #4a3517; border-radius: 0.375rem;
+            background: rgba(243,136,0,0.07);
+            font-family: "JetBrains Mono", monospace; font-size: 11px; color: #e8dcc8;
+        }
+        .led-bar {
+            display: flex; align-items: center; gap: 0.5rem;
+            padding: 0.55rem 0.9rem; border-bottom: 1px solid #3a2a12;
+            background: rgba(243,136,0,0.05);
+            font-family: "JetBrains Mono", monospace; font-size: 11px; color: #b08a54;
+        }
+        .led-bar-dot { width: 10px; height: 10px; border-radius: 9999px; flex: none; }
+        /* パネル表示の再現モック */
+        .led-screen {
+            background: #050505; border: 2px solid #2a1e0c; border-radius: 0.5rem;
+            padding: 1rem 1.1rem; overflow: hidden;
+            font-family: "JetBrains Mono", monospace;
+            box-shadow: inset 0 0 32px rgba(0,0,0,0.9), 0 0 44px -12px rgba(243,136,0,0.45);
+        }
+        .led-screen .row { display: flex; justify-content: space-between; align-items: baseline; white-space: nowrap; }
+        .led-screen .name { color: #f5f5f5; font-weight: 700; letter-spacing: 0.12em; text-shadow: 0 0 6px rgba(255,255,255,0.55); }
+        .led-screen .clock { color: #11ca00; font-weight: 700; text-shadow: 0 0 6px rgba(17,202,0,0.7); }
+        .led-screen .label { color: #f5f5f5; letter-spacing: 0.12em; text-shadow: 0 0 6px rgba(255,255,255,0.45); }
+        .led-marquee { overflow: hidden; white-space: nowrap; color: #f38800; text-shadow: 0 0 6px rgba(243,136,0,0.75); }
+        .led-marquee span { display: inline-block; padding-left: 100%; animation: led-scroll 18s linear infinite; }
+        @keyframes led-scroll { from { transform: translateX(0); } to { transform: translateX(-100%); } }
+        .led-flow-arrow { color: #f38800; font-family: "JetBrains Mono", monospace; text-align: center; font-size: 13px; line-height: 1.2; }
+        .led-flow-arrow small { display: block; color: #b08a54; font-size: 10px; }
+        .led-shot { border: 1.5px solid rgba(243,136,0,0.35); background: rgba(243,136,0,0.04); overflow: hidden; margin: 0; }
+        .led-shot img { display: block; width: 100%; height: auto; }
+        .led-shot figcaption { text-align: center; padding: 0.75rem; line-height: 1.6; }
+        .led-log-row { display: flex; gap: 0.75rem; align-items: baseline; }
+        .led-log-tag { flex: none; width: 5.2rem; text-align: center; font-weight: 700; }
+        .led-ok { color: #4ade80; } .led-warn { color: #fbbf24; } .led-fail { color: #f87171; }
+        .led-table { width: 100%; border-collapse: collapse; font-family: "JetBrains Mono", monospace; font-size: 13px; }
+        .led-table th, .led-table td { border: 1px solid #3a2a12; padding: 0.55rem 0.8rem; text-align: left; vertical-align: top; }
+        .led-table th { color: #b08a54; font-weight: 600; background: rgba(243,136,0,0.05); white-space: nowrap; }
+        .led-table td { color: #e8dcc8; }
+        .led-blog-card { display: block; transition: border-color 0.2s, background 0.2s; }
+        .led-blog-card:hover { border-color: rgba(243,136,0,0.65); background: rgba(243,136,0,0.06); }
+        .led-btn-primary {
+            background: #f38800; color: #1a1002;
+            box-shadow: 0 10px 36px -10px rgba(243,136,0,0.55);
+        }
+        .led-btn-primary:hover { background: #ff9a1f; }
+        .led-link { color: #f38800; text-decoration-line: underline; }
+        .led-link:hover { color: #ff9a1f; }
+        /* 事前ビルド済み tailwind.css 未収録ユーティリティの補完 (everywire ページで確認済みの分) */
+        .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+        .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+        .py-16 { padding-top: 4rem; padding-bottom: 4rem; }
+        .pb-16 { padding-bottom: 4rem; }
+        .p-7 { padding: 1.75rem; }
+        .flex-1 { flex: 1 1 0%; }
+        .flex-none { flex: none; }
+        .gap-5 { gap: 1.25rem; }
+        .leading-tight { line-height: 1.25; }
+        .ml-2 { margin-left: 0.5rem; }
+        .pl-5 { padding-left: 1.25rem; }
+        .underline { text-decoration-line: underline; }
+        .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+        .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+        .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+        .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+        .space-y-6 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.5rem; }
+        .space-y-10 > :not([hidden]) ~ :not([hidden]) { margin-top: 2.5rem; }
+        .text-\[13px\] { font-size: 13px; }
+        @media (min-width: 640px) {
+            .sm\:py-24 { padding-top: 6rem; padding-bottom: 6rem; }
+            .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+            .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+            .sm\:text-5xl { font-size: 3rem; line-height: 1; }
+        }
+        html[lang="en"] .led-subtitle { letter-spacing: 0.18em !important; }
+    </style>
+    <script src="/js/router.js?v=20261211-2"></script>
+</head>
+<body class="led-bg text-slate-100 min-h-screen font-sans antialiased flex flex-col">
+    <audio id="radio-audio" preload="none"></audio>
+
+    <div id="radio-player-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 w-[calc(100%-2rem)] max-w-2xl h-20 bg-[#fca73f]/90 backdrop-blur-md border border-[#fca73f]/50 text-slate-900 z-50 px-4 flex items-center justify-between rounded-2xl shadow-2xl">
+        <div class="flex items-center gap-2.5 min-w-0 max-w-[45%]">
+            <img id="radio-art" src="/heroImage/tokyo_station.webp" alt="Artwork" loading="lazy" decoding="async" class="w-8 h-8 rounded-lg object-cover border border-slate-900/20 shadow-sm flex-shrink-0">
+            <div class="min-w-0">
+                <div id="radio-title" class="text-xs font-bold text-slate-900 font-mono truncate">ON AIR // Loading...</div>
+                <div id="radio-artist" class="text-[10px] text-slate-800/80 font-mono truncate" data-i18n="radio.defaultArtist">ねるるラジオ</div>
+            </div>
+        </div>
+        <div class="flex items-center gap-3">
+            <button id="radio-play-btn" onclick="toggleRadioPlay()" class="w-8 h-8 rounded-full bg-slate-900 hover:bg-slate-800 text-[#fca73f] flex items-center justify-center transition shadow-md group flex-shrink-0" aria-label="Play Radio">
+                <span id="radio-play-icon" class="flex items-center justify-center"></span>
+            </button>
+            <div class="hidden sm:flex items-center gap-1.5 bg-[#f7f4eb]/80 px-2 py-0.5 rounded-md border border-slate-900/10">
+                <span id="radio-live-dot" class="w-1.5 h-1.5 rounded-full bg-red-500 animate-ping"></span>
+                <span id="radio-live-text" class="text-[9px] font-mono text-slate-900 font-bold tracking-wider uppercase">LIVE</span>
+            </div>
+        </div>
+        <div class="flex items-center justify-end gap-2">
+            <span id="radio-volume-icon" class="flex items-center justify-center flex-shrink-0"></span>
+            <input id="radio-volume" type="range" min="0" max="1" step="0.01" value="0.8" oninput="changeRadioVolume(this.value)" class="w-16 h-1 bg-[#f7f4eb] rounded-lg appearance-none cursor-pointer accent-slate-900">
+        </div>
+    </div>
+
+    <header class="border-b backdrop-blur-md sticky top-0 z-40 text-white" style="border-color:#3a2a12;background:rgba(10,7,3,0.85)">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <a href="/led-signage-revival/" class="flex items-center gap-2.5 font-mono font-bold led-amber transition group">
+                <div class="w-8 h-8 rounded-md bg-white/5 flex items-center justify-center led-amber group-hover:scale-105 transition-transform" style="border:1px solid #4a3517">
+                    <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><circle cx="4" cy="4" r="2"/><circle cx="12" cy="4" r="2"/><circle cx="20" cy="4" r="2"/><circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/><circle cx="4" cy="20" r="2"/><circle cx="12" cy="20" r="2"/><circle cx="20" cy="20" r="2"/></svg>
+                </div>
+                <span>LED SIGNAGE // 128×64</span>
+            </a>
+            <div class="flex items-center gap-3">
+                <button type="button" id="lang-toggle" class="text-xs font-mono text-slate-300 transition flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/5 border border-white/10" aria-label="Language / 言語">EN</button>
+                <a href="/" class="text-xs font-mono text-slate-300 transition flex items-center gap-1.5 px-3 py-1.5 rounded-md bg-white/5 border border-white/10">
+                    <svg class="w-3.5 h-3.5 fill-current"><use href="/icons/sprites.svg#home"></use></svg> MAIN SITE
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex-grow w-full">
+
+        <!-- ===== HERO ===== -->
+        <section class="py-16 sm:py-24 space-y-10">
+            <div class="led-screen max-w-3xl mx-auto" aria-hidden="true">
+                <div class="row text-sm sm:text-base"><span class="name">エノキ電気</span><span class="clock" id="led-clock">--:--</span></div>
+                <div class="led-marquee text-sm sm:text-base mt-2"><span data-i18n="led.hero.marqueeNews">ニュース取得中… サイネージはサーバーの管理下に戻ってきました</span></div>
+                <div class="row text-sm sm:text-base mt-2"><span class="label" data-i18n="led.hero.radioLabel">ラジオ再生情報</span></div>
+                <div class="led-marquee text-sm sm:text-base mt-1"><span data-i18n="led.hero.marqueeSong">ねるるの日常 — ON AIR</span></div>
+            </div>
+
+            <div class="text-center space-y-6">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-md text-xs font-mono font-bold led-amber" style="background:rgba(243,136,0,0.1);border:1px solid rgba(243,136,0,0.45)">
+                    <span class="led-dot"></span>
+                    <span>RUNNING // LED SIGNAGE</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl font-extrabold font-mono text-white led-glow">LED Signage<br>Revival Project</h1>
+                <p class="font-mono text-sm led-amber led-subtitle" style="letter-spacing:0.35em" data-i18n="led.hero.subtitle">— LEDサイネージ復活計画 —</p>
+                <p class="text-sm sm:text-base font-mono text-slate-400 max-w-2xl leading-relaxed mx-auto" data-i18n="led.hero.intro">壁に掛かった 128×64 ドットの LED サイネージを、自宅サーバー側から操れるようにする計画。Colorlight 5A-75B のプロトコルは IP ですらない L2 生フレームでルーターを越えられないため、受信カードの隣に Raspberry Pi（FPP）を「翻訳係」として常駐させ、サーバーから DDP で絵を送り込む。</p>
+                <div class="flex flex-wrap items-center justify-center gap-3">
+                    <a href="#architecture" class="px-6 py-3 rounded-md led-btn-primary font-mono font-bold text-sm transition" data-i18n="led.hero.archBtn">仕組みを見る</a>
+                    <a href="#blog" class="px-6 py-3 rounded-md bg-white/5 hover:bg-white/10 text-slate-100 font-mono font-bold text-sm transition" style="border:1px solid #4a3517" data-i18n="led.hero.blogBtn">ブログ連載を読む</a>
+                </div>
+                <div class="flex flex-wrap justify-center gap-2">
+                    <span class="led-chip"><span class="led-dot"></span>STATUS: RUNNING</span>
+                    <span class="led-chip">PANEL: 128×64 (HUB75 ×4)</span>
+                    <span class="led-chip">RECEIVER: 5A-75B</span>
+                    <span class="led-chip" data-i18n="led.hero.chipMem">MEMORY: CasaOS 上位から消失</span>
+                </div>
+            </div>
+
+            <figure class="led-shot rounded-lg max-w-3xl mx-auto">
+                <img src="/heroImage/led-signage.jpg" alt="壁に掛かった128×64 LEDパネル。エノキ電気の表示と時計、スクロールするニュースとラジオ再生情報が光っている" loading="lazy" decoding="async">
+                <figcaption class="font-mono text-xs led-amber-dim tracking-widest" data-i18n="led.hero.photoCaption">PHOTO // 実機 — サーバー発の絵が届いている状態</figcaption>
+            </figure>
+        </section>
+
+        <!-- ===== About ===== -->
+        <section class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono"><span class="led-amber">▸</span><span>About</span></h2>
+            <div class="led-panel rounded-lg p-6 sm:p-8 space-y-4 font-mono text-sm text-slate-300 leading-relaxed">
+                <p data-i18n="led.about.p1">我が家には、64×32 ドットの HUB75 パネルを4枚（2×2）並べた 128×64 の LED サイネージが壁に掛かっている。表示しているのは同居人作の情報ページ「matrix.html」で、時計やニュース、ラジオの再生情報が流れる。このプロジェクトは、その表示を自分のサーバー側から制御できるようにする計画の記録。</p>
+                <p data-i18n="led.about.p2">最大の壁は、パネルを駆動する Colorlight 5A-75B 受信カードとの通信が IP ではなく Ethernet の生フレーム（L2）だということ。ルーターを越えられないので、サーバーから直接は絶対に届かない。そこでカードと同じ L2 セグメントに Raspberry Pi を置き、管理は Wi-Fi（IP）、パネル向けは USB ギガビット Ethernet で直結。表示ソフトにはイルミネーション界隈で定番の FPP（Falcon Player）を選んだ。</p>
+                <p data-i18n="led.about.p3">幸運だったのは、受信カードが同居人によって設定済みで、設定ファイル（.rcvbp）のバックアップまで残っていたこと。本来は Windows の LEDVISION で一度書き込む必要がある初期設定フェーズが丸ごと消滅し、2026-11-26 未明にサーバー → DDP → FPP → 5A-75B → パネルの全経路が開通した。</p>
+            </div>
+        </section>
+
+        <!-- ===== Architecture ===== -->
+        <section id="architecture" class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono"><span class="led-amber">▸</span><span>Architecture</span></h2>
+            <p class="text-slate-400 text-sm font-mono" data-i18n="led.arch.intro">絵は上から下へ。最後の1区間だけ、翻訳係が L2 生フレームに直す。</p>
+            <div class="max-w-3xl mx-auto">
+                <div class="led-panel rounded-lg p-5 text-center">
+                    <div class="font-mono font-bold text-white" data-i18n="led.arch.ctrlTitle">led-controller（サーバー / Docker）</div>
+                    <div class="font-mono text-xs text-slate-400 mt-1" data-i18n="led.arch.ctrlDesc">Python + Pillow で 128×64 を直接描画。ニュースと再生情報は API から取得</div>
+                </div>
+                <div class="led-flow-arrow">▼<small>DDP (UDP 4048 / IP)</small></div>
+                <div class="led-panel rounded-lg p-5 text-center" style="border-color:#f38800">
+                    <div class="font-mono font-bold led-amber" data-i18n="led.arch.fppTitle">Raspberry Pi 3 Model A+ / FPP 9.5.3（翻訳係）</div>
+                    <div class="font-mono text-xs text-slate-400 mt-1" data-i18n="led.arch.fppDesc">管理は Wi-Fi、パネル向けは USB ギガビット Ethernet でカードに直結</div>
+                </div>
+                <div class="led-flow-arrow">▼<small data-i18n="led.arch.flowL2">Colorlight L2 生フレーム</small></div>
+                <div class="led-panel rounded-lg p-5 text-center">
+                    <div class="font-mono font-bold text-white" data-i18n="led.arch.cardTitle">Colorlight 5A-75B（受信カード）</div>
+                    <div class="font-mono text-xs text-slate-400 mt-1" data-i18n="led.arch.cardDesc">設定済み＆.rcvbp バックアップあり。ガンマ 2.2 で運用</div>
+                </div>
+                <div class="led-flow-arrow">▼<small>HUB75</small></div>
+                <div class="led-panel rounded-lg p-5 text-center">
+                    <div class="font-mono font-bold text-white" data-i18n="led.arch.panelTitle">HUB75 パネル 64×32 ×4 = 128×64</div>
+                    <div class="font-mono text-xs text-slate-400 mt-1" data-i18n="led.arch.panelDesc">エノキ電気 / 時計 / ニュース / ラジオ再生情報が常時表示</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 軽量化の記録 ===== -->
+        <section class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono"><span class="led-amber">▸</span><span>Lightweight Log</span></h2>
+            <p class="text-slate-400 text-sm font-mono" data-i18n="led.log.intro">開通のあとに待っていたのは、メモリとの戦いだった。</p>
+            <div class="led-panel rounded-lg overflow-hidden">
+                <div class="led-bar">
+                    <span class="led-bar-dot" style="background:#f87171"></span>
+                    <span class="led-bar-dot" style="background:#fbbf24"></span>
+                    <span class="led-bar-dot" style="background:#4ade80"></span>
+                    <span class="ml-2" data-i18n="led.log.bar">$ docker stats led-controller — 軽量化の記録</span>
+                </div>
+                <div class="p-6 font-mono text-[13px] leading-relaxed space-y-6">
+                    <div class="space-y-1.5">
+                        <div class="led-log-row"><span class="led-log-tag led-ok">[  OK  ]</span><span class="led-out" data-i18n="led.log.openTitle">全経路開通（2026-11-26 未明）</span></div>
+                        <p class="text-slate-400 pl-5" data-i18n="led.log.openBody">テストパターンに続いて matrix.html の内容がパネルに表示され、「エノキ電気」と時刻、ラジオ再生情報まで読めることを写真で確認。ただしこの時点の描画係は、ヘッドレス Chromium でページを描いて画素を拾う方式だった。</p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="led-log-row"><span class="led-log-tag led-fail">[FAILED]</span><span class="led-out" data-i18n="led.log.memTitle">メモリが 44 時間で 14.1 GiB まで膨張</span></div>
+                        <p class="text-slate-400 pl-5" data-i18n="led.log.memBody">毎秒10回のスクリーンショット＋PNG 往復を続ける Chromium が太り続け、CPU も28%を食っていた。表示は128×64しかないのに、ブラウザ1台を常駐させる代償が重すぎた。</p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="led-log-row"><span class="led-log-tag led-warn">[ WARN ]</span><span class="led-out" data-i18n="led.log.slim1Title">一度目の軽量化（2026-11-27）</span></div>
+                        <p class="text-slate-400 pl-5" data-i18n="led.log.slim1Body">画素の取り方をスクリーンショットから canvas の getImageData 直接読み取りへ変更し、ビューポートもステージ＋最小限の余白まで絞った。効きはしたが、Chromium 常駐という根本は残ったままだった。</p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="led-log-row"><span class="led-log-tag led-ok">[  OK  ]</span><span class="led-out" data-i18n="led.log.slim2Title">鬼軽量化：Chromium ごと撤去（2026-12-16）</span></div>
+                        <p class="text-slate-400 pl-5" data-i18n="led.log.slim2Body">Astra の手で描画係を Python + Pillow の直接描画に書き換え。データは RSS と再生情報の API を直接取得し、ブラウザもページ撮影も不要になった。app.py は410行→173行、Docker のメモリ上限は512MiB。導入後の実機確認も問題なし。</p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <div class="led-log-row"><span class="led-log-tag led-ok">[  OK  ]</span><span class="led-out" data-i18n="led.log.casaTitle">CasaOS の RAM 上位から姿を消した</span></div>
+                        <p class="text-slate-400 pl-5" data-i18n="led.log.casaBody">導入後に CasaOS のメモリ使用量上位リストを見ると、led-controller は上位8件（最小でも197MB）に入らず、もう見えない。正確な実測値は未確認だが、「CasaOS 上からわからないってことは、だいぶ軽くなった」。</p>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-2">
+                <div class="led-panel rounded-lg p-6 space-y-2">
+                    <div class="font-mono text-xs led-amber">BEFORE // Chromium</div>
+                    <h3 class="font-mono font-bold text-white" data-i18n="led.cmp.beforeTitle">ブラウザ常駐方式</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="led.cmp.beforeBody">ヘッドレス Chromium が matrix.html を描画。44時間で14.1GiBまで膨張した前科あり。ページ側の変更は自動で反映されるのが利点だった。</p>
+                </div>
+                <div class="led-panel rounded-lg p-6 space-y-2">
+                    <div class="font-mono text-xs led-amber">AFTER // Pillow</div>
+                    <h3 class="font-mono font-bold text-white" data-i18n="led.cmp.afterTitle">直接描画方式</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="led.cmp.afterBody">Python + Pillow が128×64を直接描き、API からデータ取得。メモリ上限512MiBで、CasaOS の上位リストからは不可視。代償として、表示変更は app.py 側の修正になる。</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Specs ===== -->
+        <section class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono"><span class="led-amber">▸</span><span>Specs</span></h2>
+            <div class="led-panel rounded-lg overflow-hidden">
+                <table class="led-table">
+                    <tr><th>Panel</th><td data-i18n="led.spec.panel">HUB75 64×32 ×4（2×2 = 128×64）</td></tr>
+                    <tr><th>Receiver</th><td>Colorlight 5A-75B</td></tr>
+                    <tr><th>Translator</th><td>Raspberry Pi 3 Model A+ / FPP 9.5.3</td></tr>
+                    <tr><th>Pipeline</th><td data-i18n="led.spec.pipeline">Python + Pillow（Docker）→ DDP → FPP → 5A-75B → Panels</td></tr>
+                    <tr><th>Font</th><td data-i18n="led.spec.font">MS Gothic（msgothic.ttc を実機から移植、ビットマップ表示）</td></tr>
+                    <tr><th>Color</th><td data-i18n="led.spec.color">スクロール文字はアンバー #F38800（Panel Gamma 2.2 / FRAME_LEVEL 0.14 で実機確認）</td></tr>
+                    <tr><th>Memory</th><td data-i18n="led.spec.memory">上限512MiB。CasaOS の RAM 上位8件（197MB〜）には入らない</td></tr>
+                </table>
+            </div>
+        </section>
+
+        <!-- ===== Blog ===== -->
+        <section id="blog" class="py-10 space-y-4">
+            <h2 class="text-2xl font-bold tracking-tight text-white flex items-center gap-2 font-mono"><span class="led-amber">▸</span><span>Blog Series</span></h2>
+            <p class="text-slate-400 text-sm font-mono" data-i18n="led.blog.intro">構築の全記録はブログ連載「サイネージ復活計画」全4回に。</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                <a class="led-panel led-blog-card rounded-lg p-6 space-y-2" href="https://blog.architectural-n.net/posts/led-signage-revival-part1.html" target="_blank" rel="noopener">
+                    <div class="font-mono text-xs led-amber">PART 1 // 2026-11-26</div>
+                    <h3 class="font-mono font-bold text-white" data-i18n="led.blog.p1Title">LEDパネルを自宅サーバーから操る計画と、FPP 立ち上げの夜</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="led.blog.p1Body">プロトコルが IP ではない問題と、翻訳係 Raspberry Pi の立ち上げまで。</p>
+                </a>
+                <a class="led-panel led-blog-card rounded-lg p-6 space-y-2" href="https://blog.architectural-n.net/posts/led-signage-revival-part2.html" target="_blank" rel="noopener">
+                    <div class="font-mono text-xs led-amber">PART 2 // 2026-11-26</div>
+                    <h3 class="font-mono font-bold text-white" data-i18n="led.blog.p2Title">初めて光った。テストパターンから、サーバー発の絵が届くまで</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="led.blog.p2Body">FPP からパネルを光らせ、サーバーから最初の絵を送り込む。</p>
+                </a>
+                <a class="led-panel led-blog-card rounded-lg p-6 space-y-2" href="https://blog.architectural-n.net/posts/led-signage-revival-part3.html" target="_blank" rel="noopener">
+                    <div class="font-mono text-xs led-amber">PART 3 // 2026-11-26</div>
+                    <h3 class="font-mono font-bold text-white" data-i18n="led.blog.p3Title">制御係を Docker で作る。真っ白な画面と、色が化ける問題</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="led.blog.p3Body">描画係 led-controller の構築と、色まわりの格闘。</p>
+                </a>
+                <a class="led-panel led-blog-card rounded-lg p-6 space-y-2" href="https://blog.architectural-n.net/posts/led-signage-revival-part4.html" target="_blank" rel="noopener">
+                    <div class="font-mono text-xs led-amber">PART 4 // 2026-11-26</div>
+                    <h3 class="font-mono font-bold text-white" data-i18n="led.blog.p4Title">フォント戦争。犯人は MS Gothic だった</h3>
+                    <p class="text-sm font-mono text-slate-400 leading-relaxed" data-i18n="led.blog.p4Body">文字の太さの正体はフォント。msgothic.ttc 移植で完全一致して完成。</p>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-auto border-t backdrop-blur-md pt-8 pb-28" style="border-color:#3a2a12;background:rgba(10,7,3,0.7)">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400 font-mono">
+            <div>
+                <span>© 2026 ARCHITECTURAL NOISE</span>
+                <span class="block text-[10px] text-slate-500 mt-0.5">LED Signage Revival Project — 128×64, back under server control.</span>
+            </div>
+            <div id="footer-links" class="flex items-center gap-4"></div>
+        </div>
+    </footer>
+
+    <script>
+        // パネルモックの時計 (JST)
+        (function () {
+            var el = document.getElementById("led-clock");
+            if (!el) return;
+            function tick() {
+                var now = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Tokyo" }));
+                el.textContent = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+            }
+            tick();
+            setInterval(tick, 10000);
+        })();
+    </script>
+    <script src="/js/i18n.js?v=20261216-1" defer></script>
+    <script src="/js/theme-water.js?v=20261202-1"></script>
+<script src="/js/telemetry.js?v=20261211-1"></script>
+<script src="/js/radio.js?v=20261211-2"></script>
+<script src="/js/script.js?v=20261211-1"></script>
+    <script src="/js/effects.js?v=20261211-1"></script>
+</body>
+</html>
