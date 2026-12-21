@@ -14,10 +14,17 @@ let start;hero.ontouchstart=e=>start=e.touches[0];hero.ontouchend=e=>{if(!start)
 hero.onpointermove=e=>{if(level==='high'&&e.pointerType==='mouse')camera.style.transform='scale(1.04) translate('+(0.5-e.clientX/innerWidth)*3+'%,'+(0.5-e.clientY/hero.offsetHeight)*3+'%)'};hero.onpointerleave=()=>camera.style.transform='';
 new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(hero);document.onvisibilitychange=()=>root.classList.toggle('paused',document.hidden);
 onscroll=()=>{$('progress').style.transform='scaleX('+scrollY/Math.max(1,root.scrollHeight-innerHeight)+')';if(visible&&level==='high')camera.style.translate='0 '+scrollY*.17+'px';else camera.style.translate='none'};
-[['Castation*','音楽とラジオをひとつのプレイヤーに。','castation'],['Synchestra','スマホから複数のデバイスを操作する。','synchestra'],['LED Controller','自宅サーバーから LED 電光掲示板へ。','led-controller'],['GSX-S1000X','GSX-S1000 の外装スワップ計画。','gsx-s1000x']].forEach(([a,b,c],i)=>$('works').insertAdjacentHTML('beforeend','<div class="entry"><a class="work" href="https://github.com/strm9pixelarize/'+c+'"><small><em>0'+(i+1)+'</em></small><b>'+a+'</b><p>'+b+'</p><span>↗</span></a><button class="peek" aria-label="'+a+' の画像" aria-expanded="false">画像</button></div>'));
-const projectImages=[...['/castation/images/logo-card.webp', '/heroImage/phone-server.webp', '/heroImage/led-signage.jpg']
-,photos[0]],section=$('projects'),stage=$('stage'),entries=Array.from($('works').children),base=$('base'),soft=$('soft'),mobile=matchMedia('(max-width:800px)');
-let active=-1,pinned=-1,localURL='';
+const projects=[
+ ['Castation*','音楽とラジオをひとつのプレイヤーに。','castation','/castation/images/logo-card.webp'],
+ ['Synchestra','スマホから複数のデバイスを操作する。','synchestra','/heroImage/phone-server.webp'],
+ ['LED Controller','自宅サーバーから LED 電光掲示板へ。','led-controller','/heroImage/led-signage.jpg'],
+ ['GSX-S1000X','GSX-S1000 の外装スワップ計画。','gsx-s1000x',photos[0]]
+];
+const section=$('projects'),rail=$('works'),base=$('base'),soft=$('soft');
+let localURL='';
+projects.forEach(([name,summary,repo,img])=>{
+ rail.insertAdjacentHTML('beforeend','<a class="work" href="https://github.com/strm9pixelarize/'+repo+'"><div class="art"><img loading="lazy" decoding="async" alt="" src="'+img+'"></div><div class="row"><b>'+name+'</b><em>↗</em></div><p>'+summary+'</p></a>');
+});
 base.onload=()=>{
  const w=base.naturalWidth,h=base.naturalHeight,k=640/Math.max(w,h);
  soft.width=Math.max(1,Math.round(w*k));soft.height=Math.max(1,Math.round(h*k));
@@ -33,32 +40,53 @@ function changeBg(file){
 }
 $('fileBg').onchange=e=>{const f=e.target.files[0];if(f)changeBg(f);e.target.value=''};
 $('resetBg').onclick=()=>changeBg(null);
-const shots=projectImages.map(src=>{const img=new Image();img.className='shot';img.alt='';img.src=src;stage.append(img);return img});
-function reveal(n){
- if(active===n)return;
- active=n;section.classList.toggle('preview',n>=0);
- entries.forEach((row,i)=>{
-  row.classList.toggle('selected',n===i);shots[i].classList.toggle('current',n===i);
-  const btn=row.querySelector('button');btn.setAttribute('aria-expanded',String(n===i));btn.textContent=n===i?'閉じる':'画像';
- });
- if(n>=0){
-  const title=entries[n].querySelector('b').textContent;
-  $('label').textContent='0'+(n+1)+'　/　'+title;
-  shots[n].alt=title;
-  if(mobile.matches)entries[n].after(stage);
- }else if(mobile.matches)$('works').after(stage);
+const toggle=$('autoSlide'),gallery=rail.parentElement;
+let timer,disabled=false,inView=false,hover=false,touch=false,focused=false;
+function metrics(){
+ const stride=rail.children.length>1?rail.children[1].getBoundingClientRect().left-rail.children[0].getBoundingClientRect().left:rail.clientWidth;
+ const max=rail.scrollWidth-rail.clientWidth;
+ const last=Math.ceil(Math.max(0,max-1)/stride);
+ const index=rail.scrollLeft>=max-1?last:Math.max(0,Math.round(rail.scrollLeft/stride));
+ return {stride,max,last,index};
 }
-entries.forEach((row,i)=>{
- const a=row.querySelector('a');
- row.onpointerenter=e=>{if(e.pointerType==='mouse'&&!mobile.matches)reveal(i)};
- row.onpointerleave=e=>{if(e.pointerType==='mouse'&&!mobile.matches)reveal(pinned)};
- a.onfocus=()=>{if(a.matches(':focus-visible')&&!mobile.matches)reveal(i)};
- a.onblur=()=>reveal(pinned);
- row.querySelector('button').onclick=()=>{pinned=pinned===i?-1:i;reveal(pinned)};
-});
-mobile.onchange=()=>{pinned=-1;reveal(-1);$('works').after(stage)};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){pinned=-1;reveal(-1)}});
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.replace('wait','show');observer.unobserve(e.target)}}));document.querySelectorAll('article>*,main h2,.work').forEach(el=>{el.classList.add('wait');observer.observe(el)});
+function paint(){
+ const {index,last}=metrics();
+ const end=projects.length-last+index;
+ $('position').textContent=(index+1)+(end>index+1?'–'+end:'')+' / '+projects.length;
+ $('meter').style.transform='scaleX('+((index+1)/(last+1))+')';
+ gallery.querySelector('.controls').hidden=!last;
+}
+function slide(dir){
+ const {index,last,max,stride}=metrics();
+ const target=(index+dir+last+1)%(last+1);
+ rail.scrollTo({left:Math.min(max,target*stride),behavior:level==='lite'?'instant':'smooth'});
+}
+function schedule(){
+ clearTimeout(timer);
+ toggle.hidden=level==='lite';
+ toggle.textContent=disabled?'自動送りを再開':'自動送りを停止';
+ if(disabled||level==='lite'||document.hidden||!inView||hover||touch||focused||!metrics().last)return;
+ timer=setTimeout(()=>{slide(1);schedule()},4500);
+}
+$('backCard').onclick=()=>slide(-1);
+$('nextCard').onclick=()=>slide(1);
+toggle.onclick=()=>{disabled=!disabled;schedule()};
+gallery.onpointerenter=e=>{if(e.pointerType==='mouse'){hover=true;schedule()}};
+gallery.onpointerleave=()=>{hover=false;schedule()};
+rail.onpointerdown=()=>{touch=true;schedule()};
+for(const event of ['pointerup','pointercancel'])window.addEventListener(event,()=>{if(touch){touch=false;schedule()}});
+rail.onfocusin=()=>{focused=true;schedule()};
+rail.onfocusout=()=>{focused=false;schedule()};
+rail.onpointerover=e=>section.classList.toggle('preview',!!e.target.closest('.work'));
+rail.onpointerleave=()=>section.classList.remove('preview');
+rail.ontouchend=()=>section.classList.remove('preview');
+rail.onscroll=()=>{paint();schedule()};
+document.addEventListener('visibilitychange',schedule);
+new MutationObserver(schedule).observe(root,{attributes:true,attributeFilter:['class']});
+new IntersectionObserver(([e])=>{inView=e.intersectionRatio>=.25;schedule()},{threshold:[0,.25]}).observe(rail);
+new ResizeObserver(()=>{paint();schedule()}).observe(rail);
+paint();schedule();
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.replace('wait','show');observer.unobserve(e.target)}}));document.querySelectorAll('article>*,main h2,.gallery').forEach(el=>{el.classList.add('wait');observer.observe(el)});
 const audio=new Audio(),radio=$('radio');$('bars').innerHTML=Array.from({length:14},(_,i)=>'<u style="animation-delay:-'+i*.19+'s;height:'+(28+65*Math.abs(Math.sin(i*.8)))+'%"></u>').join('');
 function state(msg,symbol){$('station').textContent=msg;$('play').textContent=symbol;radio.classList.toggle('playing',symbol==='■')}
 radio.onclick=async()=>{if(!audio.paused){audio.pause();state('Neruru Radio','▶');return}radio.disabled=true;state('Connecting','…');try{if(!audio.src){let data=await(await fetch('https://cast.architectural-n.net/api/nowplaying/nerurus_room_rest',{signal:AbortSignal.timeout(7000)})).json();if(!data.station?.listen_url)throw Error();audio.src=data.station.listen_url}await audio.play();state('On air','■')}catch{state('再接続','▶')}finally{radio.disabled=false}};audio.onerror=audio.onended=()=>{radio.disabled=false;state('再接続','▶')};

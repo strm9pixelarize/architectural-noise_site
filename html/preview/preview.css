@@ -61,10 +61,6 @@ h2{font-size:7vw;margin:30px 0}
 figure{margin:0;overflow:hidden}
 figure img{width:100%;display:block;aspect-ratio:1.25;object-fit:cover;transition:transform 1s}
 figure:hover img{transform:scale(1.07)}
-.work{display:grid;grid-template-columns:7% 42% 1fr auto;align-items:center;padding:32px 0;border-top:1px solid #ffffff38;transition:padding .4s,color .4s}
-.work:hover{padding-inline:2vw}
-.work b{font-size:4vw;letter-spacing:-.065em}
-.work span{font-size:25px}
 footer{padding-block:40px;background:var(--a);color:black}
 footer a:hover{color:white}
 .wait{opacity:0;transform:translateY(38px)}
@@ -92,10 +88,6 @@ h1{font-size:14.2vw}
 article{grid-template-columns:1fr}
 article,main{padding-block:70px}
 h2{font-size:13vw}
-.work{grid-template-columns:12% 1fr auto;gap:10px}
-.work b{font-size:8vw}
-.work p{grid-area:2/2}
-.work span{grid-area:1/3}
 footer{gap:12px;font-size:9px}
 p{font-size:13px}
 .copy p{max-width:88vw}
@@ -121,43 +113,33 @@ html.lite *{animation:none!important;transition:none!important;scroll-behavior:a
 #projects.preview #soft{opacity:1}
 
 .picker{display:flex;align-items:center;gap:15px}
-.picker button,.peek{color:white;border:1px solid #fff7;border-radius:30px;padding:9px 15px;background:#10111480;font-size:12px}
+.picker button{color:white;border:1px solid #fff7;border-radius:30px;padding:9px 15px;background:#10111480;font-size:12px}
 
-.picker button:hover,.peek:hover,.peek[aria-expanded=true]{background:var(--a);color:black}
+.picker button:hover{background:var(--a);color:black}
 
-.gallery{display:grid;grid-template-columns:52% 43%;gap:5%;align-items:center}
 
-.entry{display:flex;align-items:center;border-top:1px solid #ffffff45;gap:8px}
-
-.work{flex:1;grid-template-columns:10% 1fr auto;gap:9px;padding:23px 0;border:0}
-
-.work b{font-size:clamp(25px,3.4vw,70px)}
-.work p{grid-area:2/2;font-size:13px}
-
-.entry.selected .work{color:var(--a);padding-inline:1vw}
-
-.stage{position:relative;aspect-ratio:1.42;pointer-events:none;opacity:0;transform:translateY(18px);transition:opacity .3s,transform .45s}
-
-.preview .stage{opacity:1;transform:none}
-
-.shot{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111215;opacity:0;transform:scale(.965);transition:opacity .28s,transform .48s;border:1px solid #ffffff38;border-radius:10px}
-
-.shot.current{opacity:1;transform:none}
-
-#label{position:absolute;top:104%;left:0;color:white;text-shadow:0 1px 4px black}
-
-.peek{display:none}
-
-@media(pointer:coarse),(hover:none),(max-width:800px){.peek{display:block}
-}
-
-@media(max-width:800px){.gallery{display:block}
-.stage{display:none}
-.preview .stage{display:block;margin:0 0 40px}
-.work b{font-size:6.4vw}
-.work p{font-size:11px}
-.picker{gap:5px}
-.picker button,.peek{padding:7px 10px;font-size:11px}
+.logo img{height:clamp(36px,4vw,52px);width:auto}
+#works{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding:9px 0 18px}
+#works::-webkit-scrollbar{display:none}
+.work{flex:0 0 calc((100% - 36px)/3);min-width:0;scroll-snap-align:start;overflow:hidden;border-radius:14px;background:#121316ed;border:1px solid #ffffff40;transition:transform .35s,border-color .35s,color .35s}
+.work:is(:hover,:focus-visible){border-color:var(--a);transform:translateY(-6px);color:var(--a)}
+.work:focus-visible{outline:2px solid white;outline-offset:-4px}
+.art{overflow:hidden;aspect-ratio:16/9;background:#16171b}
+.art img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.75,.2,1)}
+.work:is(:hover,:focus-visible) img{transform:scale(1.065)}
+.work .row{margin:18px 20px 9px;gap:10px}
+.work b{font-size:clamp(20px,2.25vw,42px);letter-spacing:-.055em;overflow-wrap:anywhere}
+.work p{margin:0 20px 22px;font-size:13px}
+.gallery .controls{gap:14px}
+.track{flex:1;background:#ffffff40;height:2px}
+#meter{height:100%;background:var(--a);transform-origin:left;transition:transform .3s}
+#autoSlide{font-size:12px}
+@media(max-width:1000px){.work{flex-basis:calc((100% - 18px)/2)}}
+@media(max-width:620px){
+.work{flex-basis:86%}
+.gallery .controls{gap:8px}
+.picker{gap:5px;flex-wrap:wrap}
+.picker button{padding:7px 10px;font-size:11px}
 .picker small{font-size:9px}
-.picker button+button{margin-left:3px}
 }
+.gallery .controls[hidden]{display:none}
