@@ -38,7 +38,7 @@ function renderIcon(iconStr, defaultClass = 'w-6 h-6 fill-current inline-block f
 }
 
 // ローディング画面を消す処理
-// 最低1.5秒は表示する。初期化がそれより長くかかる環境では、終わるまで表示し続ける。
+// トップはイントロ終了まで、それ以外は最低1.5秒は表示する。初期化がそれより長くかかる環境では、終わるまで表示し続ける。
 // どうしても終わらない場合の保険として、10秒で強制的に消す。
 const LOADING_MIN_MS = 1500;
 const LOADING_MAX_MS = 10000;
@@ -48,13 +48,18 @@ function hideLoadingScreen() {
     if (loadingScreenHidden) return;
     const loader = document.getElementById('loading-screen');
     if (!loader) return;
+    if (loader.hasAttribute('data-intro') && !loader.dataset.introEnd && loader.style.display !== 'none') {
+        loader.addEventListener('introready', hideLoadingScreen, { once: true });
+        return;
+    }
     loadingScreenHidden = true;
-
-    const wait = Math.max(0, LOADING_MIN_MS - performance.now());
+    if (loader.style.display === 'none') return;
+    const wait = Math.max(0, Number(loader.dataset.introEnd || LOADING_MIN_MS) - performance.now());
     setTimeout(() => {
         loader.classList.add('opacity-0', 'pointer-events-none');
         setTimeout(() => {
             loader.classList.add('hidden');
+            loader.dispatchEvent(new Event('introclosed'));
         }, 500);
     }, wait);
 }
