@@ -70,8 +70,13 @@
         let blue = false;
         try { blue = localStorage.getItem('an-site-theme') === 'blue-archive'; } catch {}
         let timer;
+        let playbackUrl;
+        const request = new AbortController();
         function dismiss() {
-            image.onload = null;
+            if (request.signal.aborted) return;
+            image.onload = image.onerror = null;
+            request.abort();
+            if (playbackUrl) URL.revokeObjectURL(playbackUrl);
             clearTimeout(timer);
             document.removeEventListener('keydown', onKey);
             screen.style.display = 'none';
@@ -94,7 +99,19 @@
         };
         screen.addEventListener('introclosed', dismiss, { once: true });
         screen.style.display = 'flex';
-        image.src = blue ? '/intro-v5-blue.svg' : '/intro-v5.svg';
+        // SVG の HTTP キャッシュは活かし、SMIL の再生位置は毎回リセットする。
+        const source = blue ? '/intro-v5-blue.svg' : '/intro-v5.svg';
+        fetch(source, { signal: request.signal })
+            .then(response => {
+                if (!response.ok) throw new Error('Intro SVG: ' + response.status);
+                return response.blob();
+            })
+            .then(blob => {
+                if (request.signal.aborted || !screen.isConnected) return;
+                playbackUrl = URL.createObjectURL(blob);
+                image.src = playbackUrl;
+            })
+            .catch(dismiss);
     })();
     </script>
 
