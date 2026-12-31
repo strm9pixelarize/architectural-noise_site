@@ -57,7 +57,7 @@
     <div id="loading-screen" data-intro class="fixed inset-0 z-[100] flex items-center justify-center transition-opacity duration-500"
          style="display:none;background:#11293d!important">
         <button type="button" aria-label="イントロをスキップ / Skip intro" style="width:100%;height:100%;display:grid;place-items:center">
-            <img alt="#Architectural*Noise." width="2172" height="724" style="width:min(92vw,1120px);height:auto">
+            <img alt="#Architectural*Noise." width="2560" height="1440" style="width:min(100vw,1320px,175vh);height:auto">
         </button>
     </div>
     <script>
@@ -100,7 +100,7 @@
         screen.addEventListener('introclosed', dismiss, { once: true });
         screen.style.display = 'flex';
         // SVG の HTTP キャッシュは活かし、SMIL の再生位置は毎回リセットする。
-        const source = blue ? '/intro-v5-blue.svg' : '/intro-v5.svg';
+        const source = blue ? '/intro-v9-blue.svg' : '/intro-v9.svg';
         fetch(source, { signal: request.signal })
             .then(response => {
                 if (!response.ok) throw new Error('Intro SVG: ' + response.status);
