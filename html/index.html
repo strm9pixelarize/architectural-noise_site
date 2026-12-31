@@ -57,7 +57,7 @@
     <div id="loading-screen" data-intro class="fixed inset-0 z-[100] flex items-center justify-center transition-opacity duration-500"
          style="display:none;background:#11293d!important">
         <button type="button" aria-label="イントロをスキップ / Skip intro" style="width:100%;height:100%;display:grid;place-items:center">
-            <img alt="#Architectural*Noise." width="2560" height="1440" style="width:min(100vw,1320px,175vh);height:auto">
+            <img alt="#Architectural*Noise." width="2560" height="1440" style="visibility:hidden;width:min(100vw,1320px,175vh);height:auto">
         </button>
     </div>
     <script>
@@ -93,6 +93,7 @@
         image.onload = () => {
             if (!screen.isConnected || screen.style.display === 'none') return;
             clearTimeout(timer);
+            image.style.visibility = 'visible';
             screen.dataset.introEnd = String(performance.now() + 3400);
             timer = setTimeout(dismiss, 10000);
             screen.dispatchEvent(new Event('introready'));
