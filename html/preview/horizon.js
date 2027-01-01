@@ -40,6 +40,7 @@ function dock() {
   $('progress').style.transform='scaleX('+scrollY/Math.max(1,root.scrollHeight-innerHeight)+')';
 }
 function resizeSea() {
+  renderedLevel = level;
   w = sea.clientWidth; h = sea.clientHeight;
   const d = Math.min(devicePixelRatio,level==='high'?1.6:1,2000/w);
   sea.width = w*d; sea.height = h*d;
@@ -56,15 +57,26 @@ function light(x,y,rx,ry,opacity) {
   g.addColorStop(0,'#fff5ba');g.addColorStop(.14,'#ffac39');g.addColorStop(.45,'#ff782849');g.addColorStop(1,'#ff702000');
   ctx.globalAlpha=opacity;ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
 }
-let monitor;
+let monitor, renderParticles, renderedLevel;
+const allowGL = new URLSearchParams(location.search).get('renderer') !== 'canvas';
+let requestedGL = false;
+function loadParticles() {
+  if (!allowGL || requestedGL || level==='lite' || reduce.matches) return;
+  requestedGL = true;
+  import('./particles.js?v=1').then(({createParticles})=>{
+    renderParticles = createParticles(sea,()=>{ renderParticles=null; });
+  }).catch(error=>console.warn('Using Canvas particles',error));
+}
 if (new URLSearchParams(location.search).get('debug') === '1') {
-  import('./perf.js?v=1').then(({mount}) => {
-    monitor = mount(() => level, () => draw(performance.now()/1000));
+  import('./perf.js?v=2').then(({mount}) => {
+    monitor = mount(() => level + (renderParticles && level!=='lite' ? ' · WebGL' : ' · Canvas'), () => draw(performance.now()/1000));
   }).catch(error => console.warn('Preview monitor unavailable', error));
 }
 function draw(time) {
   const fx = monitor?.effects;
   const start = monitor && performance.now();
+  const gpu = renderParticles && level!=='lite';
+  if (renderParticles) renderParticles(time,w,h,level==='high',!!gpu && (!fx || (fx.background && fx.dots)));
   if (fx && !fx.background) {
     ctx.clearRect(0,0,w,h);
     return;
@@ -87,7 +99,7 @@ function draw(time) {
   }
   c.shadowBlur=0;
   // Rows of dots get larger and further apart toward the viewer.
-  const rows = fx && !fx.dots ? 0 : (dense ? 84 : 48);
+  const rows = gpu || (fx && !fx.dots) ? 0 : (dense ? 84 : 48);
   for(let j=0;j<rows;j++){
     const z=j/rows, step=(dense?3:5)+z*z*6;
     c.fillStyle='#fff6e7';
@@ -121,7 +133,8 @@ function animate(now) {
 function refresh() {
   cancelAnimationFrame(frame);
   if(document.hidden || !visible)return;
-  if (w!==sea.clientWidth || h!==sea.clientHeight || level==='lite' || reduce.matches) resizeSea();
+  loadParticles();
+  if (level!==renderedLevel || w!==sea.clientWidth || h!==sea.clientHeight || level==='lite' || reduce.matches) resizeSea();
   if(level!=='lite'&&!reduce.matches)frame=requestAnimationFrame(animate);
 }
 addEventListener('scroll',dock,{passive:true});
