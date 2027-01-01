@@ -1,7 +1,7 @@
 html{--a:#ffae12;background:#01141e;scroll-padding-top:76px}
 #loading-screen{position:fixed;inset:0;z-index:100}
 header{position:fixed;justify-content:flex-end;padding:0 3vw;height:76px;border:0;gap:2vw}
-header.docked{background:#01141ed9;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff24}
+header::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:var(--glass,0);background:#01141ed9;backdrop-filter:blur(16px);border-bottom:1px solid #ffffff24}
 nav{font:600 15px Arial;letter-spacing:.02em;text-transform:none}
 #brand{position:fixed;margin:0;top:0;left:0;z-index:5;width:min(56vw,940px,105svh);transform-origin:0 0;transform:translate(calc(50vw - 50%),calc(32svh - 50%))}
 #brand img,#brand a{display:block;width:100%}

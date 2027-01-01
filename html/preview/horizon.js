@@ -2,15 +2,43 @@
 const sea = $('sea'), ctx = sea.getContext('2d'), brand = $('brand');
 const header = document.querySelector('header');
 let w, h, frame, last = 0;
-function dock() {
-  const p = Math.min(1, Math.max(0, scrollY / (h * .52)));
-  const t = p*p*(3-2*p);
-  const width = brand.offsetWidth;
-  const small = Math.min(w*.39, header.offsetHeight*2.5);
+// Critically damped follow, preserving velocity across scroll reversals.
+let position=0, velocity=0, target=0, dockFrame=0, previousTime=0;
+let width, small, headerHeight;
+function paintDock(t) {
   const x = (w-width)/2*(1-t) + w*.03*t;
-  const y = (h*.32-width/8)*(1-t) + (header.offsetHeight-small/4)/2*t;
-  brand.style.transform = 'translate('+x+'px,'+y+'px) scale('+(1-t+t*small/width)+')';
-  header.classList.toggle('docked', p > .87);
+  const y = (h*.32-width/8)*(1-t) + (headerHeight-small/4)/2*t;
+  brand.style.transform = 'translate3d('+x+'px,'+y+'px,0) scale('+(1-t+t*small/width)+')';
+  const fade = Math.max(0, Math.min(1, (t-.68)/.32));
+  header.style.setProperty('--glass',fade*fade*(3-2*fade));
+}
+function followDock(now) {
+  const dt = Math.max(0, now-previousTime)/1000;
+  previousTime = now;
+  const rate = 23, decay = Math.exp(-rate*dt);
+  const gap = position-target, c = velocity+rate*gap;
+  position = target+(gap+c*dt)*decay;
+  velocity = (velocity-rate*c*dt)*decay;
+  if (Math.abs(position-target)<.0001 && Math.abs(velocity)<.003) {
+    position = target;
+    velocity = dockFrame = 0;
+  } else {
+    dockFrame = requestAnimationFrame(followDock);
+  }
+  paintDock(position);
+}
+function dock(snap=false) {
+  const p = Math.min(1, Math.max(0, scrollY / (h * .52)));
+  target = p*p*(3-2*p);
+  if (snap === true || reduce.matches || level==='lite') {
+    cancelAnimationFrame(dockFrame);
+    velocity = dockFrame = 0;
+    position = target;
+    paintDock(position);
+  } else if (!dockFrame && target!==position) {
+    previousTime = performance.now();
+    dockFrame = requestAnimationFrame(followDock);
+  }
   $('progress').style.transform='scaleX('+scrollY/Math.max(1,root.scrollHeight-innerHeight)+')';
 }
 function resizeSea() {
@@ -18,7 +46,10 @@ function resizeSea() {
   const d = Math.min(devicePixelRatio,level==='high'?1.6:1,2000/w);
   sea.width = w*d; sea.height = h*d;
   ctx.setTransform(d,0,0,d,0,0);
-  dock(); draw(0);
+  width = brand.offsetWidth;
+  headerHeight = header.offsetHeight;
+  small = Math.min(w*.39, headerHeight*2.5);
+  dock(true); draw(0);
 }
 function light(x,y,rx,ry,opacity) {
   ctx.save(); ctx.translate(x,y); ctx.scale(rx,ry);
@@ -73,7 +104,7 @@ function animate(now) {
 function refresh() {
   cancelAnimationFrame(frame);
   if(document.hidden || !visible)return;
-  resizeSea();
+  if (w!==sea.clientWidth || h!==sea.clientHeight || level==='lite' || reduce.matches) resizeSea();
   if(level!=='lite'&&!reduce.matches)frame=requestAnimationFrame(animate);
 }
 addEventListener('scroll',dock,{passive:true});
