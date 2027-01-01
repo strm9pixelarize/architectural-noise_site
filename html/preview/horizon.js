@@ -2,10 +2,7 @@
 const sea = $('sea'), ctx = sea.getContext('2d'), brand = $('brand');
 const header = document.querySelector('header');
 let w, h, frame, last = 0;
-// Critically damped follow, preserving velocity across scroll reversals.
-let position=0, velocity=0, target=0, dockFrame=0, previousTime=0;
 let width, small, headerHeight;
-const touchDock = matchMedia('(any-pointer: coarse), (max-width: 800px)');
 let scrollLogo;
 function logoTransform(t) {
   const x = (w-width)/2*(1-t) + w*.03*t;
@@ -17,12 +14,12 @@ function paintDock(t) {
   const fade = Math.max(0, Math.min(1, (t-.68)/.32));
   header.style.setProperty('--glass',fade*fade*(3-2*fade));
 }
-// Start moving immediately on touch. The same quadratic easing runs in
+// Start moving immediately on all devices. The same quadratic easing runs in
 // the scroll-event fallback if native bounded timelines are unavailable.
 function bindLogo() {
   scrollLogo?.cancel();
   scrollLogo = null;
-  if (!touchDock.matches || !window.ScrollTimeline ||
+  if (!window.ScrollTimeline ||
       !window.Animation || !('rangeEnd' in Animation.prototype)) return;
   try {
     const timeline = new ScrollTimeline({source:document.scrollingElement, axis:'y'});
@@ -37,33 +34,9 @@ function bindLogo() {
     scrollLogo = null;
   }
 }
-function followDock(now) {
-  const dt = Math.max(0, now-previousTime)/1000;
-  previousTime = now;
-  const rate = 23, decay = Math.exp(-rate*dt);
-  const gap = position-target, c = velocity+rate*gap;
-  position = target+(gap+c*dt)*decay;
-  velocity = (velocity-rate*c*dt)*decay;
-  if (Math.abs(position-target)<.0001 && Math.abs(velocity)<.003) {
-    position = target;
-    velocity = dockFrame = 0;
-  } else {
-    dockFrame = requestAnimationFrame(followDock);
-  }
-  paintDock(position);
-}
-function dock(snap=false) {
+function dock() {
   const p = Math.min(1, Math.max(0, scrollY / (h * .52)));
-  target = touchDock.matches ? p*(2-p) : p*p*(3-2*p);
-  if (snap === true || touchDock.matches || reduce.matches || level==='lite') {
-    cancelAnimationFrame(dockFrame);
-    velocity = dockFrame = 0;
-    position = target;
-    paintDock(position);
-  } else if (!dockFrame && target!==position) {
-    previousTime = performance.now();
-    dockFrame = requestAnimationFrame(followDock);
-  }
+  paintDock(p*(2-p));
   $('progress').style.transform='scaleX('+scrollY/Math.max(1,root.scrollHeight-innerHeight)+')';
 }
 function resizeSea() {
@@ -75,7 +48,7 @@ function resizeSea() {
   headerHeight = header.offsetHeight;
   small = Math.min(w*.39, headerHeight*2.5);
   bindLogo();
-  dock(true); draw(0);
+  dock(); draw(0);
 }
 function light(x,y,rx,ry,opacity) {
   ctx.save(); ctx.translate(x,y); ctx.scale(rx,ry);
@@ -151,7 +124,6 @@ function refresh() {
   if (w!==sea.clientWidth || h!==sea.clientHeight || level==='lite' || reduce.matches) resizeSea();
   if(level!=='lite'&&!reduce.matches)frame=requestAnimationFrame(animate);
 }
-touchDock.addEventListener('change',resizeSea);
 addEventListener('scroll',dock,{passive:true});
 addEventListener('resize',resizeSea);
 document.addEventListener('visibilitychange',refresh);
