@@ -155,24 +155,19 @@
         .cast-movie-frame {
             border: 1px solid rgba(252, 167, 63, 0.45);
             box-shadow: 0 0 60px -12px rgba(252, 167, 63, 0.45), 0 24px 60px -24px rgba(0, 0, 0, 0.9);
-            background: #000;
+            display: block; width: 100%; padding: clamp(24px, 5vw, 64px) 7%; background: #091725; cursor: pointer;
         }
-        .cast-movie { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
-        .cast-movie-logo { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: #000; }
-        /* 全画面イントロ: 終わる3秒前から手前に寄りながらフェードアウト */
+        .cast-movie-logo { display: block; width: 100%; height: auto; }
         .cast-intro {
-            position: fixed; inset: 0; z-index: 9999; background: #000;
-            will-change: transform, opacity;
+            position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none;
+            padding: 0; margin: 0; border: 0; overflow: hidden; background: #091725;
+            transition: opacity 300ms ease;
         }
-        .cast-intro video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
-        .cast-intro.is-fading {
-            opacity: 0; transform: scale(1.08); pointer-events: none;
-            transition: opacity 4s ease, transform 4s ease;
-        }
-        .cast-intro.is-leaving {
-            opacity: 0; transform: scale(1.04); pointer-events: none;
-            transition: opacity 0.5s ease, transform 0.5s ease;
-        }
+        .cast-intro:not([open]) { display: none; }
+        .cast-intro::backdrop { background: transparent; }
+        .cast-intro img { width: 100%; height: 100%; object-fit: contain; visibility: hidden; }
+        .cast-intro.is-leaving { opacity: 0; }
+        body:has(#cast-intro[open]) { overflow: hidden; }
         .cast-intro-skip {
             position: absolute; top: 1rem; right: 1rem;
             width: 2.5rem; height: 2.5rem; border-radius: 9999px;
@@ -180,7 +175,6 @@
             color: #fca73f; font-size: 1.1rem; line-height: 1; cursor: pointer;
             backdrop-filter: blur(6px);
         }
-        body.cast-intro-lock { overflow: hidden; }
         /* Dev Logs: 日付グループ内は頭7行ほど見せてスクロール */
         .cast-devlog-body {
             max-height: 14.5rem; overflow-y: auto;
@@ -189,15 +183,6 @@
         .cast-devlog-body::-webkit-scrollbar { width: 6px; }
         .cast-devlog-body::-webkit-scrollbar-thumb { background: rgba(252, 167, 63, 0.45); border-radius: 9999px; }
         .cast-devlog-body::-webkit-scrollbar-track { background: transparent; }
-        .cast-movie-sound {
-            position: absolute; left: 0.75rem; bottom: 0.75rem;
-            display: inline-flex; align-items: center; gap: 0.45rem;
-            padding: 0.5rem 0.9rem; border-radius: 9999px;
-            background: rgba(2, 6, 23, 0.72); border: 1px solid rgba(252, 167, 63, 0.55);
-            color: #fca73f; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700;
-            backdrop-filter: blur(6px); cursor: pointer; transition: background 0.2s, color 0.2s;
-        }
-        .cast-movie-sound:hover { background: rgba(252, 167, 63, 0.9); color: #020617; }
         .cast-catch { font-size: min(3.2rem, 7.5vw); line-height: 1.25; }
         .cast-catch .cast-catch-sub { display: block; font-size: min(2rem, 5.2vw); margin-top: 0.35em; white-space: nowrap; }
         html[lang="en"] .cast-catch .cast-catch-sub { font-size: min(1.7rem, 4.4vw); }
@@ -282,13 +267,9 @@
                 <span>SELF-MADE ANDROID APP // v1.0.0 // ON AIR</span>
             </div>
 
-            <div class="cast-movie-frame relative max-w-4xl mx-auto rounded-3xl overflow-hidden">
-                <img id="cast-movie-logo" class="cast-movie-logo" src="/castation/images/cast-ripple-v4.svg" alt="#Castation*">
-                <button type="button" id="cast-movie-sound" class="cast-movie-sound">
-                    <svg class="w-3.5 h-3.5 fill-current"><use href="/icons/sprites.svg#volume-high"></use></svg>
-                    <span data-i18n="cast.movie.soundOn">音声付きで再生</span>
-                </button>
-            </div>
+            <button type="button" id="cast-movie-logo" class="cast-movie-frame relative max-w-4xl mx-auto rounded-3xl overflow-hidden" aria-label="#Castation* イントロ再生 / Replay intro">
+                <img class="cast-movie-logo" src="/castation/images/cast-header.svg" width="2060" height="582" alt="#Castation*">
+            </button>
 
             <h1 class="cast-catch font-extrabold font-mono text-white">
                 <span data-i18n-html="cast.hero.act1">聴<span class="text-[#fca73f]">く</span></span><span class="text-slate-500">、</span><span data-i18n-html="cast.hero.act2">見<span class="text-[#fca73f]">る</span></span><span class="text-slate-500">、</span><span class="cast-glow" data-i18n-html="cast.hero.act3">届<span class="text-[#fca73f]">ける</span></span><span class="text-slate-500">。</span>
@@ -702,74 +683,79 @@
     <!-- エフェクト用 JS -->
     <script src="/js/effects.js?v=20261211-1"></script>
 
-    <!-- ブランドムービー: 全画面イントロ (終わる1.5秒前から4秒かけて手前にフェードアウト) -->
-    <div id="cast-intro" class="cast-intro" hidden>
-        <video id="cast-movie" src="/castation/images/brand-movie.mp4" poster="/castation/images/brand-poster.webp" muted playsinline preload="none" data-i18n-aria="cast.movie.aria" aria-label="#Castation* ブランドムービー"></video>
-        <button type="button" id="cast-intro-skip" class="cast-intro-skip" aria-label="Skip">&times;</button>
-    </div>
+    <!-- 音声プレイヤーには触れず、V4 をページ内の全画面で再生する。 -->
+    <dialog id="cast-intro" class="cast-intro" aria-label="#Castation*">
+        <img alt="#Castation*">
+        <button type="button" class="cast-intro-skip" aria-label="Skip / スキップ">×</button>
+    </dialog>
     <script>
-    (function () {
-        var intro = document.getElementById('cast-intro');
-        var video = document.getElementById('cast-movie');
-        var skip = document.getElementById('cast-intro-skip');
-        var btn = document.getElementById('cast-movie-sound');
-        if (!intro || !video || !btn) return;
-        var leaving = false;
-        function finish(ms) {
-            setTimeout(function () {
-                intro.hidden = true;
-                intro.classList.remove('is-leaving', 'is-fading');
-                document.body.classList.remove('cast-intro-lock');
-                video.pause();
-                leaving = false;
-            }, ms);
+    (() => {
+        const dialog = document.getElementById('cast-intro');
+        const replay = document.getElementById('cast-movie-logo');
+        const image = dialog.querySelector('img');
+        const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+        if (!dialog.showModal || reduced.matches) {
+            replay.disabled = true;
+            replay.style.cursor = 'default';
+            return;
         }
-        function leave() {
-            if (leaving) return;
-            leaving = true;
-            intro.classList.add('is-leaving');
-            finish(550);
+
+        let active;
+        let timer;
+        function closeIntro() {
+            clearTimeout(timer);
+            if (active) active.abort();
+            active = null;
+            image.onload = image.onerror = null;
+            image.style.visibility = 'hidden';
+            image.removeAttribute('src');
+            if (dialog.open) dialog.close();
+            dialog.classList.remove('is-leaving');
         }
-        // 終わる1.5秒前から4秒かけて手前に寄りながらフェードアウト
-        video.addEventListener('timeupdate', function () {
-            if (leaving || intro.hidden || !video.duration) return;
-            if (video.duration - video.currentTime <= 1.5) {
-                leaving = true;
-                intro.classList.add('is-fading');
-                finish(4050);
+
+        async function playIntro() {
+            if (dialog.open || !dialog.isConnected || reduced.matches) return;
+            const request = new AbortController();
+            active = request;
+            try {
+                dialog.showModal();
+                timer = setTimeout(closeIntro, 3000);
+                const response = await fetch('/castation/images/cast-ripple-v4.svg', { signal: request.signal });
+                if (!response.ok) throw new Error('Castation intro: ' + response.status);
+                const blob = await response.blob();
+                if (request.signal.aborted || !dialog.isConnected) return;
+
+                // HTTP キャッシュを使いつつ、再生位置を毎回リセットする。
+                const url = URL.createObjectURL(blob);
+                const release = () => URL.revokeObjectURL(url);
+                request.signal.addEventListener('abort', release, { once: true });
+                image.onerror = () => {
+                    if (active === request) closeIntro();
+                };
+                image.onload = () => {
+                    request.signal.removeEventListener('abort', release);
+                    release();
+                    if (active !== request || !dialog.open) return;
+                    clearTimeout(timer);
+                    image.style.visibility = 'visible';
+                    timer = setTimeout(() => {
+                        dialog.classList.add('is-leaving');
+                        timer = setTimeout(closeIntro, 300);
+                    }, 5200);
+                };
+                image.src = url;
+            } catch {
+                if (active === request) closeIntro();
             }
-        });
-        function playIntro(withSound) {
-            leaving = false;
-            intro.classList.remove('is-leaving', 'is-fading');
-            intro.hidden = false;
-            document.body.classList.add('cast-intro-lock');
-            video.muted = !withSound;
-            video.controls = false;
-            video.currentTime = 0;
-            var p = video.play();
-            if (p && p.catch) p.catch(function () { leave(); });
         }
-        video.addEventListener('ended', leave);
-        if (skip) skip.addEventListener('click', leave);
-        document.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape' && !intro.hidden) leave();
+        dialog.addEventListener('click', closeIntro);
+        dialog.addEventListener('cancel', event => {
+            event.preventDefault();
+            closeIntro();
         });
-        // ヒーローのボタン: 音声付きで全画面再生 (ラジオ再生中なら止める)
-        btn.addEventListener('click', function () {
-            if (typeof isRadioPlaying !== 'undefined' && isRadioPlaying &&
-                typeof window.toggleRadioPlay === 'function') {
-                window.toggleRadioPlay();
-            }
-            playIntro(true);
-        });
-        // ムービー音声再生中にラジオを始めたらムービーを閉じる
-        document.addEventListener('click', function (e) {
-            if (intro.hidden || video.muted) return;
-            var el = e.target && e.target.closest ? e.target.closest('[onclick]') : null;
-            if (el && (el.getAttribute('onclick') || '').indexOf('toggleRadioPlay') !== -1) leave();
-        }, true);
-        // ページ内の波紋アニメを表示し、既存の動画はボタンからのみ再生。
+        window.addEventListener('pagehide', closeIntro);
+        replay.addEventListener('click', playIntro);
+        playIntro();
     })();
     </script>
 
