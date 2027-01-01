@@ -1,19 +1,13 @@
 const photos=['/heroImage/gsx-s1000rqm4.webp', '/heroImage/my-room.webp', '/heroImage/nothing_products.webp', '/heroImage/tokyo_station.webp']
-, root=document.documentElement, $=s=>document.getElementById(s),hero=$('hero'),camera=$('camera'),quality=$('quality'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
-const slides=[['Mobility','Architectural','Noise','GSX-S1000','バイクも、コードも、音楽も。ねるるの個人実験室。'],['Studio','After','Hours','My room','自宅の片隅から、サイトとラジオを動かす。'],['Devices','Daily','Objects','Nothing','日々使う道具の、形と手触りを記録する。'],['Field notes','Tokyo','Station','東京駅','街を歩いて見つけた、光と構造の記録。']];
-let current=0,level,visible=true;
-photos.forEach((src,i)=>{let img=new Image();img.className='photo';img.alt='';img.src=src;camera.append(img);let b=document.createElement('button');b.style.backgroundImage='url('+src+')';b.ariaLabel=slides[i][3];b.onclick=()=>go(i);$('thumbs').append(b)});
-function go(n){current=(n+4)%4;const [tag,a,b,c,d]=slides[current];$('topic').textContent='/ '+tag;$('title').innerHTML='<span><b>'+a+'</b></span><span><b>'+b+'<i>.</i><i class="star"></i></b></span>';$('desc').textContent=d;$('caption').textContent=c;$('number').innerHTML='<em>0'+(current+1)+'</em>　/　04';photos.forEach((_,i)=>{camera.children[i].classList.toggle('on',i===current);let t=$('thumbs').children[i];t.classList.toggle('active',i===current);t.setAttribute('aria-pressed',i===current)});sample()}
-function setLevel(v){level=reduce.matches?'lite':v;root.className=level;camera.style.translate='none';camera.style.transform='';quality.options[0].textContent=quality.value==='auto'?'Auto · '+level:'FX · Auto'}
+, root=document.documentElement, $=s=>document.getElementById(s),hero=$('hero'),quality=$('quality'),reduce=matchMedia('(prefers-reduced-motion: reduce)');
+let level, visible=true;
+function setLevel(v){level=reduce.matches?'lite':v;root.className=level;quality.options[0].textContent=quality.value==='auto'?'Auto · '+level:'FX · Auto'}
 function choose(){setLevel(quality.value==='auto'?(navigator.hardwareConcurrency<=4||navigator.connection?.saveData?'balanced':'high'):quality.value)}
 quality.onchange=choose;reduce.onchange=choose;choose();
 let sampling=false;
 function sample(){if(sampling||quality.value!=='auto'||level==='lite')return;sampling=true;let prev=0,slow=0,n=0;function tick(t){if(document.hidden||!visible||quality.value!=='auto'){sampling=false;return}if(prev&&t-prev>26)slow++;prev=t;if(++n<27)requestAnimationFrame(tick);else{sampling=false;if(slow>9)setLevel(level==='high'?'balanced':'lite')}}requestAnimationFrame(tick)}
-$('prev').onclick=()=>go(current-1);$('next').onclick=()=>go(current+1);go(0);$('room').src=photos[1];
-let start;hero.ontouchstart=e=>start=e.touches[0];hero.ontouchend=e=>{if(!start)return;let end=e.changedTouches[0],x=start.clientX-end.clientX;if(Math.abs(x)>55&&Math.abs(x)>Math.abs(start.clientY-end.clientY))go(current+Math.sign(x))};
-hero.onpointermove=e=>{if(level==='high'&&e.pointerType==='mouse')camera.style.transform='scale(1.04) translate('+(0.5-e.clientX/innerWidth)*3+'%,'+(0.5-e.clientY/hero.offsetHeight)*3+'%)'};hero.onpointerleave=()=>camera.style.transform='';
+$('room').src=photos[1];
 new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(hero);document.onvisibilitychange=()=>root.classList.toggle('paused',document.hidden);
-onscroll=()=>{$('progress').style.transform='scaleX('+scrollY/Math.max(1,root.scrollHeight-innerHeight)+')';if(visible&&level==='high')camera.style.translate='0 '+scrollY*.17+'px';else camera.style.translate='none'};
 const projects=[
  ['Castation*','音楽とラジオをひとつのプレイヤーに。','castation','/castation/images/cast-card.webp'],
  ['Synchestra','スマホから複数のデバイスを操作する。','synchestra','/heroImage/phone-server.webp'],

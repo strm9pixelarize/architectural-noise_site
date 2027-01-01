@@ -1,0 +1,88 @@
+// All scene coordinates are in CSS pixels.
+const sea = $('sea'), ctx = sea.getContext('2d'), brand = $('brand');
+const header = document.querySelector('header');
+let w, h, frame, last = 0;
+function dock() {
+  const p = Math.min(1, Math.max(0, scrollY / (h * .52)));
+  const t = p*p*(3-2*p);
+  const width = brand.offsetWidth;
+  const small = Math.min(w*.39, header.offsetHeight*2.5);
+  const x = (w-width)/2*(1-t) + w*.03*t;
+  const y = (h*.32-width/8)*(1-t) + (header.offsetHeight-small/4)/2*t;
+  brand.style.transform = 'translate('+x+'px,'+y+'px) scale('+(1-t+t*small/width)+')';
+  header.classList.toggle('docked', p > .87);
+  $('progress').style.transform='scaleX('+scrollY/Math.max(1,root.scrollHeight-innerHeight)+')';
+}
+function resizeSea() {
+  w = sea.clientWidth; h = sea.clientHeight;
+  const d = Math.min(devicePixelRatio,level==='high'?1.6:1,2000/w);
+  sea.width = w*d; sea.height = h*d;
+  ctx.setTransform(d,0,0,d,0,0);
+  dock(); draw(0);
+}
+function light(x,y,rx,ry,opacity) {
+  ctx.save(); ctx.translate(x,y); ctx.scale(rx,ry);
+  const g = ctx.createRadialGradient(0,0,0,0,0,1);
+  g.addColorStop(0,'#fff5ba');g.addColorStop(.14,'#ffac39');g.addColorStop(.45,'#ff782849');g.addColorStop(1,'#ff702000');
+  ctx.globalAlpha=opacity;ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
+}
+function draw(time) {
+  const c=ctx, horizon=h*.55, mid=w/2, dense=level==='high';
+  c.clearRect(0,0,w,h);
+  light(mid,horizon,w*.29,h*.16,.64);
+  light(mid,horizon,w*.32,5,.96);
+  for(let i=1;i<45;i++){
+    light(mid+Math.sin(i*12)*i*.33,horizon+i*h*.004,w*.065*(1+.6*Math.sin(i*19+time)),1.6,.78-i*.016);
+  }
+  for(let i=0;i<5;i++){
+    const r=((time*.12+i/5)%1);
+    c.beginPath();c.ellipse(mid,h*.65,w*.29*r,h*.059*r,0,0,2*Math.PI);
+    c.strokeStyle='rgba(255,176,54,'+Math.sin(r*Math.PI)+')';
+    c.shadowColor='#ff8000';c.shadowBlur=7;c.lineWidth=1.35;c.stroke();
+  }
+  c.shadowBlur=0;
+  // Rows of dots get larger and further apart toward the viewer.
+  const rows=dense?84:48;
+  for(let j=0;j<rows;j++){
+    const z=j/rows, step=(dense?3:5)+z*z*6;
+    c.fillStyle='#fff6e7';
+    for(let x=0;x<w;x+=step){
+      const u=Math.abs(x-mid)/mid;
+      if(u<.09+z*.4)continue;
+      const wave=Math.sin(u*11+z*13-time*.52)+.45*Math.sin(u*22-z*9+time*.7);
+      const y=h*(.58+.34*z*z-u*(.24-.08*z)+u*.053*wave);
+      c.globalAlpha=Math.max(0,Math.min(1,(u-.09-z*.4)*4))*(.3+.68*z)*(.65+.35*Math.cos(z*35+u*6-time*.3));
+      const size=.9+z*z*2.1;
+      c.fillRect(x,y,size,size);
+    }
+  }
+  c.globalAlpha=1;
+  c.beginPath();
+  for(let x=0;x<=w;x+=1){
+    const u=Math.abs(x-mid)/mid;
+    const y=h*(.614-.093*u*u+.017*Math.sin(17*u+time*.55)*Math.min(1,5*u)-.073*Math.exp(-u*u*600));
+    c.lineTo(x,y);
+  }
+  c.shadowColor='#ff8a00';c.shadowBlur=16;c.strokeStyle='#ff9500';c.lineWidth=4;c.stroke();
+  c.shadowBlur=6;c.lineWidth=1.5;c.strokeStyle='#fff4bd';c.stroke();c.shadowBlur=0;
+}
+function animate(now) {
+  if(now-last>=(level==='high'?32:60)){draw(now/1000);last=now}
+  frame=requestAnimationFrame(animate);
+}
+function refresh() {
+  cancelAnimationFrame(frame);
+  if(document.hidden || !visible)return;
+  resizeSea();
+  if(level!=='lite'&&!reduce.matches)frame=requestAnimationFrame(animate);
+}
+addEventListener('scroll',dock,{passive:true});
+addEventListener('resize',resizeSea);
+document.addEventListener('visibilitychange',refresh);
+new MutationObserver(refresh).observe(root,{attributes:true,attributeFilter:['class']});
+new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting;
+  refresh();
+}).observe(sea);
+resizeSea();
+sample();
