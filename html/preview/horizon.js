@@ -57,23 +57,38 @@ function light(x,y,rx,ry,opacity) {
   g.addColorStop(0,'#fff5ba');g.addColorStop(.14,'#ffac39');g.addColorStop(.45,'#ff782849');g.addColorStop(1,'#ff702000');
   ctx.globalAlpha=opacity;ctx.fillStyle=g;ctx.fillRect(-1,-1,2,2);ctx.restore();
 }
+let monitor;
+if (new URLSearchParams(location.search).get('debug') === '1') {
+  import('./perf.js?v=1').then(({mount}) => {
+    monitor = mount(() => level, () => draw(performance.now()/1000));
+  }).catch(error => console.warn('Preview monitor unavailable', error));
+}
 function draw(time) {
+  const fx = monitor?.effects;
+  const start = monitor && performance.now();
+  if (fx && !fx.background) {
+    ctx.clearRect(0,0,w,h);
+    return;
+  }
+  const glow = !fx || fx.glow;
   const c=ctx, horizon=h*.55, mid=w/2, dense=level==='high';
   c.clearRect(0,0,w,h);
-  light(mid,horizon,w*.29,h*.16,.64);
-  light(mid,horizon,w*.32,5,.96);
-  for(let i=1;i<45;i++){
-    light(mid+Math.sin(i*12)*i*.33,horizon+i*h*.004,w*.065*(1+.6*Math.sin(i*19+time)),1.6,.78-i*.016);
+  if (glow) {
+    light(mid,horizon,w*.29,h*.16,.64);
+    light(mid,horizon,w*.32,5,.96);
+    for(let i=1;i<45;i++){
+      light(mid+Math.sin(i*12)*i*.33,horizon+i*h*.004,w*.065*(1+.6*Math.sin(i*19+time)),1.6,.78-i*.016);
+    }
   }
-  for(let i=0;i<5;i++){
+  if (!fx || fx.ripples) for(let i=0;i<5;i++){
     const r=((time*.12+i/5)%1);
     c.beginPath();c.ellipse(mid,h*.65,w*.29*r,h*.059*r,0,0,2*Math.PI);
     c.strokeStyle='rgba(255,176,54,'+Math.sin(r*Math.PI)+')';
-    c.shadowColor='#ff8000';c.shadowBlur=7;c.lineWidth=1.35;c.stroke();
+    c.shadowColor='#ff8000';c.shadowBlur=glow?7:0;c.lineWidth=1.35;c.stroke();
   }
   c.shadowBlur=0;
   // Rows of dots get larger and further apart toward the viewer.
-  const rows=dense?84:48;
+  const rows = fx && !fx.dots ? 0 : (dense ? 84 : 48);
   for(let j=0;j<rows;j++){
     const z=j/rows, step=(dense?3:5)+z*z*6;
     c.fillStyle='#fff6e7';
@@ -88,17 +103,20 @@ function draw(time) {
     }
   }
   c.globalAlpha=1;
-  c.beginPath();
-  for(let x=0;x<=w;x+=1){
-    const u=Math.abs(x-mid)/mid;
-    const y=h*(.614-.093*u*u+.017*Math.sin(17*u+time*.55)*Math.min(1,5*u)-.073*Math.exp(-u*u*600));
-    c.lineTo(x,y);
+  if (!fx || fx.signal) {
+    c.beginPath();
+    for(let x=0;x<=w;x+=1){
+      const u=Math.abs(x-mid)/mid;
+      const y=h*(.614-.093*u*u+.017*Math.sin(17*u+time*.55)*Math.min(1,5*u)-.073*Math.exp(-u*u*600));
+      c.lineTo(x,y);
+    }
+    c.shadowColor='#ff8a00';c.shadowBlur=glow?16:0;c.strokeStyle='#ff9500';c.lineWidth=4;c.stroke();
+    c.shadowBlur=glow?6:0;c.lineWidth=1.5;c.strokeStyle='#fff4bd';c.stroke();c.shadowBlur=0;
   }
-  c.shadowColor='#ff8a00';c.shadowBlur=16;c.strokeStyle='#ff9500';c.lineWidth=4;c.stroke();
-  c.shadowBlur=6;c.lineWidth=1.5;c.strokeStyle='#fff4bd';c.stroke();c.shadowBlur=0;
+  if (monitor) monitor.record(performance.now()-start);
 }
 function animate(now) {
-  if(now-last>=(level==='high'?32:60)){draw(now/1000);last=now}
+  if(monitor?.effects.background!==false && now-last>=(level==='high'?32:60)){draw(now/1000);last=now}
   frame=requestAnimationFrame(animate);
 }
 function refresh() {
