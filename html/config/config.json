@@ -264,11 +264,11 @@
       "date": "2026.12",
       "image": "./castation/images/cast-card.webp",
       "tags": ["Android", "Kotlin", "AzuraCast", "Subsonic"],
-      "description": "聴く、見る、届ける。ラジオと音楽プレイヤーの融合。ラジオ再生・リクエスト・DJ生配信と、フォルダ型／Subsonicの音楽ライブラリを1つに統合。最新版 v0.5.0_internal-debug を検証用に配布中。",
-      "description_en": "Listen, watch, deliver — a radio and music player in one. Radio playback, song requests and live DJ streaming, unified with folder-based and Subsonic music libraries. v0.5.0_internal-debug is currently distributed for testing.",
-      "schematic_en": "#Castation* (Kotlin / Compose / Media3)\n├─ Radio : AzuraCast playback / requests / live DJ\n├─ Library : folder-based / Subsonic\n└─ Player : fullscreen 4-page / EQ / dark theme",
+      "description": "ラジオの放送履歴から曲を探す。好きなフレーズをA/Bリピートで練習する。自分の局から生配信する。10バンドEQとGoogle Castにも対応したAndroid音楽プレイヤー。",
+      "description_en": "Find songs in radio history, practice a phrase with A/B repeat, or go live on your own station. An Android music player with a 10-band EQ and Google Cast.",
+      "schematic_en": "#Castation* (Kotlin / Compose / Media3)\n├─ Radio : AzuraCast playback / requests / live DJ\n├─ Library : folder-based / Subsonic\n└─ Player : A/B repeat / 10-band EQ / Google Cast",
       "page": "./castation/",
-      "schematic": "#Castation* (Kotlin / Compose / Media3)\n├─ Radio : AzuraCast 再生 / リクエスト / DJ生配信\n├─ Library : フォルダ型 / Subsonic\n└─ Player : 全画面4ページ / EQ / ダークテーマ"
+      "schematic": "#Castation* (Kotlin / Compose / Media3)\n├─ Radio : AzuraCast 再生 / リクエスト / DJ生配信\n├─ Library : フォルダ型 / Subsonic\n└─ Player : A/Bリピート / 10バンドEQ / Google Cast"
     },
     {
       "id": "phone_server",
