@@ -101,7 +101,7 @@
         screen.addEventListener('introclosed', dismiss, { once: true });
         screen.style.display = 'flex';
         // SVG の HTTP キャッシュは活かし、SMIL の再生位置は毎回リセットする。
-        const source = blue ? '/intro-v9-blue.svg' : '/intro-v9.svg';
+        const source = blue ? '/intro-v12-blue.svg' : '/intro-v12.svg';
         fetch(source, { signal: request.signal })
             .then(response => {
                 if (!response.ok) throw new Error('Intro SVG: ' + response.status);
