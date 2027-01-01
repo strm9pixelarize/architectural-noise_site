@@ -15,7 +15,7 @@ hero.onpointermove=e=>{if(level==='high'&&e.pointerType==='mouse')camera.style.t
 new IntersectionObserver(([e])=>visible=e.isIntersecting).observe(hero);document.onvisibilitychange=()=>root.classList.toggle('paused',document.hidden);
 onscroll=()=>{$('progress').style.transform='scaleX('+scrollY/Math.max(1,root.scrollHeight-innerHeight)+')';if(visible&&level==='high')camera.style.translate='0 '+scrollY*.17+'px';else camera.style.translate='none'};
 const projects=[
- ['Castation*','音楽とラジオをひとつのプレイヤーに。','castation','/castation/images/logo-card.webp'],
+ ['Castation*','音楽とラジオをひとつのプレイヤーに。','castation','/castation/images/cast-card.webp'],
  ['Synchestra','スマホから複数のデバイスを操作する。','synchestra','/heroImage/phone-server.webp'],
  ['LED Controller','自宅サーバーから LED 電光掲示板へ。','led-controller','/heroImage/led-signage.jpg'],
  ['GSX-S1000X','GSX-S1000 の外装スワップ計画。','gsx-s1000x',photos[0]]

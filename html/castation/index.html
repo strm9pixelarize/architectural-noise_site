@@ -259,10 +259,7 @@
     <header class="border-b border-slate-800 bg-slate-950/80 backdrop-blur-md sticky top-0 z-40 text-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
             <a href="/castation/" class="flex items-center gap-2.5 font-mono font-bold text-[#fca73f] hover:text-[#e09230] transition group">
-                <div class="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-[#fca73f] group-hover:scale-105 transition-transform">
-                    <svg class="w-4 h-4 fill-current"><use href="/icons/sprites.svg#radio-play"></use></svg>
-                </div>
-                <span>#Castation*</span>
+                <img src="/castation/images/cast-header.svg" width="148" height="42" style="width:min(38vw,148px);height:auto" alt="#Castation*">
             </a>
 
             <div class="flex items-center gap-3">
@@ -286,7 +283,7 @@
             </div>
 
             <div class="cast-movie-frame relative max-w-4xl mx-auto rounded-3xl overflow-hidden">
-                <img id="cast-movie-logo" class="cast-movie-logo" src="/castation/images/brand-poster.webp" alt="#Castation*">
+                <img id="cast-movie-logo" class="cast-movie-logo" src="/castation/images/cast-ripple-v4.svg" alt="#Castation*">
                 <button type="button" id="cast-movie-sound" class="cast-movie-sound">
                     <svg class="w-3.5 h-3.5 fill-current"><use href="/icons/sprites.svg#volume-high"></use></svg>
                     <span data-i18n="cast.movie.soundOn">音声付きで再生</span>
@@ -707,7 +704,7 @@
 
     <!-- ブランドムービー: 全画面イントロ (終わる1.5秒前から4秒かけて手前にフェードアウト) -->
     <div id="cast-intro" class="cast-intro" hidden>
-        <video id="cast-movie" src="/castation/images/brand-movie.mp4" poster="/castation/images/brand-poster.webp" muted playsinline preload="auto" data-i18n-aria="cast.movie.aria" aria-label="#Castation* ブランドムービー"></video>
+        <video id="cast-movie" src="/castation/images/brand-movie.mp4" poster="/castation/images/brand-poster.webp" muted playsinline preload="none" data-i18n-aria="cast.movie.aria" aria-label="#Castation* ブランドムービー"></video>
         <button type="button" id="cast-intro-skip" class="cast-intro-skip" aria-label="Skip">&times;</button>
     </div>
     <script>
@@ -730,7 +727,6 @@
         function leave() {
             if (leaving) return;
             leaving = true;
-            try { sessionStorage.setItem('cast-intro-seen', '1'); } catch (e) {}
             intro.classList.add('is-leaving');
             finish(550);
         }
@@ -739,7 +735,6 @@
             if (leaving || intro.hidden || !video.duration) return;
             if (video.duration - video.currentTime <= 1.5) {
                 leaving = true;
-                try { sessionStorage.setItem('cast-intro-seen', '1'); } catch (e) {}
                 intro.classList.add('is-fading');
                 finish(4050);
             }
@@ -774,11 +769,7 @@
             var el = e.target && e.target.closest ? e.target.closest('[onclick]') : null;
             if (el && (el.getAttribute('onclick') || '').indexOf('toggleRadioPlay') !== -1) leave();
         }, true);
-        // 初回表示だけ無音で自動再生 (セッション内1回、動きを減らす設定では出さない)
-        var seen = false;
-        try { seen = sessionStorage.getItem('cast-intro-seen') === '1'; } catch (e) {}
-        var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        if (!seen && !reduce) playIntro(false);
+        // ページ内の波紋アニメを表示し、既存の動画はボタンからのみ再生。
     })();
     </script>
 
