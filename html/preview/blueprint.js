@@ -139,20 +139,18 @@
     }
     const cross=temp(body,'path',{d:'M151 246h70M186 211v70',stroke:'#ffb82d','stroke-width':2});
     const wire=temp(body,'g',{fill:'none',stroke:'#ffc351','stroke-width':1.5});
-    const assembly=temp(body,'g',{fill:'url(#bronze)',stroke:'#ffe895','stroke-width':1.45,'stroke-linejoin':'round'});
-    const faces=[...$('metal').children];
-    const parts=[
-      [0,2,0,-200,1810],[2,4,0,215,1170],[4,6,195,-112,1290],
-      [6,8,-220,-127,1420],[8,11,-190,110,1550],
-      [11,15,0,-255,1670],[15,18,-250,144,1880]
-    ].map(([a,b,x,y,delay])=>{
-      const group=node(assembly,'g');
-      for(const face of faces.slice(a,b)){
-        node(wire,'path',{d:face.getAttribute('d'),pathLength:1,'stroke-dasharray':'1 1'});
-        group.append(face.cloneNode(true));
-      }
-      return {group,x,y,delay};
-    });
+    const defs=art.querySelector('defs');
+    const gold=temp(defs,'clipPath',{id:'gold-front'});
+    const front=node(gold,'polygon');
+    const edge=temp(defs,'clipPath',{id:'shine-front'});
+    const band=node(edge,'polygon');
+    const fill=temp(body,'use',{href:'#metal','clip-path':'url(#gold-front)'});
+    const shine=temp(body,'g',{'clip-path':'url(#shine-front)',fill:'#fff6bb'});
+    for(const face of $('metal').children){
+      const d=face.getAttribute('d');
+      node(wire,'path',{d,pathLength:1,'stroke-dasharray':'1 1'});
+      node(shine,'path',{d});
+    }
     const clip=temp(art.querySelector('defs'),'clipPath',{id:'pulse-reveal'});
     const rect=node(clip,'rect',{y:240,height:145});
     pulse.setAttribute('clip-path','url(#pulse-reveal)');
@@ -205,15 +203,16 @@
       guides.style.opacity=ticks.style.opacity=spread;
       guides.setAttribute('transform','translate(186 246) scale('+spread+') translate(-186 -246)');
       wire.setAttribute('stroke-dashoffset',1-ramp(520,730));
-      wire.style.opacity=1-ramp(1620,580);
-      for(const {group,x,y,delay} of parts){
-        const p=out(ramp(delay,355));
-        group.style.opacity=ramp(delay,115);
-        group.setAttribute('transform','translate('+x*(1-p)+' '+y*(1-p)+') translate(186 246) scale('+(.75+.25*p)+') translate(-186 -246)');
-      }
-      assembly.style.opacity=t<2240?1:0;
-      solid.style.opacity=t<2240?0:1;
-      bloom.style.opacity=ramp(2170,85)*(1-.65*ramp(2255,300));
+      // A shared x-y threshold keeps the sweep continuous across every beam.
+      const progress=ramp(1050,1250);
+      const q=-450+830*(.55*progress+.45*smooth(progress));
+      front.setAttribute('points',`-600,-40 ${q-40},-40 ${q+540},540 -600,540`);
+      band.setAttribute('points',`${q-52},-40 ${q-40},-40 ${q+540},540 ${q+528},540`);
+      wire.style.opacity=1-ramp(2000,300);
+      shine.style.opacity=.86*(1-ramp(2230,70));
+      fill.style.opacity=progress<1?1:0;
+      solid.style.opacity=progress<1?0:1;
+      bloom.style.opacity=ramp(2280,80)*(1-.65*ramp(2360,240));
       halo.style.opacity=ramp(1050,1200);
       const travel=out(ramp(3190,610));
       rect.setAttribute('x',186-1000*travel);

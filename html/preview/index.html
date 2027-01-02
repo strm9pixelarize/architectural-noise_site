@@ -107,7 +107,7 @@
 <script>
   const sceneScript = document.createElement('script');
   sceneScript.src = new URLSearchParams(location.search).get('scene') === 'waves'
-    ? './horizon.js?v=6' : './blueprint.js?v=2';
+    ? './horizon.js?v=6' : './blueprint.js?v=3';
   sceneScript.onerror = () => {
     document.getElementById('boot-cover')?.remove();
     if (sceneScript.src.includes('blueprint.js')) sceneScript.src = './horizon.js?v=6';
