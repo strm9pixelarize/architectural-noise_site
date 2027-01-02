@@ -137,23 +137,32 @@
       temporary.push(el);
       return el;
     }
-    const cross=temp(body,'path',{d:'M151 246h70M186 211v70',stroke:'#ffb82d','stroke-width':2});
-    const wire=temp(body,'g',{fill:'none',stroke:'#ffc351','stroke-width':1.5});
+    // Project one diagonal in viewport coordinates onto both SVG groups.
     const defs=art.querySelector('defs');
-    const gold=temp(defs,'clipPath',{id:'gold-front'});
-    const front=node(gold,'polygon');
-    const edge=temp(defs,'clipPath',{id:'shine-front'});
-    const band=node(edge,'polygon');
-    const fill=temp(body,'use',{href:'#metal','clip-path':'url(#gold-front)'});
-    const shine=temp(body,'g',{'clip-path':'url(#shine-front)',fill:'#fff6bb'});
-    for(const face of $('metal').children){
-      const d=face.getAttribute('d');
-      node(wire,'path',{d,pathLength:1,'stroke-dasharray':'1 1'});
-      node(shine,'path',{d});
+    function revealGroup(group,id) {
+      const [x,y,s]=group.getAttribute('transform').match(/[-.\d]+/g).map(Number);
+      const clip=temp(defs,'clipPath',{id});
+      const shape=node(clip,'polygon',{transform:'scale('+(1/s)+') translate('+(-x)+' '+(-y)+')'});
+      group.setAttribute('clip-path','url(#'+id+')');
+      return shape;
     }
-    const clip=temp(art.querySelector('defs'),'clipPath',{id:'pulse-reveal'});
-    const rect=node(clip,'rect',{y:240,height:145});
-    pulse.setAttribute('clip-path','url(#pulse-reveal)');
+    const fronts=[revealGroup(body,'scene-front'),revealGroup(letters,'type-front')];
+    const draft=temp(art,'g',{fill:'none',stroke:'#ffc351','stroke-width':1.5});
+    const cross=node(draft,'path',{d:'M151 246h70M186 211v70','stroke-width':2});
+    const wire=node(draft,'g');
+    for(const face of $('metal').children){
+      node(wire,'path',{d:face.getAttribute('d'),pathLength:1,'stroke-dasharray':'1 1'});
+    }
+    const gradient=temp(defs,'linearGradient',{id:'wash',gradientUnits:'userSpaceOnUse',x1:-.38*vw,x2:.12*vw});
+    for(const [offset,color,opacity] of [[0,'#ff7400',0],[.48,'#ff9000',.13],[.72,'#ffbf41',.42],[.76,'#fff3b2',.77],[.79,'#ffb331',.28],[1,'#ff8800',0]]){
+      node(gradient,'stop',{offset,'stop-color':color,'stop-opacity':opacity});
+    }
+    const sweep=temp(art,'g');
+    node(sweep,'rect',{x:-.38*vw,y:0,width:.5*vw,height:vh,fill:'url(#wash)'});
+    for(let i=0;i<34;i++){
+      node(sweep,'rect',{x:-vw*(.32*((i*47)%37)/37),y:vh*((i*17)%35)/35,
+        width:vw*(.06+.16*(i%7)/7),height:1.5+i%3,fill:'#ffe099',opacity:.14+.08*(i%4)});
+    }
     const skip=document.createElement('button');
     skip.textContent='SKIP  ↗';
     skip.setAttribute('aria-label','イントロをスキップ');
@@ -161,7 +170,7 @@
     document.body.append(skip);
     let frame,done=false;
     const startTime=performance.now();
-    const timer=setTimeout(finish,4900);
+    const timer=setTimeout(finish,2900);
     function key(e){if(e.key==='Escape'||e.key==='Tab')finish()}
     function finish(){
       if(done)return;
@@ -171,7 +180,8 @@
       skip.remove();
       temporary.forEach(el=>el.remove());
       body.setAttribute('transform',initial);
-      pulse.removeAttribute('clip-path');
+      body.removeAttribute('clip-path');
+      letters.removeAttribute('clip-path');
       guides.removeAttribute('transform');
       for(const el of [halo,guides,ticks,pulse,pool,bloom,solid,letters,links,header])el.style.removeProperty('opacity');
       letters.style.removeProperty('clip-path');
@@ -189,41 +199,26 @@
     document.addEventListener('visibilitychange',finish);
     function render(now){
       const t=now-startTime;
-      if(t>=4500)return finish();
+      if(t>=2500)return finish();
       const ramp=(at,d)=>Math.min(1,Math.max(0,(t-at)/d));
       const out=p=>1-(1-p)**3;
       const smooth=p=>p*p*(3-2*p);
-      const pan=out(smooth(ramp(2440,1060)));
+      const pan=out(smooth(ramp(570,920)));
       const zoom=near+(k-near)*pan;
       const x=(vw/2-186*near)*(1-pan)+ex*pan;
       const y=(vh/2-246*near)*(1-pan)+ey*pan;
-      body.setAttribute('transform','translate('+x+' '+y+') scale('+zoom+')');
-      cross.style.opacity=ramp(0,210)*(1-ramp(500,350));
-      const spread=out(ramp(390,800));
-      guides.style.opacity=ticks.style.opacity=spread;
-      guides.setAttribute('transform','translate(186 246) scale('+spread+') translate(-186 -246)');
-      wire.setAttribute('stroke-dashoffset',1-ramp(520,730));
-      // A shared x-y threshold keeps the sweep continuous across every beam.
-      const progress=ramp(1050,1250);
-      const q=-450+830*(.55*progress+.45*smooth(progress));
-      front.setAttribute('points',`-600,-40 ${q-40},-40 ${q+540},540 -600,540`);
-      band.setAttribute('points',`${q-52},-40 ${q-40},-40 ${q+540},540 ${q+528},540`);
-      wire.style.opacity=1-ramp(2000,300);
-      shine.style.opacity=.86*(1-ramp(2230,70));
-      fill.style.opacity=progress<1?1:0;
-      solid.style.opacity=progress<1?0:1;
-      bloom.style.opacity=ramp(2280,80)*(1-.65*ramp(2360,240));
-      halo.style.opacity=ramp(1050,1200);
-      const travel=out(ramp(3190,610));
-      rect.setAttribute('x',186-1000*travel);
-      rect.setAttribute('width',2000*travel);
-      const reveal=out(ramp(3390,650));
-      letters.style.opacity=ramp(3390,250);
-      letters.style.clipPath='inset(0 0 0 '+(100*(1-reveal))+'%) fill-box';
-      pool.style.opacity=ramp(3790,560);
-      $('rings').setAttribute('transform','scale('+out(ramp(3790,710))+')');
-      header.style.opacity=links.style.opacity=ramp(3330,580);
-      if(t>=3500)skip.remove();
+      draft.setAttribute('transform','translate('+x+' '+y+') scale('+zoom+')');
+      cross.style.opacity=ramp(0,120)*(1-ramp(260,290));
+      wire.setAttribute('stroke-dashoffset',1-ramp(190,760));
+      const p=ramp(1190,910);
+      const q=vw*(-1.2+2.6*(.62*p+.38*smooth(p)));
+      for(const shape of fronts)shape.setAttribute('points',`-3000,-100 ${q-100*vw/vh},-100 ${q+vw+100*vw/vh},${vh+100} -3000,${vh+100}`);
+      sweep.setAttribute('transform','matrix(1 0 '+(vw/vh)+' 1 '+q+' 0)');
+      sweep.style.opacity=1-ramp(1930,170);
+      draft.style.opacity=1-ramp(1660,190);
+      $('rings').setAttribute('transform','scale('+(.55+.45*out(ramp(1450,1050)))+')');
+      header.style.opacity=links.style.opacity=ramp(1760,480);
+      if(t>=1900)skip.remove();
       frame=requestAnimationFrame(render);
     }
     render(startTime);
