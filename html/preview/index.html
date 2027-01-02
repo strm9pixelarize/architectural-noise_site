@@ -92,4 +92,12 @@
 <footer><a href="https://architectural-n.net/">Architectural*Noise. ↗</a><a href="https://github.com/strm9pixelarize">GitHub ↗</a><a href="#hero">Back to top ↑</a></footer>
 <script src="./preview.js?v=horizon1"></script>
 
-<script src="./horizon.js?v=6"></script></html>
+<script>
+  const sceneScript = document.createElement('script');
+  sceneScript.src = new URLSearchParams(location.search).get('scene') === 'waves'
+    ? './horizon.js?v=6' : './blueprint.js?v=1';
+  sceneScript.onerror = () => {
+    if (sceneScript.src.includes('blueprint.js')) sceneScript.src = './horizon.js?v=6';
+  };
+  document.body.append(sceneScript);
+</script></html>
