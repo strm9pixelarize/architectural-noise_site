@@ -12,6 +12,18 @@
     (() => {
         // 初回の直アクセスだけ再生。JS 無効時や PJAX 復帰時は画面を覆わない。
         if (location.hash || scrollY > 0 || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const options = new URLSearchParams(location.search);
+        if (options.get('scene') !== 'waves') {
+            if (options.get('intro') !== 'off') {
+                window.boot02 = true;
+                const cover = document.createElement('style');
+                cover.id='boot-cover';
+                cover.textContent='body{visibility:hidden;background:#00121c}';
+                document.head.append(cover);
+                setTimeout(()=>{window.boot02=false;cover.remove()},2000);
+            }
+            return;
+        }
         const screen = document.getElementById('loading-screen');
         const image = screen.querySelector('img');
         const button = screen.querySelector('button');
@@ -95,8 +107,9 @@
 <script>
   const sceneScript = document.createElement('script');
   sceneScript.src = new URLSearchParams(location.search).get('scene') === 'waves'
-    ? './horizon.js?v=6' : './blueprint.js?v=1';
+    ? './horizon.js?v=6' : './blueprint.js?v=2';
   sceneScript.onerror = () => {
+    document.getElementById('boot-cover')?.remove();
     if (sceneScript.src.includes('blueprint.js')) sceneScript.src = './horizon.js?v=6';
   };
   document.body.append(sceneScript);
